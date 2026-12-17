@@ -112,7 +112,7 @@ function toaEmphasis(value){
 }
 function toaKeyPoint(value,index){if(subject.id!=='fire')return toaEmphasis(value);const str=String(value);const re=/\b(?:shall not|must not|not permitted|prohibited|not allowed|shall be required|shall|must|required)\b|\b(?:(?:minimum|maximum|at least|not more than|not less than|no more than|no less than|within|up to)\s+(?:of\s+)?)?\d[\d,]*(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?\s*(?:square meters?|cubic meters?|millimeters?|centimeters?|meters?|metres?|minutes?|seconds?|hours?|days?|years?|persons?|occupants?|storeys?|stories|floors?|exits?|degrees?|liters?|litres?|gallons?|psi|kpa|mpa|kw|mm|cm|m²|m³|sq\.?\s*m\.?|m\b|ft\b|inches|inch|%|°C)(?![a-z])|\b(?:RA|PD|NFPA)\s*[\d.]+/gi;let out='',last=0;for(const m of str.matchAll(re)){out+=esc(str.slice(last,m.index));const cls=/^(?:shall not|must not|not permitted|prohibited|not allowed)/i.test(m[0])?'contrast':/\d/.test(m[0])?'measure':'label';out+='<span class="toa-sem-'+cls+'">'+esc(m[0])+'</span>';last=m.index+m[0].length;}return out+esc(str.slice(last));}
 function toaQuick(t){const facts=toaFacts(t);const useful=facts.filter(x=>!/:\s*$/.test(x));const chosen=[];for(const x of useful){if(chosen.length===3)break;if(x.length<=220)chosen.push(x);else if(!chosen.length)chosen.push(x);}return chosen.length?chosen:useful.slice(0,1)}
-function toaName(t){return t.answer.replace(/^\s*\d+[.)]\s*/, '')}
+function toaName(t){return subject.id==='fire'?String(t.answer):t.answer.replace(/^\s*\d+[.)]\s+/, '')}
 function toaFacts(t){
  const lines=String(t.clue||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
  for(const line of lines){
