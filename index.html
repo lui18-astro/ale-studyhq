@@ -190,7 +190,19 @@ function matchScore(q,o){const t=byId[q.topic],other=byId[o.topic];if(!t||!other
  let score=(t.era===other.era?8:Math.max(0,4-Math.abs(a-b)))+Math.min(8,common*2);
  affinity.set(key,score);return score;
 }
-function questionOptions(q,difficulty){let ranked=shuffle(q.others).map(o=>({o,s:matchScore(q,o)})).sort((a,b)=>a.s-b.s);
+function fireQuizOptions(q,difficulty){
+ const label=q.correct.label, used=new Set([label.toLowerCase().trim()]), out=[];
+ const add=(v,why)=>{const k=v.toLowerCase().trim();if(!used.has(k)&&out.length<3){used.add(k);out.push({label:v,why,correct:false})}};
+ const m=label.match(/^(\d+(?:\.\d+)?)(\s*(?:meters?|mm|cm|lux|sqm(?:\s*\/\s*person)?|hours?|seats|kgf|%|sets|exits|stairways)(?:\s*\(min\)|\s*\(max\))?)$/i);
+ if(m){const n=Number(m[1]), decimals=(m[1].split('.')[1]||'').length, step=Math.pow(10,-decimals), delta=Math.max(step,Math.round(n*(difficulty==='hard'?.07:difficulty==='easy'?.22:.12)/step)*step);
+ for(const d of shuffle([-2,-1,1,2,3,-3])){const v=n+d*delta;if(v>0)add(v.toFixed(decimals)+m[2],'Practice distractor only; not the reviewer requirement for this question.');}}
+ const tokens=x=>new Set(x.toLowerCase().match(/[a-z]{3,}/g)||[]);
+ const base=tokens(label+' '+q.prompt), numeric=/\d/.test(label);
+ const ranked=shuffle(q.others).map(o=>{const words=tokens(o.label);return {o,score:[...words].filter(w=>base.has(w)).length*5+(numeric===/\d/.test(o.label)?5:-20)+matchScore(q,o)}}).sort((a,b)=>b.score-a.score);
+ for(const {o} of ranked)add(o.label,o.why);
+ return shuffle([{label,why:q.correct.why,correct:true},...out]);
+}
+function questionOptions(q,difficulty){if(subject.id==='fire')return fireQuizOptions(q,difficulty);let ranked=shuffle(q.others).map(o=>({o,s:matchScore(q,o)})).sort((a,b)=>a.s-b.s);
  // Distinct periods for easy; closer historical periods and features for hard; medium spans both.
  const pick=(arr,n)=>shuffle(arr).slice(0,n).map(x=>x.o);
  const span=Math.min(ranked.length,Math.max(3,Math.ceil(ranked.length*.16)));
