@@ -76,7 +76,7 @@ function buildBank(ts){if((subject.id==='toa'||subject.id==='hoa'))return ts.fla
  const source='Worksheet item '+(t.sourceNumber||t.number)+' · '+t.period+' · '+t.era;
  const original=q.prompt;
  const base={...q,prompt:prefix+original,correct:{...q.correct,why:source+' — '+t.clue+(t.sourceNote?' · '+t.sourceNote:'')}};
- const cases=verifiedFireCases(t,original);
+ const cases=verifiedFireCases(t,original).filter(prompt=>!/^During a review of |^A reviewer checks the compliance schedule for /.test(prompt));
  return [base,...cases.map((prompt,i)=>({...base,id:q.id+'-realcase-'+i,format:'situational',prompt:prefix+prompt}))];
  });const map=new Map(ts.map(t=>[t.id,t]));return direct.concat(getAppliedCases().flatMap((c,i)=>{const t=map.get(c.topic);if(!t)return [];const id=t.id+'-applied-v2-'+i;return [{...c,id,family:id,era:t.era,type:'style',format:'situational',correct:{...c.correct,topic:t.id},others:c.others.map(o=>({...o,topic:t.id}))}]}));}
 function legacyBuildBank(ts){if(subject.id==='egy')return ts.map(t=>({id:t.id+'-style-source',family:t.id+'-style-source',topic:t.id,era:t.era,type:'style',format:'direct',prompt:'Identify: '+t.clue,correct:{label:t.title,why:t.clue,topic:t.id},others:sourceChoices(ts,t)}));
