@@ -42,7 +42,9 @@
           "why": "This does not match the reference for this situation. The applicable answer is June 22, 2015.",
           "topic": "green-001"
         }
-      ]
+      ],
+      "liveSourceRow": 2,
+      "greenChapter": ""
     },
     {
       "id": "green-002",
@@ -80,7 +82,31 @@
           "why": "This belongs to a different worksheet entry: a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound manner — Material Recovery Facility (MRF)",
           "topic": "green-018"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Is the practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative \nimpact of buildings on human health and the environment. ",
+          "spans": [
+            [
+              7,
+              36,
+              "38761d"
+            ],
+            [
+              50,
+              104,
+              "38761d"
+            ],
+            [
+              126,
+              193,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 5,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-003",
@@ -118,7 +144,21 @@
           "why": "This belongs to a different worksheet entry: national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants — Environmental Management Bureau (EMB)",
           "topic": "green-013"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Trade association representing manufacturers of HVACR and water heating equipment within the global industry",
+          "spans": [
+            [
+              31,
+              54,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 6,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-004",
@@ -156,7 +196,21 @@
           "why": "This belongs to a different worksheet entry: the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing rules governing the use and development of the country's natural resources — Department of Environment and Natural Resources (DENR)",
           "topic": "green-010"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building \nsystems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry",
+          "spans": [
+            [
+              0,
+              30,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 7,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-005",
@@ -194,7 +248,21 @@
           "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
           "topic": "green-022"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Amount of heat energy needed to raise the temperature of one pound of water by one degree Fahrenheit ",
+          "spans": [
+            [
+              10,
+              53,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 8,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-006",
@@ -232,7 +300,21 @@
           "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
           "topic": "green-019"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs",
+          "spans": [
+            [
+              0,
+              58,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 9,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-007",
@@ -270,7 +352,21 @@
           "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
           "topic": "green-020"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "The natural light of day, which is a combination of all direct and indirect sunlight during the daytime ",
+          "spans": [
+            [
+              4,
+              24,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 10,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-008",
@@ -308,7 +404,21 @@
           "why": "This belongs to a different worksheet entry: conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort — Indoor Environmental Quality (IEQ)",
           "topic": "green-016"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Area substantially illuminated by daylight consistently receiving significant quantities of daylight during the day",
+          "spans": [
+            [
+              0,
+              42,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 11,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-009",
@@ -346,7 +456,26 @@
           "why": "This belongs to a different worksheet entry: Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry — American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
           "topic": "green-004"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all \nplans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and \nconservation",
+          "spans": [
+            [
+              3,
+              53,
+              "38761d"
+            ],
+            [
+              199,
+              288,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 12,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-010",
@@ -384,7 +513,26 @@
           "why": "This belongs to a different worksheet entry: Trade association representing manufacturers of HVACR and water heating equipment within the global industry — Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
           "topic": "green-003"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing\nrules governing the use and development of the country's natural resources",
+          "spans": [
+            [
+              4,
+              54,
+              "38761d"
+            ],
+            [
+              154,
+              209,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 13,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-011",
@@ -422,7 +570,21 @@
           "why": "This belongs to a different worksheet entry: amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space — Lighting Power Density (LPD)",
           "topic": "green-017"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws",
+          "spans": [
+            [
+              0,
+              50,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 14,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-012",
@@ -460,7 +622,26 @@
           "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
           "topic": "green-029"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air",
+          "spans": [
+            [
+              3,
+              25,
+              "38761d"
+            ],
+            [
+              50,
+              102,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 15,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-013",
@@ -498,7 +679,21 @@
           "why": "This belongs to a different worksheet entry: Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry — American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
           "topic": "green-004"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants ",
+          "spans": [
+            [
+              43,
+              129,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 16,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-014",
@@ -536,7 +731,21 @@
           "why": "This belongs to a different worksheet entry: The practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative impact of buildings on human health and the environment. — Green Building",
           "topic": "green-002"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "describes built up areas that are hotter than nearby rural areas",
+          "spans": [
+            [
+              9,
+              64,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 17,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-015",
@@ -574,7 +783,21 @@
           "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
           "topic": "green-020"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort",
+          "spans": [
+            [
+              18,
+              95,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 18,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-016",
@@ -612,7 +835,21 @@
           "why": "This belongs to a different worksheet entry: The practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative impact of buildings on human health and the environment. — Green Building",
           "topic": "green-002"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control \nover lighting and thermal comfort",
+          "spans": [
+            [
+              0,
+              55,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 19,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-017",
@@ -650,7 +887,26 @@
           "why": "This belongs to a different worksheet entry: energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws — Energy Efficiency Ratio (EER)",
           "topic": "green-011"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space ",
+          "spans": [
+            [
+              9,
+              27,
+              "38761d"
+            ],
+            [
+              78,
+              111,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 20,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-018",
@@ -688,7 +944,21 @@
           "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
           "topic": "green-015"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound \nmanner",
+          "spans": [
+            [
+              2,
+              94,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 21,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-019",
@@ -726,7 +996,21 @@
           "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
           "topic": "green-022"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "measure of the energy consumption of a building envelope ",
+          "spans": [
+            [
+              14,
+              57,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 22,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-020",
@@ -764,7 +1048,21 @@
           "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
           "topic": "green-012"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity",
+          "spans": [
+            [
+              0,
+              82,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 23,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-021",
@@ -802,7 +1100,21 @@
           "why": "This belongs to a different worksheet entry: Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external extremes in temperature. — Weather Stripping",
           "topic": "green-032"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric \nreceiver ",
+          "spans": [
+            [
+              2,
+              101,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 24,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-022",
@@ -840,7 +1152,21 @@
           "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
           "topic": "green-025"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "resistance value or the capacity to resist heat loss or its thermal resistance",
+          "spans": [
+            [
+              0,
+              32,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 25,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-023",
@@ -878,7 +1204,21 @@
           "why": "This belongs to a different worksheet entry: amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space — Lighting Power Density (LPD)",
           "topic": "green-017"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "energy efficiency rating for central air conditioners ",
+          "spans": [
+            [
+              0,
+              54,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 26,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-024",
@@ -916,7 +1256,21 @@
           "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
           "topic": "green-012"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "an industrial structure designed to remove biological or chemical waste products from water, thereby permitting the treated water to be \nused for other purposes",
+          "spans": [
+            [
+              2,
+              92,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 27,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-025",
@@ -954,7 +1308,21 @@
           "why": "This belongs to a different worksheet entry: Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) — Window to Wall Ratio (WWR)",
           "topic": "green-033"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "fraction of solar gain admitted through a window, expressed as a number between 0 and 1",
+          "spans": [
+            [
+              12,
+              48,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 28,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-026",
@@ -992,7 +1360,21 @@
           "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
           "topic": "green-022"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little \nreflectance thereby having higher temperatures",
+          "spans": [
+            [
+              15,
+              76,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 29,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-027",
@@ -1030,7 +1412,21 @@
           "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
           "topic": "green-012"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "feature of a building commonly used as external shading devices, which reduces heat gain within that building by deflecting solar rays to \nreduce energy cooling loads",
+          "spans": [
+            [
+              31,
+              63,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 30,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-028",
@@ -1068,7 +1464,21 @@
           "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
           "topic": "green-025"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "describes how well a building element conducts heat, measuring the rate of heat transfer through a building element over a given area, \nunder standardized conditions",
+          "spans": [
+            [
+              9,
+              52,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 31,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-029",
@@ -1106,7 +1516,21 @@
           "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
           "topic": "green-012"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "process of supplying or removing air by natural or mechanical means to or from any space. ",
+          "spans": [
+            [
+              11,
+              67,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 32,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-030",
@@ -1144,7 +1568,21 @@
           "why": "This belongs to a different worksheet entry: Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) — Window to Wall Ratio (WWR)",
           "topic": "green-033"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing ",
+          "spans": [
+            [
+              3,
+              60,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 33,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-031",
@@ -1182,7 +1620,21 @@
           "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
           "topic": "green-029"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Organic chemicals with have a high vapor pressure at ordinary room temperature that are dangerous to human health or cause harm to the \nenvironment",
+          "spans": [
+            [
+              0,
+              46,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 34,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-032",
@@ -1220,7 +1672,21 @@
           "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
           "topic": "green-022"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external \nextremes in temperature. ",
+          "spans": [
+            [
+              66,
+              165,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 35,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-033",
@@ -1258,7 +1724,21 @@
           "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
           "topic": "green-019"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) ",
+          "spans": [
+            [
+              0,
+              44,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 36,
+      "greenChapter": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS"
     },
     {
       "id": "green-034",
@@ -1296,7 +1776,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality.",
           "topic": "green-034"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "The GB Code shall be subject to the following performance standards: (Section 9)",
+          "spans": [
+            [
+              46,
+              68,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 38,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-035",
@@ -1334,7 +1828,9 @@
           "why": "This does not match the reference for this situation. The applicable answer is 10% of the floor area.",
           "topic": "green-035"
         }
-      ]
+      ],
+      "liveSourceRow": 40,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-036",
@@ -1372,7 +1868,31 @@
           "why": "This does not match the reference for this situation. The applicable answer is 70.",
           "topic": "green-036"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for metal roof surfaces",
+          "spans": [
+            [
+              42,
+              61,
+              "783f04"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "70",
+          "spans": [
+            [
+              0,
+              2,
+              "783f5a"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 42,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-037",
@@ -1410,7 +1930,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
           "topic": "green-040"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Reflective White (Metal)",
+          "spans": [
+            [
+              42,
+              66,
+              "b7b7b7"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "86-92",
+          "spans": [
+            [
+              0,
+              5,
+              "cfbdb7"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 43,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-038",
@@ -1448,7 +1992,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
           "topic": "green-040"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Basic White (Metal)",
+          "spans": [
+            [
+              42,
+              61,
+              "d9d9d9"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "80-88",
+          "spans": [
+            [
+              0,
+              5,
+              "dbd9d9"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 44,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-039",
@@ -1486,7 +2054,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Reflective White (Metal) — 86-92",
           "topic": "green-037"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Beige Tan (Metal)",
+          "spans": [
+            [
+              42,
+              59,
+              "f9cb9c"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "74-80",
+          "spans": [
+            [
+              0,
+              5,
+              "face9c"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 45,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-040",
@@ -1524,7 +2116,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Basic White (Metal) — 80-88",
           "topic": "green-038"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Dark Brown (Metal)",
+          "spans": [
+            [
+              42,
+              60,
+              "783f04"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "0-33 ",
+          "spans": [
+            [
+              0,
+              5,
+              "783f2b"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 46,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-041",
@@ -1562,7 +2178,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal) — 74-80",
           "topic": "green-039"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Light to Medium Brown (Metal)",
+          "spans": [
+            [
+              42,
+              71,
+              "b45f06"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "45-56",
+          "spans": [
+            [
+              0,
+              5,
+              "bb782c"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 47,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-042",
@@ -1600,7 +2240,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
           "topic": "green-040"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Light to Medium Grey (Metal)",
+          "spans": [
+            [
+              42,
+              70,
+              "b7b7b7"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "39-63",
+          "spans": [
+            [
+              0,
+              5,
+              "cccccc"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 48,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-043",
@@ -1638,7 +2302,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Brown (Metal) — 45-56",
           "topic": "green-041"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Dark Grey (Metal)",
+          "spans": [
+            [
+              42,
+              59,
+              "434343"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "0-41",
+          "spans": [
+            [
+              0,
+              4,
+              "666666"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 49,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-044",
@@ -1676,7 +2364,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Grey (Metal) — 39-63",
           "topic": "green-042"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Blue (Metal)",
+          "spans": [
+            [
+              42,
+              54,
+              "3d85c6"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "23-30",
+          "spans": [
+            [
+              0,
+              5,
+              "3d85c6"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 50,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-045",
@@ -1714,7 +2426,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Grey (Metal) — 0-41",
           "topic": "green-043"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Light to Medium Blue (Metal)",
+          "spans": [
+            [
+              42,
+              70,
+              "6fa8dc"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "35-38",
+          "spans": [
+            [
+              0,
+              5,
+              "9fc5e8"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 51,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-046",
@@ -1752,7 +2488,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Blue (Metal) — 23-30",
           "topic": "green-044"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Red (Metal)",
+          "spans": [
+            [
+              42,
+              53,
+              "cc0000"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "28-36",
+          "spans": [
+            [
+              0,
+              5,
+              "990000"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 52,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-047",
@@ -1790,7 +2550,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Blue (Metal) — 35-38",
           "topic": "green-045"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Terracotta Red (Metal)",
+          "spans": [
+            [
+              42,
+              64,
+              "b45f06"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "38-40",
+          "spans": [
+            [
+              0,
+              5,
+              "b45f06"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 53,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-048",
@@ -1828,7 +2612,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
           "topic": "green-046"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Green (Metal)",
+          "spans": [
+            [
+              42,
+              55,
+              "6aa84f"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "25-32",
+          "spans": [
+            [
+              0,
+              5,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 54,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-049",
@@ -1866,7 +2674,31 @@
           "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
           "topic": "green-046"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Solar Reflectance Index (SRI) for Light to Medium Green (Metal)",
+          "spans": [
+            [
+              42,
+              71,
+              "b6d7a8"
+            ]
+          ]
+        },
+        "answer": {
+          "text": "30-48",
+          "spans": [
+            [
+              0,
+              5,
+              "93c47d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 55,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-050",
@@ -1904,7 +2736,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is R-8.",
           "topic": "green-050"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for entire roof including insulation",
+          "spans": [
+            [
+              25,
+              57,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 57,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-051",
@@ -1942,7 +2788,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
           "topic": "green-054"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Polyisocyanurate",
+          "spans": [
+            [
+              25,
+              41,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 58,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-052",
@@ -1980,7 +2840,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
           "topic": "green-054"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Polyurethane",
+          "spans": [
+            [
+              25,
+              37,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 59,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-053",
@@ -2018,7 +2892,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyisocyanurate — 5.6 to 8.0",
           "topic": "green-051"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Closed Cell Spray Foam",
+          "spans": [
+            [
+              25,
+              47,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 60,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-054",
@@ -2056,7 +2944,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyurethane — 5.6 to 6.5",
           "topic": "green-052"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Phenolic Foam",
+          "spans": [
+            [
+              25,
+              38,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 61,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-055",
@@ -2094,7 +2996,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Closed Cell Spray Foam — 5.5 to 6.0",
           "topic": "green-053"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Urea formaldehyde foam",
+          "spans": [
+            [
+              25,
+              47,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 62,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-056",
@@ -2132,7 +3048,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
           "topic": "green-054"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Plastic Fiber",
+          "spans": [
+            [
+              25,
+              38,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 63,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-057",
@@ -2170,7 +3100,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Urea formaldehyde foam — 4.6",
           "topic": "green-055"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Mineral Fiber",
+          "spans": [
+            [
+              25,
+              38,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 64,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-058",
@@ -2208,7 +3152,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Plastic Fiber — 4.3",
           "topic": "green-056"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Cementitious Foam",
+          "spans": [
+            [
+              25,
+              42,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 65,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-059",
@@ -2246,7 +3204,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Fiber — 4.2 to 4.5",
           "topic": "green-057"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Polystyrene ",
+          "spans": [
+            [
+              25,
+              37,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 66,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-060",
@@ -2284,7 +3256,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cementitious Foam — 3.9",
           "topic": "green-058"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Fiberglass and Rockwool",
+          "spans": [
+            [
+              25,
+              48,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 67,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-061",
@@ -2322,7 +3308,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polystyrene — 3.8 to 5.0",
           "topic": "green-059"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Rigid Foam",
+          "spans": [
+            [
+              25,
+              35,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 68,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-062",
@@ -2360,7 +3360,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Fiberglass and Rockwool — 3.7",
           "topic": "green-060"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Cellulose",
+          "spans": [
+            [
+              25,
+              34,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 69,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-063",
@@ -2398,7 +3412,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Rigid Foam — 3.6 to 3.7",
           "topic": "green-061"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Open Cell Spray Foam",
+          "spans": [
+            [
+              25,
+              45,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 70,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-064",
@@ -2436,7 +3464,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cellulose — 3.6 to 3.8",
           "topic": "green-062"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Sheep's wool and Hemp",
+          "spans": [
+            [
+              25,
+              46,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 71,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-065",
@@ -2474,7 +3516,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Open Cell Spray Foam — 3.6",
           "topic": "green-063"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Cotton",
+          "spans": [
+            [
+              25,
+              31,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 72,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-066",
@@ -2512,7 +3568,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Sheep's wool and Hemp — 3.5",
           "topic": "green-064"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Loose Cellulose",
+          "spans": [
+            [
+              25,
+              40,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 73,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-067",
@@ -2550,7 +3620,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cotton — 3.4",
           "topic": "green-065"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Mineral Wool",
+          "spans": [
+            [
+              25,
+              37,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 74,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-068",
@@ -2588,7 +3672,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Loose Cellulose — 3.0 to 3.7",
           "topic": "green-066"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Straw",
+          "spans": [
+            [
+              25,
+              30,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 75,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-069",
@@ -2626,7 +3724,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
           "topic": "green-067"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Vermicullite/Perlite",
+          "spans": [
+            [
+              25,
+              45,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 76,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-070",
@@ -2664,7 +3776,21 @@
           "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
           "topic": "green-067"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Roof R Value for Reflective Bubble Foil",
+          "spans": [
+            [
+              25,
+              47,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 77,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-071",
@@ -2702,7 +3828,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 14.",
           "topic": "green-071"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Single Packaged",
+          "spans": [
+            [
+              40,
+              78,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 79,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-072",
@@ -2740,7 +3880,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 14.",
           "topic": "green-072"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Split Systems",
+          "spans": [
+            [
+              41,
+              76,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 80,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-073",
@@ -2778,7 +3932,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 60%.",
           "topic": "green-073"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum efficiency percentage of enthalpy recovery wheels of 90% exhaust air for all buildings with centralized air supply system",
+          "spans": [
+            [
+              8,
+              77,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 82,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-074",
@@ -2816,7 +3984,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
           "topic": "green-078"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Residential Dwelling: Condominium and Hotel / Resort",
+          "spans": [
+            [
+              16,
+              76,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 84,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-075",
@@ -2854,7 +4036,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
           "topic": "green-078"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Educational: School and Institutional: Hospital",
+          "spans": [
+            [
+              16,
+              71,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 85,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-076",
@@ -2892,7 +4088,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
           "topic": "green-078"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Business: Office",
+          "spans": [
+            [
+              16,
+              40,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 86,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-077",
@@ -2930,7 +4140,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Educational: School and Institutional: Hospital (W/m²). — 12.9 W/m²",
           "topic": "green-075"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Mercantile: Mall",
+          "spans": [
+            [
+              16,
+              40,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 87,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-078",
@@ -2968,7 +4192,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Business: Office (W/m²). — 10.8 W/m²",
           "topic": "green-076"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Covered Parking",
+          "spans": [
+            [
+              15,
+              39,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 88,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-079",
@@ -3006,7 +4244,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
           "topic": "green-077"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Open and Outdoor Parking",
+          "spans": [
+            [
+              16,
+              48,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 89,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-080",
@@ -3044,7 +4296,21 @@
           "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
           "topic": "green-077"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Exterior Facade",
+          "spans": [
+            [
+              16,
+              39,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 90,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-081",
@@ -3082,7 +4348,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 98.4 W/linear metre.",
           "topic": "green-081"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Active Entrance (pedestrian conveyance)",
+          "spans": [
+            [
+              16,
+              63,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 91,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-082",
@@ -3120,7 +4400,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 65.6 W/linear metre.",
           "topic": "green-082"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum Allowed LPD for Inactive Entrance (normally locked / inactive use)",
+          "spans": [
+            [
+              16,
+              74,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 92,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-083",
@@ -3158,7 +4452,26 @@
           "why": "This does not match the reference for this situation. The applicable answer is 60%.",
           "topic": "green-083"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum percentage of lighting that must be controlled by the occupancy sensors for covered car parks.",
+          "spans": [
+            [
+              8,
+              30,
+              "38761d"
+            ],
+            [
+              44,
+              102,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 94,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-084",
@@ -3196,7 +4509,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 1.50 minutes.",
           "topic": "green-084"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum period and duration of escalators/moving ramps to reduce to a slower speed when no activity has been detected",
+          "spans": [
+            [
+              8,
+              83,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 96,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-085",
@@ -3234,7 +4561,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
           "topic": "green-085"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum period and duration of escalators/moving ramps to automatically be put on standby mode when no activity has been detected ",
+          "spans": [
+            [
+              7,
+              94,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 97,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-086",
@@ -3272,7 +4613,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 55 lumens / watt.",
           "topic": "green-086"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Average lamp efficacy of energy efficient lighting and display lighting in the elevator car across all fittings in the car",
+          "spans": [
+            [
+              0,
+              91,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 98,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-087",
@@ -3310,7 +4665,26 @@
           "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
           "topic": "green-087"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum period of lighting that will switch off after the elevator has been inactive",
+          "spans": [
+            [
+              7,
+              27,
+              "38761d"
+            ],
+            [
+              37,
+              84,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 99,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-088",
@@ -3348,7 +4722,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 98%.",
           "topic": "green-088"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum efficiency of transformers that are part of the building electrical systems as prescribed in the DOE Guidelines on Energy Conserving.",
+          "spans": [
+            [
+              8,
+              34,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 101,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-089",
@@ -3386,7 +4774,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 20% fire reserve.",
           "topic": "green-089"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Fire reserve percentage over and above the daily demand supply for elevated water storage except buildings below 10 storeys high.",
+          "spans": [
+            [
+              0,
+              63,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 103,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-090",
@@ -3424,7 +4826,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 6 L/flush.",
           "topic": "green-090"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Dual Flush Water Closet: Full",
+          "spans": [
+            [
+              8,
+              51,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 105,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-091",
@@ -3462,7 +4878,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 3 L/flush.",
           "topic": "green-091"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Dual Flush Water Closet: low",
+          "spans": [
+            [
+              8,
+              50,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 106,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-092",
@@ -3500,7 +4930,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 4.9 L/flush.",
           "topic": "green-092"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Single Flush Water Closet",
+          "spans": [
+            [
+              8,
+              47,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 107,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-093",
@@ -3538,7 +4982,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 9 L/min.",
           "topic": "green-093"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Shower",
+          "spans": [
+            [
+              8,
+              28,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 108,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-094",
@@ -3576,7 +5034,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 1 L/flush.",
           "topic": "green-094"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Urinals",
+          "spans": [
+            [
+              7,
+              29,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 109,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-095",
@@ -3614,7 +5086,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 4.8 L/min.",
           "topic": "green-095"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Maximum flow rate for Lavatory Taps, Kitchen Faucets, and Handheld Bidet Sprays",
+          "spans": [
+            [
+              8,
+              79,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 110,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-096",
@@ -3652,7 +5138,26 @@
           "why": "This does not match the reference for this situation. The applicable answer is 75.",
           "topic": "green-096"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum storage tanks size (in cu.m) shall be calculated by dividing the building footprint area by __________",
+          "spans": [
+            [
+              7,
+              36,
+              "38761d"
+            ],
+            [
+              60,
+              100,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 112,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-097",
@@ -3690,7 +5195,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is Toilet flushing; irrigation; cooling towers.",
           "topic": "green-097"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Collected water shall be used for non-potable purposes such as:",
+          "spans": [
+            [
+              0,
+              30,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 113,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-098",
@@ -3728,7 +5247,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is Fully enclosed, with easy access from inside and outside.",
           "topic": "green-098"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "MRF shall be fully enclosed and easily accessible from within the building and from the outside for easy collection of waste. ",
+          "spans": [
+            [
+              0,
+              74,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 115,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-099",
@@ -3766,7 +5299,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is Compostable; non-recyclable; recyclable; special waste.",
           "topic": "green-099"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Solid waste containers shall be provided for at least four (4) types of wastes: ",
+          "spans": [
+            [
+              0,
+              23,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 116,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-100",
@@ -3804,7 +5351,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
           "topic": "green-104"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Residential Dwelling",
+          "spans": [
+            [
+              0,
+              46,
+              "38761d"
+            ],
+            [
+              107,
+              128,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 117,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-101",
@@ -3842,7 +5408,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
           "topic": "green-104"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Hotel/Resort",
+          "spans": [
+            [
+              0,
+              47,
+              "38761d"
+            ],
+            [
+              108,
+              120,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 118,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-102",
@@ -3880,7 +5465,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
           "topic": "green-104"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Educational: School",
+          "spans": [
+            [
+              0,
+              46,
+              "38761d"
+            ],
+            [
+              108,
+              127,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 119,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-103",
@@ -3918,7 +5522,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Hotel/Resort — 2500 m² TGFA",
           "topic": "green-101"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Institutional: Hospital",
+          "spans": [
+            [
+              0,
+              46,
+              "38761d"
+            ],
+            [
+              108,
+              131,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 120,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-104",
@@ -3956,7 +5579,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
           "topic": "green-102"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Business: Office",
+          "spans": [
+            [
+              0,
+              47,
+              "38761d"
+            ],
+            [
+              108,
+              124,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 121,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-105",
@@ -3994,7 +5636,26 @@
           "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
           "topic": "green-102"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Mercantile: Mall",
+          "spans": [
+            [
+              0,
+              46,
+              "38761d"
+            ],
+            [
+              108,
+              124,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 122,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-106",
@@ -4032,7 +5693,21 @@
           "why": "This does not match the reference for this situation. The applicable answer is 50%.",
           "topic": "green-106"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "Minimum percentage of the required Unpaved Surface Area (USA) that shall be vegetated with indigenous and adaptable species.",
+          "spans": [
+            [
+              7,
+              85,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 124,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     },
     {
       "id": "green-107",
@@ -4070,7 +5745,22 @@
           "why": "This does not match the reference for this situation. The applicable answer is 10 meters.",
           "topic": "green-107"
         }
-      ]
+      ],
+      "greenFormatting": {
+        "prompt": {
+          "text": "According to the rule on designated smoking areas, how far must they be located from building entrances, windows, and outside supply air \n(OSA) intakes?",
+          "spans": [
+            [
+              50,
+              104,
+              "38761d"
+            ]
+          ]
+        }
+      },
+      "liveSourceRow": 126,
+      "greenChapter": "CHAPTER II - GREEN BUILDING REQUIREMENTS"
     }
-  ]
+  ],
+  "sourceFormatting": "Google Sheets GREEN BLDG. CODE tab, source rich-text colors converted to readable solid backgrounds"
 }
