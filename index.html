@@ -29,6 +29,44 @@
 .green-source-mark[data-source-color="cc0000"],.green-source-mark[data-source-color="990000"]{background:#ffbfbe!important;color:#581719!important}
 .green-source-title{background:rgba(167,230,142,.50)!important;color:#142b19!important;padding:8px 12px;border-radius:8px;line-height:1.25}
 .green-source-chapter{background:#d9ead3!important;color:#1f3822!important;font-weight:800;padding:9px 12px;border-radius:7px;margin:18px 0 9px;line-height:1.35}
+</style><style>
+#nav button{min-width:0;cursor:pointer}
+@media(max-width:480px){#nav button{font-size:clamp(9px,2.65vw,12px);letter-spacing:-.18px}}
+.ref-notes{max-width:1050px;margin:auto;color:#132830}
+.ref-head,.ref-option,.ref-links{display:flex;align-items:center;gap:10px}
+.ref-head,.ref-links{justify-content:space-between;flex-wrap:wrap}
+.ref-head span{font-size:13px;color:#536b70}
+.ref-head h1{margin:0;letter-spacing:-1px;font-size:clamp(25px,4vw,32px)}
+.ref-notes h2{margin:16px 0 12px;color:#126c62;font-size:19px}
+.ref-question{padding:20px 22px;background:#133a39;border-radius:16px;color:#fff}
+.ref-question div{font-weight:700;font-size:13px;color:#c7ef71}
+.ref-question h3{font-size:clamp(21px,3.5vw,28px);margin:7px 0}
+.ref-question p,.ref-copy p{margin:0;line-height:1.5}
+.ref-question p{color:#e3f1ed}
+.ref-grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ref-choice{display:flex;flex-direction:column;min-width:0;border:1px solid #d1dfdb;border-radius:16px;overflow:hidden;background:white;box-shadow:var(--shadow)}
+.ref-correct{border-color:#137468;box-shadow:0 0 0 1px #137468}
+.ref-option{padding:14px 16px;min-height:64px}
+.ref-option h3{margin:0;font-size:17px;line-height:1.3;flex:1}
+.ref-option b{display:grid;place-items:center;color:#315955;background:#edf3f0;width:32px;height:32px;border-radius:50%;flex:none}
+.ref-correct .ref-option{background:#e2f3e9;color:#085543}
+.ref-correct .ref-option b{background:#126c62;color:#fff}
+.ref-option strong{font-size:13px;white-space:nowrap}
+.ref-photo{width:100%;padding:0;border:0;background:#e5eee9;cursor:zoom-in;aspect-ratio:2.25;overflow:hidden}
+.ref-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ref-photo:focus-visible{outline:4px solid #126c62;outline-offset:-4px}
+.ref-copy{padding:16px 18px;flex:1}
+.ref-copy h4{margin:0 0 6px;font-size:20px;letter-spacing:-.4px}
+.ref-copy p{font-size:15px}
+.ref-copy p+p{margin-top:9px}
+.ref-links{font-size:12px;gap:6px;padding:12px 18px;border-top:1px solid #e3ebe8}
+.ref-links a{color:#166359;text-underline-offset:3px}
+.ref-zoom{padding:0;border:none;max-width:95vw;max-height:92dvh;border-radius:14px;background:#102c2c;color:white}
+.ref-zoom::backdrop{background:#041211dc}
+.ref-zoom img{display:block;max-width:94vw;max-height:76dvh;object-fit:contain;margin:auto}
+.ref-zoom p{margin:0;padding:14px 18px;font-weight:600}
+.ref-zoom button{position:absolute;right:10px;top:10px;border:none;border-radius:50%;background:white;color:#132830;font-size:26px;width:44px;height:44px;cursor:pointer}
+@media(max-width:680px){.ref-grid{grid-template-columns:1fr;gap:14px}.ref-option{padding:12px;gap:8px}.ref-question,.ref-copy{padding:15px}.ref-notes{padding:0 3px}.ref-option h3{font-size:16px}.ref-photo{aspect-ratio:2}}
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><script src="fire-scenarios-set3.js?v=20261220d"></script><script src="hoa-worksheet-quiz.js?v=20261220e"></script><script>'use strict';
 const $=id=>document.getElementById(id),root=$('app'),nav=$('nav'),KEY='ale-studyhq-v1',ERAS=['All','Ancient','Medieval','Renaissance','Revival','Modern','Contemporary','Asian','Philippine'];
 let catalog,subject,topics=[],byId={},bank=[],affinity=new Map(),quizPrefs=null,era='All',filter='',view='home',detailId=null,origin='timeline',tableMode=false,flash=null,flashMode='clue',flashEra='All';
@@ -193,14 +231,100 @@ function legacyBuildBank(ts){if(subject.id==='egy')return ts.map(t=>({id:t.id+'-
  return qs;
 }
 const stats=()=>{const history=Object.entries(state.history).filter(([id])=>(bank.length?bank.some(q=>q.id===id):topics.some(t=>id.startsWith(t.id+'-')))).map(([,x])=>x);return {studied:topics.filter(t=>state.completed[t.id]).length,seen:history.length,attempts:history.reduce((s,h)=>s+h.total,0),correct:history.reduce((s,h)=>s+h.correct,0),mistakes:history.filter(h=>h.missed).length,bookmarks:topics.filter(t=>state.bookmarks[t.id]).length,mastered:topics.filter(t=>state.flash[t.id]?.known).length}};
-function navRender(){nav.innerHTML=[['home','⌂','Home'],['timeline','▤','Study'],['flash','◫','Flashcards'],['quiz','✓','Quiz'],['progress','▥','Progress']].map(([v,g,n])=>'<button class="'+((view===v||(view==='detail'&&v==='timeline')||(['quizrun','result'].includes(view)&&v==='quiz'))?'active':'')+'" data-action="go" data-value="'+v+'"><b>'+g+'</b>'+n+'</button>').join('')}
+// Standalone review notes do not change the selected subject or quiz history.
+const refresherSites = [
+  {
+    letter:'A', location:'Salisbury, England', name:'Stonehenge',
+    where:'Salisbury Plain, near Amesbury in Wiltshire, southern England.',
+    feature:'Horizontal stones called lintels bridge pairs of upright stones. Together they formed a raised ring around the monument.',
+    image:'1/10/Stonehenge%2C_Wiltshire%2C_England.jpg', by:'RedNovember82', license:'3.0',
+    alt:'Upright stones and horizontal lintels at Stonehenge',
+    source:'https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/stones-of-stonehenge'
+  },
+  {
+    letter:'B', location:'Isle of Lewis, Scotland', name:'Callanish Standing Stones',
+    where:'Near Calanais on the west coast of Lewis, in Scotland’s Outer Hebrides.',
+    feature:'Rows of upright stones extend in four directions from a central circle. Seen from above, they trace a cross. This is the cruciform plan in the question.',
+    image:'9/92/Calanish_Stones.JPG', by:'Christiantomato', license:'3.0',
+    alt:'The standing stones at Calanais on the Isle of Lewis',
+    source:'https://portal.historicenvironment.scot/apex/f?p=1505:300:::::VIEWTYPE,VIEWREF:designation,SM90054'
+  },
+  {
+    letter:'C', location:'Gibraltar, Iberian Peninsula', name:'Gorham’s Cave Complex',
+    where:'At the foot of the Rock of Gibraltar, on the Mediterranean coast at the southern tip of the Iberian Peninsula.',
+    feature:'These natural sea caves sheltered Neanderthals. Archaeologists found stone tools and a rock engraving inside the complex.',
+    image:'3/36/View_from_Gorham%27s_Cave%2C_Gibraltar.JPG', by:'John Cummings', license:'3.0', width:500,
+    alt:'View from inside Gorham’s Cave toward the coast of Gibraltar',
+    source:'https://whc.unesco.org/en/list/1500/'
+  },
+  {
+    letter:'D', location:'Easter Island, Chile', name:'Moai at Ahu Tongariki',
+    where:'On the southeast coast of Rapa Nui (Easter Island), a Chilean island in the South Pacific.',
+    feature:'Fifteen carved human figures stand in a row on a restored ceremonial platform. Each statue is a moai. The platform is an ahu.',
+    image:'1/18/Moai_in_Ahu_Tongariki.jpg', by:'Sadarama', license:'4.0',
+    alt:'A row of moai statues on the ceremonial platform at Ahu Tongariki',
+    source:'https://chile.travel/en/itineraries/itinerary-through-the-must-see-spots-of-rapa-nui/'
+  }
+];
+function refresherPage(){
+  root.innerHTML=`<section class="ref-notes" aria-labelledby="ref-title">
+    <div class="ref-head"><h1 id="ref-title">Refresher</h1><span>JPT 311 · Page 1</span></div>
+    <h2>HOA Notes</h2>
+    <div class="ref-question"><div>Question 5 · Prehistoric architecture</div>
+      <h3>Where are the Callanish Stones?</h3>
+      <p>Look for a central stone circle with rows of standing stones that form a cross.</p>
+    </div>
+    <div class="ref-grid">${refresherSites.map(site=>{
+      const name=site.image.split('/').pop();
+      const file='https://commons.wikimedia.org/wiki/File:'+name;
+      const thumb='https://upload.wikimedia.org/wikipedia/commons/thumb/'+site.image+'/'+(site.width||960)+'px-'+name;
+      const correct=site.letter==='B';
+      return `<article class="ref-choice${correct?' ref-correct':''}">
+        <div class="ref-option"><b>${site.letter}</b><h3>${esc(site.location)}</h3>${correct?'<strong>✓ Correct</strong>':''}</div>
+        <button class="ref-photo" type="button" aria-label="Enlarge photo of ${esc(site.name)}"><img src="${thumb}" alt="${esc(site.alt)}" decoding="async"></button>
+        <div class="ref-copy"><h4>${esc(site.name)}</h4>
+          <p>${esc(site.where)}</p><p>${esc(site.feature)}</p>
+        </div>
+        <div class="ref-links"><a href="${esc(site.source)}" target="_blank" rel="noopener noreferrer">Site details ↗</a>
+          <span><a href="${file}" target="_blank" rel="noopener noreferrer">Photo · ${esc(site.by)}</a> · <a href="https://creativecommons.org/licenses/by-sa/${site.license}/" target="_blank" rel="noopener noreferrer">CC BY-SA ${site.license}</a></span>
+        </div>
+      </article>`;
+    }).join('')}</div>
+    <dialog class="ref-zoom" aria-label="Landmark photograph"><button type="button" aria-label="Close photo">×</button><img alt=""><p></p></dialog>
+  </section>`;
+  const zoom=root.querySelector('.ref-zoom');
+  zoom.onclick=e=>{if(e.target===zoom||e.target.closest('button'))zoom.close()};
+  root.querySelectorAll('.ref-photo').forEach((button,i)=>{
+    const im=button.querySelector('img'),site=refresherSites[i];
+    function retry(){
+      if(!im.dataset.retry){
+        im.dataset.retry='1';
+        im.src='https://upload.wikimedia.org/wikipedia/commons/'+site.image;
+      }else{
+        button.hidden=true;
+        button.closest('article').querySelector('.ref-links span a').textContent='View photo · '+site.by+' ↗';
+      }
+    }
+    im.onerror=retry;
+    if(im.complete&&!im.naturalWidth)retry();
+    button.onclick=()=>{
+      const large=zoom.querySelector('img');
+      large.src=im.src;large.alt=im.alt;
+      zoom.querySelector('p').textContent=site.name+' · '+site.location;
+      zoom.showModal();
+    };
+  });
+}
+
+function navRender(){nav.innerHTML=[['home','⌂','Home'],['timeline','▤','Study'],['refresher','↻','Refresher'],['flash','◫','Flashcards'],['quiz','✓','Quiz'],['progress','▥','Progress']].map(([v,g,n])=>'<button class="'+((view===v||(view==='detail'&&v==='timeline')||(['quizrun','result'].includes(view)&&v==='quiz'))?'active':'')+'" data-action="go" data-value="'+v+'"><b>'+g+'</b>'+n+'</button>').join('')}
 const LOCATION_KEY=KEY+'-location';
 let locationTimer;
 function saveLocation(){if(!subject)return;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({subject:subject.id,view,detailId,origin,era,filter,flashEra,scroll:window.scrollY,pane:root.querySelector('.fire-content')?.scrollTop||0,side:root.querySelector('.fire-topic-tabs')?.scrollTop||0,expanded:[...root.querySelectorAll('.toa-expand[open]')].map(x=>x.dataset.topic)}))}catch(e){}}
-function restoreLocation(){let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
+function restoreLocation(){if(location.hash==='#refresher-hoa-5'){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
+window.addEventListener('hashchange',()=>{if(subject&&location.hash==='#refresher-hoa-5')go('refresher')});
 window.addEventListener('pagehide',saveLocation);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocation()});root.addEventListener('toggle',()=>{if(subject)saveLocation()},true);document.addEventListener('scroll',()=>{clearTimeout(locationTimer);locationTimer=setTimeout(saveLocation,250)},true);
-function go(v){view=v;render();window.scrollTo(0,0);saveLocation()}
-function render(){if(subject)queueMicrotask(saveLocation);if(['quiz','mistakes'].includes(view))ensureBank();navRender();if(view==='mistakes')return mistakesPage();if(view==='home')home();else if(view==='timeline')timeline();else if(view==='detail')detail();else if(view==='flash')flashPage();else if(view==='quiz')quizSetup();else if(view==='quizrun')quizPage();else if(view==='result')result();else if(view==='progress')progress();else if(view==='bookmarks')bookmarks();else if(view==='settings')settings();else home()}
+function go(v){if(location.hash==='#refresher-hoa-5'&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
+function render(){if(subject)queueMicrotask(saveLocation);if(['quiz','mistakes'].includes(view))ensureBank();navRender();if(view==='refresher')return refresherPage();if(view==='mistakes')return mistakesPage();if(view==='home')home();else if(view==='timeline')timeline();else if(view==='detail')detail();else if(view==='flash')flashPage();else if(view==='quiz')quizSetup();else if(view==='quizrun')quizPage();else if(view==='result')result();else if(view==='progress')progress();else if(view==='bookmarks')bookmarks();else if(view==='settings')settings();else home()}
 function tile(g,t,d,a,v=''){return '<button class="tile" data-action="'+a+'" data-value="'+esc(v)+'"><div class="glyph">'+g+'</div><b>'+t+'</b><span>'+d+'</span></button>'}
 function home(){const s=stats();root.innerHTML='<div class="chips">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="subject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+'</div><div class="hero"><span class="eyebrow">ALE Review · '+esc(subject.short)+'</span><h1>'+esc(subject.name)+'</h1><p>'+(subject.id==='green'?'Study all 107 Green Building Code worksheet entries, with practical questions and source notes.':subject.id==='fire'?'Study the uploaded Fire Code requirements and definitions.':'Connect the style, period, architect and structure. Learn first, then recall without clues.')+'</p><div class="between"><b>'+s.studied+' / '+topics.length+' items studied</b><b>'+fmt(s.studied,topics.length)+'%</b></div><div class="bar"><i style="width:'+fmt(s.studied,topics.length)+'%"></i></div><button class="primary lime full" style="margin-top:18px" data-action="continue">Continue studying</button></div><div class="statrow"><div class="stat"><b>'+topics.length+'</b><span>Study topics</span></div><div class="stat"><b>'+(bankCache.has(subject.id)?bank.length:'Ready')+'</b><span>Quiz questions</span></div><div class="stat"><b>'+fmt(s.correct,s.attempts)+'%</b><span>Quiz accuracy</span></div></div><h2>Study tools</h2><div class="grid">'+tile('▤','Study lessons','Browse subject topics','go','timeline')+tile('◫','Flashcards','Active recall and mastery tracking','go','flash')+tile('✓','Practice quizzes','Shuffled questions with explanations','go','quiz')+tile('↻','Retry mistakes',''+s.mistakes+' questions need review','mistakeQuiz')+tile('☆','Saved topics',''+s.bookmarks+' bookmarked topics','go','bookmarks')+tile('▥','Study progress','Review accuracy and quiz history','go','progress')+'</div><h2>Subjects</h2><div class="stack">'+catalog.subjects.map(x=>'<button class="card between" data-action="subject" data-value="'+esc(x.id)+'"><div><h3>'+esc(x.name)+'</h3><div class="meta">'+x.topics.length+' topics</div></div><span class="pill">'+(x.id===subject.id?'Active':'Study')+'</span></button>').join('')+'<p class="note">More ALE subjects can be added through future app updates.</p></div>'}
 function eraOptions(selected){return unique(['All',...topics.map(t=>t.era)]).map(x=>'<option '+(x===selected?'selected':'')+' value="'+esc(x)+'">'+esc(x==='All'?(isCodeSubject()?'All sections':'All periods'):x)+'</option>').join('')}
