@@ -756,7 +756,7 @@ function hoaBlockParts(text){
   const start=line.search(/\S/),trimmed=line.slice(start);let cuts=[start];
   const bare=trimmed.match(/^(\d{1,2})\s+(?=[A-ZÁÉÍÓÚÑ])/);
   const numbered=prefix.test(trimmed)||!!(bare&&lastNumber>0&&Number(bare[1])===lastNumber+1);
-  for(const m of line.matchAll(/(?:^|\s)(?:•|(?:\d{1,2}|[A-Z])[.)](?=\s+[A-Za-z]))(?=\s|$)/g)){
+  for(const m of line.matchAll(/(?:^|\s)(?:•|\d{1,2}[.)](?=\s+[A-Za-z]))(?=\s|$)/g)){
    const pos=m.index+(m[0].startsWith(' ')?1:0);
    if(pos>start&&(line[pos]==='•'||numbered))cuts.push(pos);
   }
