@@ -1,0 +1,4076 @@
+{
+  "id": "green",
+  "short": "Green Building Code",
+  "name": "Philippine Green Building Code",
+  "description": "All 107 numbered entries from 05 GREEN BLDG. CODE.xlsx, with source wording retained and clarified questions. References are from the 2015 code.",
+  "sourceWorkbook": "05 GREEN BLDG. CODE.xlsx",
+  "referenceUrl": "https://www.dpwh.gov.ph/dpwh/sites/default/files/PGBCode%20User%20Guide%20Manual.pdf",
+  "topics": [
+    {
+      "id": "green-001",
+      "number": 1,
+      "sourceNumber": "1",
+      "sourceRow": 6,
+      "sourcePrompt": "Approval of The Philippine Green Building Code",
+      "sourceAnswer": "June 22, 2015",
+      "sourceSection": "General information",
+      "sourceUnit": "",
+      "title": "June 22, 2015",
+      "answer": "June 22, 2015",
+      "clue": "On what date was the Philippine Green Building Code approved?",
+      "era": "General information",
+      "period": "General information",
+      "architects": [],
+      "structures": [
+        "June 22, 2015"
+      ],
+      "scenario": "An architect is writing the historical introduction of a sustainability compliance report. Which approval date belongs to the Philippine Green Building Code?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "June 22, 2014",
+          "why": "This does not match the reference for this situation. The applicable answer is June 22, 2015.",
+          "topic": "green-001"
+        },
+        {
+          "label": "June 22, 2016",
+          "why": "This does not match the reference for this situation. The applicable answer is June 22, 2015.",
+          "topic": "green-001"
+        },
+        {
+          "label": "December 19, 2008",
+          "why": "This does not match the reference for this situation. The applicable answer is June 22, 2015.",
+          "topic": "green-001"
+        }
+      ]
+    },
+    {
+      "id": "green-002",
+      "number": 2,
+      "sourceNumber": "2",
+      "sourceRow": 9,
+      "sourcePrompt": "Is the practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative \nimpact of buildings on human health and the environment.",
+      "sourceAnswer": "Green Building",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Green Building",
+      "answer": "Green Building",
+      "clue": "The practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative impact of buildings on human health and the environment.",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Green Building"
+      ],
+      "scenario": "A proposed mixed-use building minimizes resource consumption, protects the site and reduces adverse environmental and health impacts. What design approach is the team practicing?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Indoor Environmental Quality (IEQ)",
+          "why": "This belongs to a different worksheet entry: conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort — Indoor Environmental Quality (IEQ)",
+          "topic": "green-016"
+        },
+        {
+          "label": "Heat Island Effect (HIE)",
+          "why": "This belongs to a different worksheet entry: describes built up areas that are hotter than nearby rural areas — Heat Island Effect (HIE)",
+          "topic": "green-014"
+        },
+        {
+          "label": "Material Recovery Facility (MRF)",
+          "why": "This belongs to a different worksheet entry: a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound manner — Material Recovery Facility (MRF)",
+          "topic": "green-018"
+        }
+      ]
+    },
+    {
+      "id": "green-003",
+      "number": 3,
+      "sourceNumber": "3",
+      "sourceRow": 10,
+      "sourcePrompt": "Trade association representing manufacturers of HVACR and water heating equipment within the global industry",
+      "sourceAnswer": "Air-Conditioning, Heating, and \nRefrigeration Institute (AHRI)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+      "answer": "Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+      "clue": "Trade association representing manufacturers of HVACR and water heating equipment within the global industry",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Air-Conditioning, Heating, and Refrigeration Institute (AHRI)"
+      ],
+      "scenario": "A mechanical engineer needs equipment performance certifications from the international trade association representing HVACR and water-heating manufacturers. Which organization should be consulted?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "why": "This belongs to a different worksheet entry: Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry — American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "topic": "green-004"
+        },
+        {
+          "label": "Department of Energy (DOE)",
+          "why": "This belongs to a different worksheet entry: The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all plans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and conservation — Department of Energy (DOE)",
+          "topic": "green-009"
+        },
+        {
+          "label": "Environmental Management Bureau (EMB)",
+          "why": "This belongs to a different worksheet entry: national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants — Environmental Management Bureau (EMB)",
+          "topic": "green-013"
+        }
+      ]
+    },
+    {
+      "id": "green-004",
+      "number": 4,
+      "sourceNumber": "4",
+      "sourceRow": 11,
+      "sourcePrompt": "Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building \nsystems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry",
+      "sourceAnswer": "American Society of Heating, \nRefrigerating and Air-Conditioning \nEngineers (ASHRAE)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+      "answer": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+      "clue": "Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)"
+      ],
+      "scenario": "A designer needs technical guidance from the professional society established in 1894 that develops guidance on indoor air quality, building energy and refrigeration. Which organization is this?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+          "why": "This belongs to a different worksheet entry: Trade association representing manufacturers of HVACR and water heating equipment within the global industry — Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+          "topic": "green-003"
+        },
+        {
+          "label": "Department of Energy (DOE)",
+          "why": "This belongs to a different worksheet entry: The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all plans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and conservation — Department of Energy (DOE)",
+          "topic": "green-009"
+        },
+        {
+          "label": "Department of Environment and Natural Resources (DENR)",
+          "why": "This belongs to a different worksheet entry: the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing rules governing the use and development of the country's natural resources — Department of Environment and Natural Resources (DENR)",
+          "topic": "green-010"
+        }
+      ]
+    },
+    {
+      "id": "green-005",
+      "number": 5,
+      "sourceNumber": "5",
+      "sourceRow": 12,
+      "sourcePrompt": "Amount of heat energy needed to raise the temperature of one pound of water by one degree Fahrenheit",
+      "sourceAnswer": "British Thermal Unit (BTU)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "British Thermal Unit (BTU)",
+      "answer": "British Thermal Unit (BTU)",
+      "clue": "Amount of heat energy needed to raise the temperature of one pound of water by one degree Fahrenheit",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "British Thermal Unit (BTU)"
+      ],
+      "scenario": "During an HVAC review, the engineer describes the heat required to raise one pound of water by one Fahrenheit degree. Which heat-energy unit is being used?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Coefficient of Performance (COP)",
+          "why": "This belongs to a different worksheet entry: Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs — Coefficient of Performance (COP)",
+          "topic": "green-006"
+        },
+        {
+          "label": "Lighting Power Density (LPD)",
+          "why": "This belongs to a different worksheet entry: amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space — Lighting Power Density (LPD)",
+          "topic": "green-017"
+        },
+        {
+          "label": "R-Value",
+          "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
+          "topic": "green-022"
+        }
+      ]
+    },
+    {
+      "id": "green-006",
+      "number": 6,
+      "sourceNumber": "6",
+      "sourceRow": 13,
+      "sourcePrompt": "Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs",
+      "sourceAnswer": "Coefficient of Performance (COP)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Coefficient of Performance (COP)",
+      "answer": "Coefficient of Performance (COP)",
+      "clue": "Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Coefficient of Performance (COP)"
+      ],
+      "scenario": "Two heat pumps deliver the same heat output, but one consumes less electrical energy. Which ratio should the engineer compare to identify the more efficient machine?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Energy Efficiency Ratio (EER)",
+          "why": "This belongs to a different worksheet entry: energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws — Energy Efficiency Ratio (EER)",
+          "topic": "green-011"
+        },
+        {
+          "label": "Seasonal Energy Efficiency Ratio (SEER)",
+          "why": "This belongs to a different worksheet entry: energy efficiency rating for central air conditioners — Seasonal Energy Efficiency Ratio (SEER)",
+          "topic": "green-023"
+        },
+        {
+          "label": "Overall Thermal Transfer Value (OTTV)",
+          "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
+          "topic": "green-019"
+        }
+      ]
+    },
+    {
+      "id": "green-007",
+      "number": 7,
+      "sourceNumber": "7",
+      "sourceRow": 14,
+      "sourcePrompt": "The natural light of day, which is a combination of all direct and indirect sunlight during the daytime",
+      "sourceAnswer": "Daylight",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Daylight",
+      "answer": "Daylight",
+      "clue": "The natural light of day, which is a combination of all direct and indirect sunlight during the daytime",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Daylight"
+      ],
+      "scenario": "A library reduces the use of artificial lighting by admitting direct sunlight and reflected natural light through its glazing. What light source is being used?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Daylight Zone",
+          "why": "This belongs to a different worksheet entry: Area substantially illuminated by daylight consistently receiving significant quantities of daylight during the day — Daylight Zone",
+          "topic": "green-008"
+        },
+        {
+          "label": "Visible Transmittance (Tvis)",
+          "why": "This belongs to a different worksheet entry: The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing — Visible Transmittance (Tvis)",
+          "topic": "green-030"
+        },
+        {
+          "label": "Outside Supply Air (OSA)",
+          "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
+          "topic": "green-020"
+        }
+      ]
+    },
+    {
+      "id": "green-008",
+      "number": 8,
+      "sourceNumber": "8",
+      "sourceRow": 15,
+      "sourcePrompt": "Area substantially illuminated by daylight consistently receiving significant quantities of daylight during the day",
+      "sourceAnswer": "Daylight Zone",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Daylight Zone",
+      "answer": "Daylight Zone",
+      "clue": "Area substantially illuminated by daylight consistently receiving significant quantities of daylight during the day",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Daylight Zone"
+      ],
+      "scenario": "Workstations near an office facade receive substantial natural illumination consistently throughout the day. What is this part of the floor plan called?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Daylight",
+          "why": "This belongs to a different worksheet entry: The natural light of day, which is a combination of all direct and indirect sunlight during the daytime — Daylight",
+          "topic": "green-007"
+        },
+        {
+          "label": "Outside Supply Air (OSA)",
+          "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
+          "topic": "green-020"
+        },
+        {
+          "label": "Indoor Environmental Quality (IEQ)",
+          "why": "This belongs to a different worksheet entry: conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort — Indoor Environmental Quality (IEQ)",
+          "topic": "green-016"
+        }
+      ]
+    },
+    {
+      "id": "green-009",
+      "number": 9,
+      "sourceNumber": "9",
+      "sourceRow": 16,
+      "sourcePrompt": "The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all \nplans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and \nconservation",
+      "sourceAnswer": "Department of Energy (DOE)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Department of Energy (DOE)",
+      "answer": "Department of Energy (DOE)",
+      "clue": "The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all plans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and conservation",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Department of Energy (DOE)"
+      ],
+      "scenario": "An architect needs Philippine national government guidance on energy utilization, distribution and conservation for an energy-efficient development. Which department has that mandate?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Department of Environment and Natural Resources (DENR)",
+          "why": "This belongs to a different worksheet entry: the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing rules governing the use and development of the country's natural resources — Department of Environment and Natural Resources (DENR)",
+          "topic": "green-010"
+        },
+        {
+          "label": "Environmental Management Bureau (EMB)",
+          "why": "This belongs to a different worksheet entry: national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants — Environmental Management Bureau (EMB)",
+          "topic": "green-013"
+        },
+        {
+          "label": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "why": "This belongs to a different worksheet entry: Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry — American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "topic": "green-004"
+        }
+      ]
+    },
+    {
+      "id": "green-010",
+      "number": 10,
+      "sourceNumber": "10",
+      "sourceRow": 17,
+      "sourcePrompt": "the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing\nrules governing the use and development of the country's natural resources",
+      "sourceAnswer": "Department of Environment and \nNatural Resources (DENR)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Department of Environment and Natural Resources (DENR)",
+      "answer": "Department of Environment and Natural Resources (DENR)",
+      "clue": "the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing rules governing the use and development of the country's natural resources",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Department of Environment and Natural Resources (DENR)"
+      ],
+      "scenario": "A proposed resort must comply with regulations governing the protection and management of the country's natural resources. Which executive department is responsible?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Department of Energy (DOE)",
+          "why": "This belongs to a different worksheet entry: The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all plans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and conservation — Department of Energy (DOE)",
+          "topic": "green-009"
+        },
+        {
+          "label": "Environmental Management Bureau (EMB)",
+          "why": "This belongs to a different worksheet entry: national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants — Environmental Management Bureau (EMB)",
+          "topic": "green-013"
+        },
+        {
+          "label": "Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+          "why": "This belongs to a different worksheet entry: Trade association representing manufacturers of HVACR and water heating equipment within the global industry — Air-Conditioning, Heating, and Refrigeration Institute (AHRI)",
+          "topic": "green-003"
+        }
+      ]
+    },
+    {
+      "id": "green-011",
+      "number": 11,
+      "sourceNumber": "11",
+      "sourceRow": 18,
+      "sourcePrompt": "energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws",
+      "sourceAnswer": "Energy Efficiency Ratio (EER)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Energy Efficiency Ratio (EER)",
+      "answer": "Energy Efficiency Ratio (EER)",
+      "clue": "energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Energy Efficiency Ratio (EER)"
+      ],
+      "scenario": "A client compares room air conditioners by cooling capacity in BTU per hour divided by electrical watts at the rated condition. Which efficiency metric is relevant?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Coefficient of Performance (COP)",
+          "why": "This belongs to a different worksheet entry: Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs — Coefficient of Performance (COP)",
+          "topic": "green-006"
+        },
+        {
+          "label": "Seasonal Energy Efficiency Ratio (SEER)",
+          "why": "This belongs to a different worksheet entry: energy efficiency rating for central air conditioners — Seasonal Energy Efficiency Ratio (SEER)",
+          "topic": "green-023"
+        },
+        {
+          "label": "Lighting Power Density (LPD)",
+          "why": "This belongs to a different worksheet entry: amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space — Lighting Power Density (LPD)",
+          "topic": "green-017"
+        }
+      ]
+    },
+    {
+      "id": "green-012",
+      "number": 12,
+      "sourceNumber": "12",
+      "sourceRow": 19,
+      "sourcePrompt": "an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air",
+      "sourceAnswer": "Enthalpy Recovery Wheel",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Enthalpy Recovery Wheel",
+      "answer": "Enthalpy Recovery Wheel",
+      "clue": "an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Enthalpy Recovery Wheel"
+      ],
+      "scenario": "An air handling unit recovers both temperature and humidity from exhaust air before supplying outdoor air to a humid office. Which recovery device is being specified?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Photoelectric Sensor",
+          "why": "This belongs to a different worksheet entry: a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric receiver — Photoelectric Sensor",
+          "topic": "green-021"
+        },
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        },
+        {
+          "label": "Ventilation",
+          "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
+          "topic": "green-029"
+        }
+      ]
+    },
+    {
+      "id": "green-013",
+      "number": 13,
+      "sourceNumber": "13",
+      "sourceRow": 20,
+      "sourcePrompt": "national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants",
+      "sourceAnswer": "Environmental Management \nBureau (EMB)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Environmental Management Bureau (EMB)",
+      "answer": "Environmental Management Bureau (EMB)",
+      "clue": "national authority in the Philippines that sets air and water quality standards and monitors ambient and point source pollutants",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Environmental Management Bureau (EMB)"
+      ],
+      "scenario": "A development's environmental monitoring team needs the Philippine authority responsible for air and water quality standards and pollutant monitoring. Which bureau should it consult?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Department of Energy (DOE)",
+          "why": "This belongs to a different worksheet entry: The executive department of the Philippine Government responsible for preparing, integrating, coordinating, supervising and controlling all plans, programs, projects and activities of the Government relative to energy exploration, development, utilization, distribution and conservation — Department of Energy (DOE)",
+          "topic": "green-009"
+        },
+        {
+          "label": "Department of Environment and Natural Resources (DENR)",
+          "why": "This belongs to a different worksheet entry: the executive department of the Philippine Government responsible for supervising and managing the different programs and implementing rules governing the use and development of the country's natural resources — Department of Environment and Natural Resources (DENR)",
+          "topic": "green-010"
+        },
+        {
+          "label": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "why": "This belongs to a different worksheet entry: Global society founded in 1894, advancing human well-being through sustainable technology for the built environment with focus on building systems, energy efficiency, indoor air quality, refrigeration and sustainability within the industry — American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+          "topic": "green-004"
+        }
+      ]
+    },
+    {
+      "id": "green-014",
+      "number": 14,
+      "sourceNumber": "14",
+      "sourceRow": 21,
+      "sourcePrompt": "describes built up areas that are hotter than nearby rural areas",
+      "sourceAnswer": "Heat Island Effect (HIE)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Heat Island Effect (HIE)",
+      "answer": "Heat Island Effect (HIE)",
+      "clue": "describes built up areas that are hotter than nearby rural areas",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Heat Island Effect (HIE)"
+      ],
+      "scenario": "Residents of a densely paved district experience higher outdoor temperatures than those in nearby rural communities. What phenomenon explains the difference?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Indoor Environmental Quality (IEQ)",
+          "why": "This belongs to a different worksheet entry: conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort — Indoor Environmental Quality (IEQ)",
+          "topic": "green-016"
+        },
+        {
+          "label": "Solar Reflectance Index (SRI)",
+          "why": "This belongs to a different worksheet entry: a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little reflectance thereby having higher temperatures — Solar Reflectance Index (SRI)",
+          "topic": "green-026"
+        },
+        {
+          "label": "Green Building",
+          "why": "This belongs to a different worksheet entry: The practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative impact of buildings on human health and the environment. — Green Building",
+          "topic": "green-002"
+        }
+      ]
+    },
+    {
+      "id": "green-015",
+      "number": 15,
+      "sourceNumber": "15",
+      "sourceRow": 22,
+      "sourcePrompt": "system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort",
+      "sourceAnswer": "Heating, Ventilating and \nAir Conditioning (HVAC)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Heating, Ventilating and Air Conditioning (HVAC)",
+      "answer": "Heating, Ventilating and Air Conditioning (HVAC)",
+      "clue": "system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Heating, Ventilating and Air Conditioning (HVAC)"
+      ],
+      "scenario": "A hospital mechanical plan combines filtered fresh air, temperature control and ventilation to maintain indoor comfort. What building service system provides these functions?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        },
+        {
+          "label": "Ventilation",
+          "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
+          "topic": "green-029"
+        },
+        {
+          "label": "Outside Supply Air (OSA)",
+          "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
+          "topic": "green-020"
+        }
+      ]
+    },
+    {
+      "id": "green-016",
+      "number": 16,
+      "sourceNumber": "16",
+      "sourceRow": 23,
+      "sourcePrompt": "conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control \nover lighting and thermal comfort",
+      "sourceAnswer": "Indoor Environmental Quality (IEQ)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Indoor Environmental Quality (IEQ)",
+      "answer": "Indoor Environmental Quality (IEQ)",
+      "clue": "conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Indoor Environmental Quality (IEQ)"
+      ],
+      "scenario": "A post-occupancy evaluation examines indoor air, daylight, views, acoustics and occupant control of temperature and lighting. Which overall quality is being assessed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        },
+        {
+          "label": "Daylight Zone",
+          "why": "This belongs to a different worksheet entry: Area substantially illuminated by daylight consistently receiving significant quantities of daylight during the day — Daylight Zone",
+          "topic": "green-008"
+        },
+        {
+          "label": "Green Building",
+          "why": "This belongs to a different worksheet entry: The practice of adopting measures that promote resource management efficiency and site sustainability while minimizing the negative impact of buildings on human health and the environment. — Green Building",
+          "topic": "green-002"
+        }
+      ]
+    },
+    {
+      "id": "green-017",
+      "number": 17,
+      "sourceNumber": "17",
+      "sourceRow": 24,
+      "sourcePrompt": "amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space",
+      "sourceAnswer": "Lighting Power Density (LPD)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Lighting Power Density (LPD)",
+      "answer": "Lighting Power Density (LPD)",
+      "clue": "amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Lighting Power Density (LPD)"
+      ],
+      "scenario": "A lighting designer divides the installed electric lighting wattage by the area served to assess energy use. Which metric is being calculated?",
+      "sourceNote": "LPD is lighting wattage divided by area. The code's tabulated limits use W/m² for most spaces, and W per linear metre for entrances.",
+      "quizOthers": [
+        {
+          "label": "Overall Thermal Transfer Value (OTTV)",
+          "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
+          "topic": "green-019"
+        },
+        {
+          "label": "Window to Wall Ratio (WWR)",
+          "why": "This belongs to a different worksheet entry: Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) — Window to Wall Ratio (WWR)",
+          "topic": "green-033"
+        },
+        {
+          "label": "Energy Efficiency Ratio (EER)",
+          "why": "This belongs to a different worksheet entry: energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws — Energy Efficiency Ratio (EER)",
+          "topic": "green-011"
+        }
+      ]
+    },
+    {
+      "id": "green-018",
+      "number": 18,
+      "sourceNumber": "18",
+      "sourceRow": 25,
+      "sourcePrompt": "a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound \nmanner",
+      "sourceAnswer": "Material Recovery Facility (MRF)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Material Recovery Facility (MRF)",
+      "answer": "Material Recovery Facility (MRF)",
+      "clue": "a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound manner",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Material Recovery Facility (MRF)"
+      ],
+      "scenario": "A condominium provides a designated space where recyclable materials and compostables are sorted and temporarily stored before collection. What is the facility called?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Sewage Treatment Plant (STP)",
+          "why": "This belongs to a different worksheet entry: an industrial structure designed to remove biological or chemical waste products from water, thereby permitting the treated water to be used for other purposes — Sewage Treatment Plant (STP)",
+          "topic": "green-024"
+        },
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        },
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        }
+      ]
+    },
+    {
+      "id": "green-019",
+      "number": 19,
+      "sourceNumber": "19",
+      "sourceRow": 26,
+      "sourcePrompt": "measure of the energy consumption of a building envelope",
+      "sourceAnswer": "Overall Thermal Transfer \nValue (OTTV)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Overall Thermal Transfer Value (OTTV)",
+      "answer": "Overall Thermal Transfer Value (OTTV)",
+      "clue": "measure of the energy consumption of a building envelope",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Overall Thermal Transfer Value (OTTV)"
+      ],
+      "scenario": "During facade energy analysis, the architect compares overall heat transfer through alternative building envelopes. Which metric is used in the reviewer?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "U-Value",
+          "why": "This belongs to a different worksheet entry: describes how well a building element conducts heat, measuring the rate of heat transfer through a building element over a given area, under standardized conditions — U-Value",
+          "topic": "green-028"
+        },
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        },
+        {
+          "label": "R-Value",
+          "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
+          "topic": "green-022"
+        }
+      ]
+    },
+    {
+      "id": "green-020",
+      "number": 20,
+      "sourceNumber": "20",
+      "sourceRow": 27,
+      "sourcePrompt": "air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity",
+      "sourceAnswer": "Outside Supply Air (OSA)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Outside Supply Air (OSA)",
+      "answer": "Outside Supply Air (OSA)",
+      "clue": "air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Outside Supply Air (OSA)"
+      ],
+      "scenario": "An air handling system supplies conditioned and filtered air containing the required minimum fresh outdoor air. What is this air called?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Ventilation",
+          "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
+          "topic": "green-029"
+        },
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        },
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        }
+      ]
+    },
+    {
+      "id": "green-021",
+      "number": 21,
+      "sourceNumber": "21",
+      "sourceRow": 28,
+      "sourcePrompt": "a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric \nreceiver",
+      "sourceAnswer": "Photoelectric Sensor",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Photoelectric Sensor",
+      "answer": "Photoelectric Sensor",
+      "clue": "a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric receiver",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Photoelectric Sensor"
+      ],
+      "scenario": "An automatic doorway determines whether an object is present by transmitting a light beam toward a receiver. Which sensing device is this?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        },
+        {
+          "label": "Sun breaker",
+          "why": "This belongs to a different worksheet entry: feature of a building commonly used as external shading devices, which reduces heat gain within that building by deflecting solar rays to reduce energy cooling loads — Sun breaker",
+          "topic": "green-027"
+        },
+        {
+          "label": "Weather Stripping",
+          "why": "This belongs to a different worksheet entry: Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external extremes in temperature. — Weather Stripping",
+          "topic": "green-032"
+        }
+      ]
+    },
+    {
+      "id": "green-022",
+      "number": 22,
+      "sourceNumber": "22",
+      "sourceRow": 29,
+      "sourcePrompt": "resistance value or the capacity to resist heat loss or its thermal resistance",
+      "sourceAnswer": "R-Value",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "R-Value",
+      "answer": "R-Value",
+      "clue": "resistance value or the capacity to resist heat loss or its thermal resistance",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "R-Value"
+      ],
+      "scenario": "A roof designer selects greater thermal resistance to slow conductive heat loss or gain. Which material rating should increase?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "U-Value",
+          "why": "This belongs to a different worksheet entry: describes how well a building element conducts heat, measuring the rate of heat transfer through a building element over a given area, under standardized conditions — U-Value",
+          "topic": "green-028"
+        },
+        {
+          "label": "Overall Thermal Transfer Value (OTTV)",
+          "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
+          "topic": "green-019"
+        },
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        }
+      ]
+    },
+    {
+      "id": "green-023",
+      "number": 23,
+      "sourceNumber": "23",
+      "sourceRow": 30,
+      "sourcePrompt": "energy efficiency rating for central air conditioners",
+      "sourceAnswer": "Seasonal Energy Efficiency \nRatio (SEER)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Seasonal Energy Efficiency Ratio (SEER)",
+      "answer": "Seasonal Energy Efficiency Ratio (SEER)",
+      "clue": "energy efficiency rating for central air conditioners",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Seasonal Energy Efficiency Ratio (SEER)"
+      ],
+      "scenario": "An owner compares central air conditioners on seasonal cooling performance rather than just efficiency at one rated condition. Which rating is appropriate?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Energy Efficiency Ratio (EER)",
+          "why": "This belongs to a different worksheet entry: energy efficiency rating for room air conditioners that lists how many Btu per hour are used for each watt of power it draws — Energy Efficiency Ratio (EER)",
+          "topic": "green-011"
+        },
+        {
+          "label": "Coefficient of Performance (COP)",
+          "why": "This belongs to a different worksheet entry: Ratio of heating or cooling provided to electrical energy consumed where higher COPs equate to lower operating costs — Coefficient of Performance (COP)",
+          "topic": "green-006"
+        },
+        {
+          "label": "Lighting Power Density (LPD)",
+          "why": "This belongs to a different worksheet entry: amount of electric lighting, usually measured in watts per square foot, being used to illuminate a given space — Lighting Power Density (LPD)",
+          "topic": "green-017"
+        }
+      ]
+    },
+    {
+      "id": "green-024",
+      "number": 24,
+      "sourceNumber": "24",
+      "sourceRow": 31,
+      "sourcePrompt": "an industrial structure designed to remove biological or chemical waste products from water, thereby permitting the treated water to be \nused for other purposes",
+      "sourceAnswer": "Sewage Treatment Plant (STP)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Sewage Treatment Plant (STP)",
+      "answer": "Sewage Treatment Plant (STP)",
+      "clue": "an industrial structure designed to remove biological or chemical waste products from water, thereby permitting the treated water to be used for other purposes",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Sewage Treatment Plant (STP)"
+      ],
+      "scenario": "A development treats wastewater to remove biological and chemical contaminants so the treated water may be used for appropriate purposes. Which facility performs this treatment?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Material Recovery Facility (MRF)",
+          "why": "This belongs to a different worksheet entry: a facility designed to receive, sort, process, and store compostable and recyclable materials efficiently and in an environmentally sound manner — Material Recovery Facility (MRF)",
+          "topic": "green-018"
+        },
+        {
+          "label": "Ventilation",
+          "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
+          "topic": "green-029"
+        },
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        }
+      ]
+    },
+    {
+      "id": "green-025",
+      "number": 25,
+      "sourceNumber": "25",
+      "sourceRow": 32,
+      "sourcePrompt": "fraction of solar gain admitted through a window, expressed as a number between 0 and 1",
+      "sourceAnswer": "Solar Heat Gain Coefficient (SHGC)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Solar Heat Gain Coefficient (SHGC)",
+      "answer": "Solar Heat Gain Coefficient (SHGC)",
+      "clue": "fraction of solar gain admitted through a window, expressed as a number between 0 and 1",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Solar Heat Gain Coefficient (SHGC)"
+      ],
+      "scenario": "Two windows admit different amounts of incident solar energy; the manufacturer lists a dimensionless fraction between zero and one to describe heat gain. What property is listed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Visible Transmittance (Tvis)",
+          "why": "This belongs to a different worksheet entry: The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing — Visible Transmittance (Tvis)",
+          "topic": "green-030"
+        },
+        {
+          "label": "Solar Reflectance Index (SRI)",
+          "why": "This belongs to a different worksheet entry: a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little reflectance thereby having higher temperatures — Solar Reflectance Index (SRI)",
+          "topic": "green-026"
+        },
+        {
+          "label": "Window to Wall Ratio (WWR)",
+          "why": "This belongs to a different worksheet entry: Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) — Window to Wall Ratio (WWR)",
+          "topic": "green-033"
+        }
+      ]
+    },
+    {
+      "id": "green-026",
+      "number": 26,
+      "sourceNumber": "26",
+      "sourceRow": 33,
+      "sourcePrompt": "a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little \nreflectance thereby having higher temperatures",
+      "sourceAnswer": "Solar Reflectance Index (SRI)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Solar Reflectance Index (SRI)",
+      "answer": "Solar Reflectance Index (SRI)",
+      "clue": "a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little reflectance thereby having higher temperatures",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Solar Reflectance Index (SRI)"
+      ],
+      "scenario": "A roofing consultant compares the solar reflectance and heat-emitting characteristics of roof coatings to evaluate their tendency to stay cool in sunlight. Which index is relevant?",
+      "sourceNote": "SRI incorporates solar reflectance and thermal emissivity; it is not itself a percentage of reflected sunlight.",
+      "quizOthers": [
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        },
+        {
+          "label": "Visible Transmittance (Tvis)",
+          "why": "This belongs to a different worksheet entry: The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing — Visible Transmittance (Tvis)",
+          "topic": "green-030"
+        },
+        {
+          "label": "R-Value",
+          "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
+          "topic": "green-022"
+        }
+      ]
+    },
+    {
+      "id": "green-027",
+      "number": 27,
+      "sourceNumber": "27",
+      "sourceRow": 34,
+      "sourcePrompt": "feature of a building commonly used as external shading devices, which reduces heat gain within that building by deflecting solar rays to \nreduce energy cooling loads",
+      "sourceAnswer": "Sun breaker",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Sun breaker",
+      "answer": "Sun breaker",
+      "clue": "feature of a building commonly used as external shading devices, which reduces heat gain within that building by deflecting solar rays to reduce energy cooling loads",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Sun breaker"
+      ],
+      "scenario": "To reduce solar gain, the architect installs projecting exterior fins that intercept direct sunlight before it reaches windows. What are these external shading devices called?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Weather Stripping",
+          "why": "This belongs to a different worksheet entry: Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external extremes in temperature. — Weather Stripping",
+          "topic": "green-032"
+        },
+        {
+          "label": "Photoelectric Sensor",
+          "why": "This belongs to a different worksheet entry: a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric receiver — Photoelectric Sensor",
+          "topic": "green-021"
+        },
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        }
+      ]
+    },
+    {
+      "id": "green-028",
+      "number": 28,
+      "sourceNumber": "28",
+      "sourceRow": 35,
+      "sourcePrompt": "describes how well a building element conducts heat, measuring the rate of heat transfer through a building element over a given area, \nunder standardized conditions",
+      "sourceAnswer": "U-Value",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "U-Value",
+      "answer": "U-Value",
+      "clue": "describes how well a building element conducts heat, measuring the rate of heat transfer through a building element over a given area, under standardized conditions",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "U-Value"
+      ],
+      "scenario": "An engineer compares two wall assemblies according to their rate of heat transfer per unit area and temperature difference. Which value is being compared?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "R-Value",
+          "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
+          "topic": "green-022"
+        },
+        {
+          "label": "Overall Thermal Transfer Value (OTTV)",
+          "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
+          "topic": "green-019"
+        },
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        }
+      ]
+    },
+    {
+      "id": "green-029",
+      "number": 29,
+      "sourceNumber": "29",
+      "sourceRow": 36,
+      "sourcePrompt": "process of supplying or removing air by natural or mechanical means to or from any space.",
+      "sourceAnswer": "Ventilation",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Ventilation",
+      "answer": "Ventilation",
+      "clue": "process of supplying or removing air by natural or mechanical means to or from any space.",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Ventilation"
+      ],
+      "scenario": "An enclosed classroom receives fresh outdoor air and removes stale indoor air through mechanical or natural means. What process is taking place?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        },
+        {
+          "label": "Outside Supply Air (OSA)",
+          "why": "This belongs to a different worksheet entry: air containing at least the minimum volume of outside air filtered and conditioned to the required temperature and humidity — Outside Supply Air (OSA)",
+          "topic": "green-020"
+        },
+        {
+          "label": "Enthalpy Recovery Wheel",
+          "why": "This belongs to a different worksheet entry: an energy recovery device that transfers outgoing temperature and humidity to the incoming outdoor air — Enthalpy Recovery Wheel",
+          "topic": "green-012"
+        }
+      ]
+    },
+    {
+      "id": "green-030",
+      "number": 30,
+      "sourceNumber": "30",
+      "sourceRow": 37,
+      "sourcePrompt": "The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing",
+      "sourceAnswer": "Visible Transmittance (Tvis)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Visible Transmittance (Tvis)",
+      "answer": "Visible Transmittance (Tvis)",
+      "clue": "The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Visible Transmittance (Tvis)"
+      ],
+      "scenario": "A museum lighting designer compares the fraction of incident visible light transmitted through alternative glazing products. Which optical property should be reviewed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        },
+        {
+          "label": "Solar Reflectance Index (SRI)",
+          "why": "This belongs to a different worksheet entry: a measure of a material’s ability to reflect heat with white or light colors having high reflectance and dark or black surfaces with low or little reflectance thereby having higher temperatures — Solar Reflectance Index (SRI)",
+          "topic": "green-026"
+        },
+        {
+          "label": "Window to Wall Ratio (WWR)",
+          "why": "This belongs to a different worksheet entry: Ratio of the total area of a building facade, which is occupied by windows (glass area and frame) — Window to Wall Ratio (WWR)",
+          "topic": "green-033"
+        }
+      ]
+    },
+    {
+      "id": "green-031",
+      "number": 31,
+      "sourceNumber": "31",
+      "sourceRow": 38,
+      "sourcePrompt": "Organic chemicals with have a high vapor pressure at ordinary room temperature that are dangerous to human health or cause harm to the \nenvironment",
+      "sourceAnswer": "Volatile Organic Compound (VOC)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Volatile Organic Compound (VOC)",
+      "answer": "Volatile Organic Compound (VOC)",
+      "clue": "Organic chemicals with have a high vapor pressure at ordinary room temperature that are dangerous to human health or cause harm to the environment",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Volatile Organic Compound (VOC)"
+      ],
+      "scenario": "An interior designer is concerned about paint emissions that readily vaporize at room temperature and may affect human health. What group of organic compounds should be reviewed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Heating, Ventilating and Air Conditioning (HVAC)",
+          "why": "This belongs to a different worksheet entry: system that helps maintain good indoor air quality through adequate ventilation with filtration and provide thermal comfort — Heating, Ventilating and Air Conditioning (HVAC)",
+          "topic": "green-015"
+        },
+        {
+          "label": "Indoor Environmental Quality (IEQ)",
+          "why": "This belongs to a different worksheet entry: conditions inside the building that includes air quality, access to daylight and views, pleasant acoustic conditions, and occupant control over lighting and thermal comfort — Indoor Environmental Quality (IEQ)",
+          "topic": "green-016"
+        },
+        {
+          "label": "Ventilation",
+          "why": "This belongs to a different worksheet entry: process of supplying or removing air by natural or mechanical means to or from any space. — Ventilation",
+          "topic": "green-029"
+        }
+      ]
+    },
+    {
+      "id": "green-032",
+      "number": 32,
+      "sourceNumber": "32",
+      "sourceRow": 39,
+      "sourcePrompt": "Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external \nextremes in temperature.",
+      "sourceAnswer": "Weather Stripping",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Weather Stripping",
+      "answer": "Weather Stripping",
+      "clue": "Narrow piece of material, such as plastic, rubber, felt, or metal, installed around doors and windows to protect an interior from external extremes in temperature.",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Weather Stripping"
+      ],
+      "scenario": "An energy audit reveals air leaking around a door perimeter. Which sealing material can be installed around door or window edges to reduce air leakage?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Sun breaker",
+          "why": "This belongs to a different worksheet entry: feature of a building commonly used as external shading devices, which reduces heat gain within that building by deflecting solar rays to reduce energy cooling loads — Sun breaker",
+          "topic": "green-027"
+        },
+        {
+          "label": "Photoelectric Sensor",
+          "why": "This belongs to a different worksheet entry: a device used to detect the distance, absence, or presence of an object by using a light transmitter, often infrared and a photoelectric receiver — Photoelectric Sensor",
+          "topic": "green-021"
+        },
+        {
+          "label": "R-Value",
+          "why": "This belongs to a different worksheet entry: resistance value or the capacity to resist heat loss or its thermal resistance — R-Value",
+          "topic": "green-022"
+        }
+      ]
+    },
+    {
+      "id": "green-033",
+      "number": 33,
+      "sourceNumber": "33",
+      "sourceRow": 40,
+      "sourcePrompt": "Ratio of the total area of a building facade, which is occupied by windows (glass area and frame)",
+      "sourceAnswer": "Window to Wall Ratio (WWR)",
+      "sourceSection": "Definition of terms (Section 5)",
+      "sourceUnit": "",
+      "title": "Window to Wall Ratio (WWR)",
+      "answer": "Window to Wall Ratio (WWR)",
+      "clue": "Ratio of the total area of a building facade, which is occupied by windows (glass area and frame)",
+      "era": "Definition of terms (Section 5)",
+      "period": "CHAPTER I - SECTION 5 - DEFINITION OF TERMS",
+      "architects": [],
+      "structures": [
+        "Window to Wall Ratio (WWR)"
+      ],
+      "scenario": "An architect divides total window area, including frames, by the area of a building facade to evaluate envelope design. What is this ratio?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Solar Heat Gain Coefficient (SHGC)",
+          "why": "This belongs to a different worksheet entry: fraction of solar gain admitted through a window, expressed as a number between 0 and 1 — Solar Heat Gain Coefficient (SHGC)",
+          "topic": "green-025"
+        },
+        {
+          "label": "Visible Transmittance (Tvis)",
+          "why": "This belongs to a different worksheet entry: The ratio of total transmitted light to total incident light with the higher value allowing more incident light to pass through the glazing — Visible Transmittance (Tvis)",
+          "topic": "green-030"
+        },
+        {
+          "label": "Overall Thermal Transfer Value (OTTV)",
+          "why": "This belongs to a different worksheet entry: measure of the energy consumption of a building envelope — Overall Thermal Transfer Value (OTTV)",
+          "topic": "green-019"
+        }
+      ]
+    },
+    {
+      "id": "green-034",
+      "number": 34,
+      "sourceNumber": "34",
+      "sourceRow": 42,
+      "sourcePrompt": "The GB Code shall be subject to the following performance standards: (Section 9)",
+      "sourceAnswer": "Energy Efficiency, Water Efficiency \nMaterial Sustainability, Solid Waste \nManagement,Site Sustainability, Indoor\nEnvironmental Quality",
+      "sourceSection": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "sourceUnit": "",
+      "title": "Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality",
+      "answer": "Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality",
+      "clue": "Which six performance standards are covered by the Green Building Code under Section 9?",
+      "era": "Section 9 — Performance standards",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality"
+      ],
+      "scenario": "A team is organizing the Green Building Code compliance checklist according to Section 9. Which set lists all six performance categories?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Energy efficiency; water efficiency; material sustainability; solid waste management; structural stability; site sustainability",
+          "why": "This does not match the reference for this situation. The applicable answer is Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality.",
+          "topic": "green-034"
+        },
+        {
+          "label": "Energy efficiency; fire safety; transport planning; solid waste management; site sustainability; indoor environmental quality",
+          "why": "This does not match the reference for this situation. The applicable answer is Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality.",
+          "topic": "green-034"
+        },
+        {
+          "label": "Energy efficiency; water efficiency; material sustainability; acoustic isolation; structural stability; fire safety",
+          "why": "This does not match the reference for this situation. The applicable answer is Energy efficiency; water efficiency; material sustainability; solid waste management; site sustainability; indoor environmental quality.",
+          "topic": "green-034"
+        }
+      ]
+    },
+    {
+      "id": "green-035",
+      "number": 35,
+      "sourceNumber": "35",
+      "sourceRow": 44,
+      "sourcePrompt": "Minimum size of opening requirements for operable windows or balcony door",
+      "sourceAnswer": "10% of the floor area",
+      "sourceSection": "NATURAL VENTILATION (SECTION 10.2)",
+      "sourceUnit": "",
+      "title": "10% of the floor area",
+      "answer": "10% of the floor area",
+      "clue": "Minimum openable area of windows or balcony doors relative to the room floor area (Section 10.2).",
+      "era": "NATURAL VENTILATION (SECTION 10.2)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "10% of the floor area"
+      ],
+      "scenario": "A naturally ventilated room is being reviewed for operable window or balcony-door openings. What minimum percentage of the room floor area is required under Section 10.2?",
+      "sourceNote": "Use the code's applicability and operable opening requirements, not automatically the total glazed area.",
+      "quizOthers": [
+        {
+          "label": "5% of the floor area",
+          "why": "This does not match the reference for this situation. The applicable answer is 10% of the floor area.",
+          "topic": "green-035"
+        },
+        {
+          "label": "15% of the floor area",
+          "why": "This does not match the reference for this situation. The applicable answer is 10% of the floor area.",
+          "topic": "green-035"
+        },
+        {
+          "label": "20% of the floor area",
+          "why": "This does not match the reference for this situation. The applicable answer is 10% of the floor area.",
+          "topic": "green-035"
+        }
+      ]
+    },
+    {
+      "id": "green-036",
+      "number": 36,
+      "sourceNumber": "36",
+      "sourceRow": 46,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for metal roof surfaces",
+      "sourceAnswer": "70",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "70",
+      "answer": "70",
+      "clue": "Section 10.3: For a metal roof that is not white, what is the minimum SRI alternative?",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "70"
+      ],
+      "scenario": "A non-white metal roofing product is proposed for a covered building occupancy. To meet the specified SRI alternative in Section 10.3, what minimum SRI must it have?",
+      "sourceNote": "The provision allows white metal roofing or a minimum SRI of 70. The color values in the following rows are reference ranges, not individual compliance thresholds.",
+      "quizOthers": [
+        {
+          "label": "50",
+          "why": "This does not match the reference for this situation. The applicable answer is 70.",
+          "topic": "green-036"
+        },
+        {
+          "label": "60",
+          "why": "This does not match the reference for this situation. The applicable answer is 70.",
+          "topic": "green-036"
+        },
+        {
+          "label": "80",
+          "why": "This does not match the reference for this situation. The applicable answer is 70.",
+          "topic": "green-036"
+        }
+      ]
+    },
+    {
+      "id": "green-037",
+      "number": 37,
+      "sourceNumber": "37",
+      "sourceRow": 47,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Reflective White (Metal)",
+      "sourceAnswer": "86-92",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "86-92",
+      "answer": "86-92",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Reflective White (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "86-92"
+      ],
+      "scenario": "For a hot-climate roof, a consultant compares reflective white metal coating with other white coatings. Which SRI range is listed for reflective white?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "80-88",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Basic White (Metal) — 80-88",
+          "topic": "green-038"
+        },
+        {
+          "label": "74-80",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal) — 74-80",
+          "topic": "green-039"
+        },
+        {
+          "label": "0-33",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
+          "topic": "green-040"
+        }
+      ]
+    },
+    {
+      "id": "green-038",
+      "number": 38,
+      "sourceNumber": "38",
+      "sourceRow": 48,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Basic White (Metal)",
+      "sourceAnswer": "80-88",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "80-88",
+      "answer": "80-88",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Basic White (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "80-88"
+      ],
+      "scenario": "A contractor proposes ordinary basic white metal coating rather than reflective white. Which reference SRI range should the reviewer associate with basic white?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "86-92",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Reflective White (Metal) — 86-92",
+          "topic": "green-037"
+        },
+        {
+          "label": "74-80",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal) — 74-80",
+          "topic": "green-039"
+        },
+        {
+          "label": "0-33",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
+          "topic": "green-040"
+        }
+      ]
+    },
+    {
+      "id": "green-039",
+      "number": 39,
+      "sourceNumber": "39",
+      "sourceRow": 49,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Beige Tan (Metal)",
+      "sourceAnswer": "74-80",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "74-80",
+      "answer": "74-80",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "74-80"
+      ],
+      "scenario": "A resort's roofing color schedule specifies beige/tan metal panels. Which SRI range belongs to that color in the coating comparison table?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "80-88",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Basic White (Metal) — 80-88",
+          "topic": "green-038"
+        },
+        {
+          "label": "0-33",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
+          "topic": "green-040"
+        },
+        {
+          "label": "86-92",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Reflective White (Metal) — 86-92",
+          "topic": "green-037"
+        }
+      ]
+    },
+    {
+      "id": "green-040",
+      "number": 40,
+      "sourceNumber": "40",
+      "sourceRow": 50,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Dark Brown (Metal)",
+      "sourceAnswer": "0-33",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "0-33",
+      "answer": "0-33",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "0-33"
+      ],
+      "scenario": "An architect is assessing the likely solar performance of dark brown metal panels. Which reference SRI range is associated with dark brown?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "74-80",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal) — 74-80",
+          "topic": "green-039"
+        },
+        {
+          "label": "45-56",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Brown (Metal) — 45-56",
+          "topic": "green-041"
+        },
+        {
+          "label": "80-88",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Basic White (Metal) — 80-88",
+          "topic": "green-038"
+        }
+      ]
+    },
+    {
+      "id": "green-041",
+      "number": 41,
+      "sourceNumber": "41",
+      "sourceRow": 51,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Light to Medium Brown (Metal)",
+      "sourceAnswer": "45-56",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "45-56",
+      "answer": "45-56",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Light to Medium Brown (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "45-56"
+      ],
+      "scenario": "A facade palette includes light-to-medium brown metal roofing. The consultant needs the corresponding tabulated SRI range. Which range is it?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "0-33",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
+          "topic": "green-040"
+        },
+        {
+          "label": "39-63",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Grey (Metal) — 39-63",
+          "topic": "green-042"
+        },
+        {
+          "label": "74-80",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Beige Tan (Metal) — 74-80",
+          "topic": "green-039"
+        }
+      ]
+    },
+    {
+      "id": "green-042",
+      "number": 42,
+      "sourceNumber": "42",
+      "sourceRow": 52,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Light to Medium Grey (Metal)",
+      "sourceAnswer": "39-63",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "39-63",
+      "answer": "39-63",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Light to Medium Grey (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "39-63"
+      ],
+      "scenario": "A proposed service building uses light-to-medium grey metal roofing. What SRI range is listed for this coating in the reference table?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "45-56",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Brown (Metal) — 45-56",
+          "topic": "green-041"
+        },
+        {
+          "label": "0-41",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Grey (Metal) — 0-41",
+          "topic": "green-043"
+        },
+        {
+          "label": "0-33",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Brown (Metal) — 0-33",
+          "topic": "green-040"
+        }
+      ]
+    },
+    {
+      "id": "green-043",
+      "number": 43,
+      "sourceNumber": "43",
+      "sourceRow": 53,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Dark Grey (Metal)",
+      "sourceAnswer": "0-41",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "0-41",
+      "answer": "0-41",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Dark Grey (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "0-41"
+      ],
+      "scenario": "A client prefers a dark grey metal roof. Before discussing compliance, the architect checks the typical reference SRI for that color. Which range is listed?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "39-63",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Grey (Metal) — 39-63",
+          "topic": "green-042"
+        },
+        {
+          "label": "23-30",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Blue (Metal) — 23-30",
+          "topic": "green-044"
+        },
+        {
+          "label": "45-56",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Brown (Metal) — 45-56",
+          "topic": "green-041"
+        }
+      ]
+    },
+    {
+      "id": "green-044",
+      "number": 44,
+      "sourceNumber": "44",
+      "sourceRow": 54,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Blue (Metal)",
+      "sourceAnswer": "23-30",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "23-30",
+      "answer": "23-30",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Blue (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "23-30"
+      ],
+      "scenario": "A roofing schedule calls for blue metal panels. Which SRI range is associated with blue (not light-to-medium blue) in the table?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "0-41",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Grey (Metal) — 0-41",
+          "topic": "green-043"
+        },
+        {
+          "label": "35-38",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Blue (Metal) — 35-38",
+          "topic": "green-045"
+        },
+        {
+          "label": "39-63",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Grey (Metal) — 39-63",
+          "topic": "green-042"
+        }
+      ]
+    },
+    {
+      "id": "green-045",
+      "number": 45,
+      "sourceNumber": "45",
+      "sourceRow": 55,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Light to Medium Blue (Metal)",
+      "sourceAnswer": "35-38",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "35-38",
+      "answer": "35-38",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Light to Medium Blue (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "35-38"
+      ],
+      "scenario": "A designer compares conventional blue against light-to-medium blue coated metal for a roof. Which reference SRI range belongs to the lighter blue category?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "23-30",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Blue (Metal) — 23-30",
+          "topic": "green-044"
+        },
+        {
+          "label": "28-36",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
+          "topic": "green-046"
+        },
+        {
+          "label": "0-41",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Dark Grey (Metal) — 0-41",
+          "topic": "green-043"
+        }
+      ]
+    },
+    {
+      "id": "green-046",
+      "number": 46,
+      "sourceNumber": "46",
+      "sourceRow": 56,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Red (Metal)",
+      "sourceAnswer": "28-36",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "28-36",
+      "answer": "28-36",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Red (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "28-36"
+      ],
+      "scenario": "A facilities engineer reviews regular red metal roof coating rather than terracotta red. Which SRI range is listed for red?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "35-38",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Blue (Metal) — 35-38",
+          "topic": "green-045"
+        },
+        {
+          "label": "38-40",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Terracotta Red (Metal) — 38-40",
+          "topic": "green-047"
+        },
+        {
+          "label": "23-30",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Blue (Metal) — 23-30",
+          "topic": "green-044"
+        }
+      ]
+    },
+    {
+      "id": "green-047",
+      "number": 47,
+      "sourceNumber": "47",
+      "sourceRow": 57,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Terracotta Red (Metal)",
+      "sourceAnswer": "38-40",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "38-40",
+      "answer": "38-40",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Terracotta Red (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "38-40"
+      ],
+      "scenario": "A heritage-inspired resort proposes terracotta red metal roofing. Which reference SRI range corresponds to this coating?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "28-36",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
+          "topic": "green-046"
+        },
+        {
+          "label": "25-32",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Green (Metal) — 25-32",
+          "topic": "green-048"
+        },
+        {
+          "label": "35-38",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Blue (Metal) — 35-38",
+          "topic": "green-045"
+        }
+      ]
+    },
+    {
+      "id": "green-048",
+      "number": 48,
+      "sourceNumber": "48",
+      "sourceRow": 58,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Green (Metal)",
+      "sourceAnswer": "25-32",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "25-32",
+      "answer": "25-32",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Green (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "25-32"
+      ],
+      "scenario": "A warehouse specifies green coated metal panels. Which tabulated SRI range belongs to the ordinary green category?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "38-40",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Terracotta Red (Metal) — 38-40",
+          "topic": "green-047"
+        },
+        {
+          "label": "30-48",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Light to Medium Green (Metal) — 30-48",
+          "topic": "green-049"
+        },
+        {
+          "label": "28-36",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
+          "topic": "green-046"
+        }
+      ]
+    },
+    {
+      "id": "green-049",
+      "number": 49,
+      "sourceNumber": "49",
+      "sourceRow": 59,
+      "sourcePrompt": "Minimum Solar Reflectance Index (SRI) for Light to Medium Green (Metal)",
+      "sourceAnswer": "30-48",
+      "sourceSection": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "sourceUnit": "SRI",
+      "title": "30-48",
+      "answer": "30-48",
+      "clue": "Reference Solar Reflectance Index (SRI) range for Light to Medium Green (Metal)",
+      "era": "BUILDING ENVELOPE COLOR (SECTION 10.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "30-48"
+      ],
+      "scenario": "A school roofing design specifies light-to-medium green coated metal. Which range should be entered in the coating comparison schedule?",
+      "sourceNote": "Reference range in the basic-colored coatings table, not a standalone required minimum. The actual metal roof requirement is white or SRI ≥ 70.",
+      "quizOthers": [
+        {
+          "label": "25-32",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Green (Metal) — 25-32",
+          "topic": "green-048"
+        },
+        {
+          "label": "38-40",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Terracotta Red (Metal) — 38-40",
+          "topic": "green-047"
+        },
+        {
+          "label": "28-36",
+          "why": "This belongs to a different worksheet entry: Reference Solar Reflectance Index (SRI) range for Red (Metal) — 28-36",
+          "topic": "green-046"
+        }
+      ]
+    },
+    {
+      "id": "green-050",
+      "number": 50,
+      "sourceNumber": "50",
+      "sourceRow": 61,
+      "sourcePrompt": "Minimum Roof R Value for entire roof including insulation",
+      "sourceAnswer": "8",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "R-8",
+      "answer": "R-8",
+      "clue": "Minimum total average thermal resistance of the complete roof assembly including insulation.",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "R-8"
+      ],
+      "scenario": "The consultant has summed the thermal resistance of all layers of a proposed roof assembly. What minimum total average R-value must the completed roof achieve?",
+      "sourceNote": "Section 10.4 applies to the entire roof assembly: average R-value at least R-8. The worksheet's section heading 10.3 is a labeling error.",
+      "quizOthers": [
+        {
+          "label": "R-4",
+          "why": "This does not match the reference for this situation. The applicable answer is R-8.",
+          "topic": "green-050"
+        },
+        {
+          "label": "R-6",
+          "why": "This does not match the reference for this situation. The applicable answer is R-8.",
+          "topic": "green-050"
+        },
+        {
+          "label": "R-10",
+          "why": "This does not match the reference for this situation. The applicable answer is R-8.",
+          "topic": "green-050"
+        }
+      ]
+    },
+    {
+      "id": "green-051",
+      "number": 51,
+      "sourceNumber": "51",
+      "sourceRow": 62,
+      "sourcePrompt": "Minimum Roof R Value for Polyisocyanurate",
+      "sourceAnswer": "PIR - 5.6 to 8.0",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "5.6 to 8.0",
+      "answer": "5.6 to 8.0",
+      "clue": "Reference R-value per inch for Polyisocyanurate",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "5.6 to 8.0"
+      ],
+      "scenario": "A roof retrofit has limited insulation thickness, and the team evaluates polyisocyanurate boards. What reference R-value range per inch should it use?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "5.6 to 6.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyurethane — 5.6 to 6.5",
+          "topic": "green-052"
+        },
+        {
+          "label": "5.5 to 6.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Closed Cell Spray Foam — 5.5 to 6.0",
+          "topic": "green-053"
+        },
+        {
+          "label": "4.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
+          "topic": "green-054"
+        }
+      ]
+    },
+    {
+      "id": "green-052",
+      "number": 52,
+      "sourceNumber": "52",
+      "sourceRow": 63,
+      "sourcePrompt": "Minimum Roof R Value for Polyurethane",
+      "sourceAnswer": "PU - 5.6 to 6.5",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "5.6 to 6.5",
+      "answer": "5.6 to 6.5",
+      "clue": "Reference R-value per inch for Polyurethane",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "5.6 to 6.5"
+      ],
+      "scenario": "The contractor proposes polyurethane insulation. Which R-value per inch range belongs to this material in the reviewer?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "5.6 to 8.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyisocyanurate — 5.6 to 8.0",
+          "topic": "green-051"
+        },
+        {
+          "label": "5.5 to 6.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Closed Cell Spray Foam — 5.5 to 6.0",
+          "topic": "green-053"
+        },
+        {
+          "label": "4.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
+          "topic": "green-054"
+        }
+      ]
+    },
+    {
+      "id": "green-053",
+      "number": 53,
+      "sourceNumber": "53",
+      "sourceRow": 64,
+      "sourcePrompt": "Minimum Roof R Value for Closed Cell Spray Foam",
+      "sourceAnswer": "5.5 to 6.0",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "5.5 to 6.0",
+      "answer": "5.5 to 6.0",
+      "clue": "Reference R-value per inch for Closed Cell Spray Foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "5.5 to 6.0"
+      ],
+      "scenario": "A roof cavity requires a closed-cell spray-foam insulation system. Which tabulated thermal resistance per inch should the designer compare?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "5.6 to 6.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyurethane — 5.6 to 6.5",
+          "topic": "green-052"
+        },
+        {
+          "label": "4.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
+          "topic": "green-054"
+        },
+        {
+          "label": "5.6 to 8.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyisocyanurate — 5.6 to 8.0",
+          "topic": "green-051"
+        }
+      ]
+    },
+    {
+      "id": "green-054",
+      "number": 54,
+      "sourceNumber": "54",
+      "sourceRow": 65,
+      "sourcePrompt": "Minimum Roof R Value for Phenolic Foam",
+      "sourceAnswer": "4.8",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "4.8",
+      "answer": "4.8",
+      "clue": "Reference R-value per inch for Phenolic Foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.8"
+      ],
+      "scenario": "An architect is comparing phenolic foam with other thin insulation materials. What reference R-value per inch corresponds to phenolic foam?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "5.5 to 6.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Closed Cell Spray Foam — 5.5 to 6.0",
+          "topic": "green-053"
+        },
+        {
+          "label": "4.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Urea formaldehyde foam — 4.6",
+          "topic": "green-055"
+        },
+        {
+          "label": "5.6 to 6.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polyurethane — 5.6 to 6.5",
+          "topic": "green-052"
+        }
+      ]
+    },
+    {
+      "id": "green-055",
+      "number": 55,
+      "sourceNumber": "55",
+      "sourceRow": 66,
+      "sourcePrompt": "Minimum Roof R Value for Urea formaldehyde foam",
+      "sourceAnswer": "UF - 4.6",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "4.6",
+      "answer": "4.6",
+      "clue": "Reference R-value per inch for Urea formaldehyde foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.6"
+      ],
+      "scenario": "An older roof specification lists urea formaldehyde foam. Which tabulated R-value per inch belongs to that material?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "4.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
+          "topic": "green-054"
+        },
+        {
+          "label": "4.3",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Plastic Fiber — 4.3",
+          "topic": "green-056"
+        },
+        {
+          "label": "5.5 to 6.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Closed Cell Spray Foam — 5.5 to 6.0",
+          "topic": "green-053"
+        }
+      ]
+    },
+    {
+      "id": "green-056",
+      "number": 56,
+      "sourceNumber": "56",
+      "sourceRow": 67,
+      "sourcePrompt": "Minimum Roof R Value for Plastic Fiber",
+      "sourceAnswer": "4.3",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "4.3",
+      "answer": "4.3",
+      "clue": "Reference R-value per inch for Plastic Fiber",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.3"
+      ],
+      "scenario": "A material schedule proposes plastic fiber insulation. Which reference R-value per inch is listed for plastic fiber?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "4.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Urea formaldehyde foam — 4.6",
+          "topic": "green-055"
+        },
+        {
+          "label": "4.2 to 4.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Fiber — 4.2 to 4.5",
+          "topic": "green-057"
+        },
+        {
+          "label": "4.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Phenolic Foam — 4.8",
+          "topic": "green-054"
+        }
+      ]
+    },
+    {
+      "id": "green-057",
+      "number": 57,
+      "sourceNumber": "57",
+      "sourceRow": 68,
+      "sourcePrompt": "Minimum Roof R Value for Mineral Fiber",
+      "sourceAnswer": "4.2 to 4.5",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "4.2 to 4.5",
+      "answer": "4.2 to 4.5",
+      "clue": "Reference R-value per inch for Mineral Fiber",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.2 to 4.5"
+      ],
+      "scenario": "A designer evaluates mineral fiber insulation per inch of thickness. What tabulated R-value range should be used for the comparison?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "4.3",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Plastic Fiber — 4.3",
+          "topic": "green-056"
+        },
+        {
+          "label": "3.9",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cementitious Foam — 3.9",
+          "topic": "green-058"
+        },
+        {
+          "label": "4.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Urea formaldehyde foam — 4.6",
+          "topic": "green-055"
+        }
+      ]
+    },
+    {
+      "id": "green-058",
+      "number": 58,
+      "sourceNumber": "58",
+      "sourceRow": 69,
+      "sourcePrompt": "Minimum Roof R Value for Cementitious Foam",
+      "sourceAnswer": "3.9",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.9",
+      "answer": "3.9",
+      "clue": "Reference R-value per inch for Cementitious Foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.9"
+      ],
+      "scenario": "A roof insulation alternative uses cementitious foam. Which approximate reference thermal resistance per inch is associated with this material?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "4.2 to 4.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Fiber — 4.2 to 4.5",
+          "topic": "green-057"
+        },
+        {
+          "label": "3.8 to 5.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polystyrene — 3.8 to 5.0",
+          "topic": "green-059"
+        },
+        {
+          "label": "4.3",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Plastic Fiber — 4.3",
+          "topic": "green-056"
+        }
+      ]
+    },
+    {
+      "id": "green-059",
+      "number": 59,
+      "sourceNumber": "59",
+      "sourceRow": 70,
+      "sourcePrompt": "Minimum Roof R Value for Polystyrene",
+      "sourceAnswer": "3.8 to 5.0",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.8 to 5.0",
+      "answer": "3.8 to 5.0",
+      "clue": "Reference R-value per inch for Polystyrene",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.8 to 5.0"
+      ],
+      "scenario": "A specification compares polystyrene insulation against other lightweight board products. What R-value range per inch is listed for polystyrene?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.9",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cementitious Foam — 3.9",
+          "topic": "green-058"
+        },
+        {
+          "label": "3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Fiberglass and Rockwool — 3.7",
+          "topic": "green-060"
+        },
+        {
+          "label": "4.2 to 4.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Fiber — 4.2 to 4.5",
+          "topic": "green-057"
+        }
+      ]
+    },
+    {
+      "id": "green-060",
+      "number": 60,
+      "sourceNumber": "60",
+      "sourceRow": 71,
+      "sourcePrompt": "Minimum Roof R Value for Fiberglass and Rockwool",
+      "sourceAnswer": "3.7",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.7",
+      "answer": "3.7",
+      "clue": "Reference R-value per inch for Fiberglass and Rockwool",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.7"
+      ],
+      "scenario": "An engineer checks the worksheet comparison for fiberglass and rockwool insulation. What R-value per inch is listed for this combined entry?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.8 to 5.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polystyrene — 3.8 to 5.0",
+          "topic": "green-059"
+        },
+        {
+          "label": "3.6 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Rigid Foam — 3.6 to 3.7",
+          "topic": "green-061"
+        },
+        {
+          "label": "3.9",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cementitious Foam — 3.9",
+          "topic": "green-058"
+        }
+      ]
+    },
+    {
+      "id": "green-061",
+      "number": 61,
+      "sourceNumber": "61",
+      "sourceRow": 72,
+      "sourcePrompt": "Minimum Roof R Value for Rigid Foam",
+      "sourceAnswer": "3.6 to 3.7",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.6 to 3.7",
+      "answer": "3.6 to 3.7",
+      "clue": "Reference R-value per inch for Rigid Foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.6 to 3.7"
+      ],
+      "scenario": "A roof section labels a proposed material as rigid foam. Which reference range per inch is associated with that entry?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Fiberglass and Rockwool — 3.7",
+          "topic": "green-060"
+        },
+        {
+          "label": "3.6 to 3.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cellulose — 3.6 to 3.8",
+          "topic": "green-062"
+        },
+        {
+          "label": "3.8 to 5.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Polystyrene — 3.8 to 5.0",
+          "topic": "green-059"
+        }
+      ]
+    },
+    {
+      "id": "green-062",
+      "number": 62,
+      "sourceNumber": "62",
+      "sourceRow": 73,
+      "sourcePrompt": "Minimum Roof R Value for Cellulose",
+      "sourceAnswer": "3.6 to 3.8",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.6 to 3.8",
+      "answer": "3.6 to 3.8",
+      "clue": "Reference R-value per inch for Cellulose",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.6 to 3.8"
+      ],
+      "scenario": "A retrofit team is evaluating cellulose insulation, rather than the separately listed loose-cellulose entry. Which R-value range per inch applies in the table?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.6 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Rigid Foam — 3.6 to 3.7",
+          "topic": "green-061"
+        },
+        {
+          "label": "3.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Open Cell Spray Foam — 3.6",
+          "topic": "green-063"
+        },
+        {
+          "label": "3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Fiberglass and Rockwool — 3.7",
+          "topic": "green-060"
+        }
+      ]
+    },
+    {
+      "id": "green-063",
+      "number": 63,
+      "sourceNumber": "63",
+      "sourceRow": 74,
+      "sourcePrompt": "Minimum Roof R Value for Open Cell Spray Foam",
+      "sourceAnswer": "3.6",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.6",
+      "answer": "3.6",
+      "clue": "Reference R-value per inch for Open Cell Spray Foam",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.6"
+      ],
+      "scenario": "A contractor recommends open-cell rather than closed-cell spray foam. What reference R-value per inch is listed for the open-cell type?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.6 to 3.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cellulose — 3.6 to 3.8",
+          "topic": "green-062"
+        },
+        {
+          "label": "3.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Sheep's wool and Hemp — 3.5",
+          "topic": "green-064"
+        },
+        {
+          "label": "3.6 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Rigid Foam — 3.6 to 3.7",
+          "topic": "green-061"
+        }
+      ]
+    },
+    {
+      "id": "green-064",
+      "number": 64,
+      "sourceNumber": "64",
+      "sourceRow": 75,
+      "sourcePrompt": "Minimum Roof R Value for Sheep's wool and Hemp",
+      "sourceAnswer": "3.5",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.5",
+      "answer": "3.5",
+      "clue": "Reference R-value per inch for Sheep's wool and Hemp",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.5"
+      ],
+      "scenario": "A sustainable roof specification considers natural insulation made from sheep's wool and hemp. What approximate R-value per inch is listed?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Open Cell Spray Foam — 3.6",
+          "topic": "green-063"
+        },
+        {
+          "label": "3.4",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cotton — 3.4",
+          "topic": "green-065"
+        },
+        {
+          "label": "3.6 to 3.8",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cellulose — 3.6 to 3.8",
+          "topic": "green-062"
+        }
+      ]
+    },
+    {
+      "id": "green-065",
+      "number": 65,
+      "sourceNumber": "65",
+      "sourceRow": 76,
+      "sourcePrompt": "Minimum Roof R Value for Cotton",
+      "sourceAnswer": "3.4",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.4",
+      "answer": "3.4",
+      "clue": "Reference R-value per inch for Cotton",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.4"
+      ],
+      "scenario": "An architect compares cotton-fiber insulation to other natural options for a residential roof. Which reference R-value per inch is listed for cotton?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Sheep's wool and Hemp — 3.5",
+          "topic": "green-064"
+        },
+        {
+          "label": "3.0 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Loose Cellulose — 3.0 to 3.7",
+          "topic": "green-066"
+        },
+        {
+          "label": "3.6",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Open Cell Spray Foam — 3.6",
+          "topic": "green-063"
+        }
+      ]
+    },
+    {
+      "id": "green-066",
+      "number": 66,
+      "sourceNumber": "66",
+      "sourceRow": 77,
+      "sourcePrompt": "Minimum Roof R Value for Loose Cellulose",
+      "sourceAnswer": "3.0 to 3.7",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "3.0 to 3.7",
+      "answer": "3.0 to 3.7",
+      "clue": "Reference R-value per inch for Loose Cellulose",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.0 to 3.7"
+      ],
+      "scenario": "A roof retrofit proposes loose cellulose. Which tabulated thermal resistance range per inch appears for that specific insulation entry?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.4",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cotton — 3.4",
+          "topic": "green-065"
+        },
+        {
+          "label": "2.8 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
+          "topic": "green-067"
+        },
+        {
+          "label": "3.5",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Sheep's wool and Hemp — 3.5",
+          "topic": "green-064"
+        }
+      ]
+    },
+    {
+      "id": "green-067",
+      "number": 67,
+      "sourceNumber": "67",
+      "sourceRow": 78,
+      "sourcePrompt": "Minimum Roof R Value for Mineral Wool",
+      "sourceAnswer": "2.8 to 3.7",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "2.8 to 3.7",
+      "answer": "2.8 to 3.7",
+      "clue": "Reference R-value per inch for Mineral Wool",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2.8 to 3.7"
+      ],
+      "scenario": "The contractor has specified mineral wool (not the combined fiberglass and rockwool entry). Which listed R-value range per inch corresponds to mineral wool?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "3.0 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Loose Cellulose — 3.0 to 3.7",
+          "topic": "green-066"
+        },
+        {
+          "label": "2.4 to 3.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Straw — 2.4 to 3.0",
+          "topic": "green-068"
+        },
+        {
+          "label": "3.4",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Cotton — 3.4",
+          "topic": "green-065"
+        }
+      ]
+    },
+    {
+      "id": "green-068",
+      "number": 68,
+      "sourceNumber": "68",
+      "sourceRow": 79,
+      "sourcePrompt": "Minimum Roof R Value for Straw",
+      "sourceAnswer": "2.4 to 3.0",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "2.4 to 3.0",
+      "answer": "2.4 to 3.0",
+      "clue": "Reference R-value per inch for Straw",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2.4 to 3.0"
+      ],
+      "scenario": "An experimental low-impact roof uses straw insulation. Which reference thermal resistance range per inch is associated with straw?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "2.8 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
+          "topic": "green-067"
+        },
+        {
+          "label": "2.4",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Vermicullite/Perlite — 2.4",
+          "topic": "green-069"
+        },
+        {
+          "label": "3.0 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Loose Cellulose — 3.0 to 3.7",
+          "topic": "green-066"
+        }
+      ]
+    },
+    {
+      "id": "green-069",
+      "number": 69,
+      "sourceNumber": "69",
+      "sourceRow": 80,
+      "sourcePrompt": "Minimum Roof R Value for Vermicullite/Perlite",
+      "sourceAnswer": "2.4",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "2.4",
+      "answer": "2.4",
+      "clue": "Reference R-value per inch for Vermicullite/Perlite",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2.4"
+      ],
+      "scenario": "A renovation consultant is reviewing lightweight vermiculite/perlite insulation. Which listed R-value per inch is associated with these materials?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "2.4 to 3.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Straw — 2.4 to 3.0",
+          "topic": "green-068"
+        },
+        {
+          "label": "1.0 to 1.1",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Reflective Bubble Foil — 1.0 to 1.1",
+          "topic": "green-070"
+        },
+        {
+          "label": "2.8 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
+          "topic": "green-067"
+        }
+      ]
+    },
+    {
+      "id": "green-070",
+      "number": 70,
+      "sourceNumber": "70",
+      "sourceRow": 81,
+      "sourcePrompt": "Minimum Roof R Value for Reflective Bubble Foil",
+      "sourceAnswer": "1.0 to 1.1",
+      "sourceSection": "ROOF INSULATION (SECTION 10.3)",
+      "sourceUnit": "(R-Value / inch 25.4 mm)",
+      "title": "1.0 to 1.1",
+      "answer": "1.0 to 1.1",
+      "clue": "Reference R-value per inch for Reflective Bubble Foil",
+      "era": "Roof insulation (Section 10.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1.0 to 1.1"
+      ],
+      "scenario": "A thin roof system uses reflective bubble foil. Which reference R-value range per inch is listed for that material?",
+      "sourceNote": "Section 10.4 lists material R-values per inch (25.4 mm), not required minimums for individual materials. The completed roof assembly must achieve R-8.",
+      "quizOthers": [
+        {
+          "label": "2.4",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Vermicullite/Perlite — 2.4",
+          "topic": "green-069"
+        },
+        {
+          "label": "2.4 to 3.0",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Straw — 2.4 to 3.0",
+          "topic": "green-068"
+        },
+        {
+          "label": "2.8 to 3.7",
+          "why": "This belongs to a different worksheet entry: Reference R-value per inch for Mineral Wool — 2.8 to 3.7",
+          "topic": "green-067"
+        }
+      ]
+    },
+    {
+      "id": "green-071",
+      "number": 71,
+      "sourceNumber": "71",
+      "sourceRow": 83,
+      "sourcePrompt": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Single Packaged",
+      "sourceAnswer": "14",
+      "sourceSection": "AIR CONDITIONING SYSTEM (SECTION 10.5.1)",
+      "sourceUnit": "",
+      "title": "14",
+      "answer": "14",
+      "clue": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Single Packaged",
+      "era": "AIR CONDITIONING SYSTEM (SECTION 10.5.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "14"
+      ],
+      "scenario": "A mechanical equipment schedule lists an air-cooled single-packaged AC unit. What minimum SEER must the proposed equipment meet under the listed requirement?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "10",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-071"
+        },
+        {
+          "label": "12",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-071"
+        },
+        {
+          "label": "16",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-071"
+        }
+      ]
+    },
+    {
+      "id": "green-072",
+      "number": 72,
+      "sourceNumber": "72",
+      "sourceRow": 84,
+      "sourcePrompt": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Split Systems",
+      "sourceAnswer": "14",
+      "sourceSection": "AIR CONDITIONING SYSTEM (SECTION 10.5.1)",
+      "sourceUnit": "",
+      "title": "14",
+      "answer": "14",
+      "clue": "Minimum Seasonal Energy Efficiency Ratio (SEER) for Air-Cooled Split Systems",
+      "era": "AIR CONDITIONING SYSTEM (SECTION 10.5.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "14"
+      ],
+      "scenario": "A building owner specifies air-cooled split-system AC units and checks the equipment efficiency rating. What minimum SEER is required for this class?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "10",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-072"
+        },
+        {
+          "label": "12",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-072"
+        },
+        {
+          "label": "16",
+          "why": "This does not match the reference for this situation. The applicable answer is 14.",
+          "topic": "green-072"
+        }
+      ]
+    },
+    {
+      "id": "green-073",
+      "number": 73,
+      "sourceNumber": "73",
+      "sourceRow": 86,
+      "sourcePrompt": "Minimum efficiency percentage of enthalpy recovery wheels of 90% exhaust air for all buildings with centralized air supply system",
+      "sourceAnswer": "60%",
+      "sourceSection": "ENTHALPY RECOVERY OF EXHAUST AIR (SECTION 10.5.4)",
+      "sourceUnit": "",
+      "title": "60%",
+      "answer": "60%",
+      "clue": "Minimum efficiency percentage of enthalpy recovery wheels of 90% exhaust air for all buildings with centralized air supply system",
+      "era": "ENTHALPY RECOVERY OF EXHAUST AIR (SECTION 10.5.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "60%"
+      ],
+      "scenario": "An office with a centralized air supply system will recover energy from 90% of the exhaust air. What minimum enthalpy-wheel efficiency is specified?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "40%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-073"
+        },
+        {
+          "label": "50%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-073"
+        },
+        {
+          "label": "75%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-073"
+        }
+      ]
+    },
+    {
+      "id": "green-074",
+      "number": 74,
+      "sourceNumber": "74",
+      "sourceRow": 88,
+      "sourcePrompt": "Maximum Allowed LPD for Residential Dwelling: Condominium and Hotel / Resort",
+      "sourceAnswer": "10.8",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "10.8 W/m²",
+      "answer": "10.8 W/m²",
+      "clue": "Maximum Allowed LPD for Residential Dwelling: Condominium and Hotel / Resort (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "10.8 W/m²"
+      ],
+      "scenario": "A lighting plan is being checked for a condominium or hotel guest-area occupancy. What maximum average interior lighting power per square metre applies to this occupancy grouping?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "12.9 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Educational: School and Institutional: Hospital (W/m²). — 12.9 W/m²",
+          "topic": "green-075"
+        },
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        },
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        }
+      ]
+    },
+    {
+      "id": "green-075",
+      "number": 75,
+      "sourceNumber": "75",
+      "sourceRow": 89,
+      "sourcePrompt": "Maximum Allowed LPD for Educational: School and Institutional: Hospital",
+      "sourceAnswer": "12.9",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "12.9 W/m²",
+      "answer": "12.9 W/m²",
+      "clue": "Maximum Allowed LPD for Educational: School and Institutional: Hospital (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "12.9 W/m²"
+      ],
+      "scenario": "The design team checks the lighting energy schedule of a school or hospital. What maximum average lighting power density applies to this classification?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "10.8 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Residential Dwelling: Condominium and Hotel / Resort (W/m²). — 10.8 W/m²",
+          "topic": "green-074"
+        },
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        },
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        }
+      ]
+    },
+    {
+      "id": "green-076",
+      "number": 76,
+      "sourceNumber": "76",
+      "sourceRow": 90,
+      "sourcePrompt": "Maximum Allowed LPD for Business: Office",
+      "sourceAnswer": "10.8",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "10.8 W/m²",
+      "answer": "10.8 W/m²",
+      "clue": "Maximum Allowed LPD for Business: Office (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "10.8 W/m²"
+      ],
+      "scenario": "A business office is undergoing a lighting efficiency audit. What maximum average lighting power density applies to the office occupancy?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "12.9 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Educational: School and Institutional: Hospital (W/m²). — 12.9 W/m²",
+          "topic": "green-075"
+        },
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        },
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        }
+      ]
+    },
+    {
+      "id": "green-077",
+      "number": 77,
+      "sourceNumber": "77",
+      "sourceRow": 91,
+      "sourcePrompt": "Maximum Allowed LPD for Mercantile: Mall",
+      "sourceAnswer": "16.1",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "16.1 W/m²",
+      "answer": "16.1 W/m²",
+      "clue": "Maximum Allowed LPD for Mercantile: Mall (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "16.1 W/m²"
+      ],
+      "scenario": "A mall is preparing its interior lighting load schedule, excluding accent lighting. What is the maximum average lighting power density assigned to this mercantile occupancy?",
+      "sourceNote": "Mall limit excludes accent lighting. Parking and exterior lighting have their own limits.",
+      "quizOthers": [
+        {
+          "label": "10.8 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Business: Office (W/m²). — 10.8 W/m²",
+          "topic": "green-076"
+        },
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        },
+        {
+          "label": "12.9 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Educational: School and Institutional: Hospital (W/m²). — 12.9 W/m²",
+          "topic": "green-075"
+        }
+      ]
+    },
+    {
+      "id": "green-078",
+      "number": 78,
+      "sourceNumber": "78",
+      "sourceRow": 92,
+      "sourcePrompt": "Maximum Allowed LPD for Covered Parking",
+      "sourceAnswer": "3.2",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "3.2 W/m²",
+      "answer": "3.2 W/m²",
+      "clue": "Maximum Allowed LPD for Covered Parking (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3.2 W/m²"
+      ],
+      "scenario": "An architect reviews the luminaire load of an enclosed or covered car park. What maximum average LPD applies to this parking space?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        },
+        {
+          "label": "1.6 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Open and Outdoor Parking (W/m²). — 1.6 W/m²",
+          "topic": "green-079"
+        },
+        {
+          "label": "10.8 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Business: Office (W/m²). — 10.8 W/m²",
+          "topic": "green-076"
+        }
+      ]
+    },
+    {
+      "id": "green-079",
+      "number": 79,
+      "sourceNumber": "79",
+      "sourceRow": 93,
+      "sourcePrompt": "Maximum Allowed LPD for Open and Outdoor Parking",
+      "sourceAnswer": "1.6",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "1.6 W/m²",
+      "answer": "1.6 W/m²",
+      "clue": "Maximum Allowed LPD for Open and Outdoor Parking (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1.6 W/m²"
+      ],
+      "scenario": "An outdoor parking area is illuminated for security. What maximum average LPD applies to open or outdoor parking?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        },
+        {
+          "label": "2.15 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Exterior Facade (W/m²). — 2.15 W/m²",
+          "topic": "green-080"
+        },
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        }
+      ]
+    },
+    {
+      "id": "green-080",
+      "number": 80,
+      "sourceNumber": "80",
+      "sourceRow": 94,
+      "sourcePrompt": "Maximum Allowed LPD for Exterior Facade",
+      "sourceAnswer": "2.15",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "2.15 W/m²",
+      "answer": "2.15 W/m²",
+      "clue": "Maximum Allowed LPD for Exterior Facade (W/m²).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2.15 W/m²"
+      ],
+      "scenario": "A contractor submits a lighting calculation for a building exterior facade. What maximum average lighting power per square metre is allowed for the facade?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "1.6 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Open and Outdoor Parking (W/m²). — 1.6 W/m²",
+          "topic": "green-079"
+        },
+        {
+          "label": "3.2 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Covered Parking (W/m²). — 3.2 W/m²",
+          "topic": "green-078"
+        },
+        {
+          "label": "16.1 W/m²",
+          "why": "This belongs to a different worksheet entry: Maximum Allowed LPD for Mercantile: Mall (W/m²). — 16.1 W/m²",
+          "topic": "green-077"
+        }
+      ]
+    },
+    {
+      "id": "green-081",
+      "number": 81,
+      "sourceNumber": "81",
+      "sourceRow": 95,
+      "sourcePrompt": "Maximum Allowed LPD for Active Entrance (pedestrian conveyance)",
+      "sourceAnswer": "98.4",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "98.4 W/linear metre",
+      "answer": "98.4 W/linear metre",
+      "clue": "Maximum Allowed LPD for Active Entrance (pedestrian conveyance) (W per linear metre).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "98.4 W/linear metre"
+      ],
+      "scenario": "The lighting consultant has calculated the installed wattage per linear metre along an entrance actively used by pedestrians. What is the maximum listed allowance?",
+      "sourceNote": "The entrance allowance is per linear metre, not per square metre, in Section 10.6.3.",
+      "quizOthers": [
+        {
+          "label": "32.8 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 98.4 W/linear metre.",
+          "topic": "green-081"
+        },
+        {
+          "label": "65.6 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 98.4 W/linear metre.",
+          "topic": "green-081"
+        },
+        {
+          "label": "131.2 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 98.4 W/linear metre.",
+          "topic": "green-081"
+        }
+      ]
+    },
+    {
+      "id": "green-082",
+      "number": 82,
+      "sourceNumber": "82",
+      "sourceRow": 96,
+      "sourcePrompt": "Maximum Allowed LPD for Inactive Entrance (normally locked / inactive use)",
+      "sourceAnswer": "65.6",
+      "sourceSection": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "sourceUnit": "Average LPD (w/sqm)",
+      "title": "65.6 W/linear metre",
+      "answer": "65.6 W/linear metre",
+      "clue": "Maximum Allowed LPD for Inactive Entrance (normally locked / inactive use) (W per linear metre).",
+      "era": "LIGHTING POWER DENSITY (SECTION 10.6.3)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "65.6 W/linear metre"
+      ],
+      "scenario": "A side entrance is usually locked and inactive. What is the maximum lighting power allowance per linear metre for this entrance?",
+      "sourceNote": "The entrance allowance is per linear metre, not per square metre, in Section 10.6.3.",
+      "quizOthers": [
+        {
+          "label": "32.8 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 65.6 W/linear metre.",
+          "topic": "green-082"
+        },
+        {
+          "label": "98.4 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 65.6 W/linear metre.",
+          "topic": "green-082"
+        },
+        {
+          "label": "131.2 W/linear metre",
+          "why": "This does not match the reference for this situation. The applicable answer is 65.6 W/linear metre.",
+          "topic": "green-082"
+        }
+      ]
+    },
+    {
+      "id": "green-083",
+      "number": 83,
+      "sourceNumber": "83",
+      "sourceRow": 98,
+      "sourcePrompt": "Minimum percentage of lighting that must be controlled by the occupancy sensors for covered car parks.",
+      "sourceAnswer": "60%",
+      "sourceSection": "OCCUPANCY SENSORS FOR LIGHTING CONTROL (SECTION 10.6.4)",
+      "sourceUnit": "",
+      "title": "60%",
+      "answer": "60%",
+      "clue": "Minimum percentage of lighting that must be controlled by the occupancy sensors for covered car parks.",
+      "era": "OCCUPANCY SENSORS FOR LIGHTING CONTROL (SECTION 10.6.4)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "60%"
+      ],
+      "scenario": "A covered parking design has many lights controlled by occupancy sensors. What minimum percentage of the parking lighting must be sensor controlled?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "40%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-083"
+        },
+        {
+          "label": "50%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-083"
+        },
+        {
+          "label": "75%",
+          "why": "This does not match the reference for this situation. The applicable answer is 60%.",
+          "topic": "green-083"
+        }
+      ]
+    },
+    {
+      "id": "green-084",
+      "number": 84,
+      "sourceNumber": "84",
+      "sourceRow": 100,
+      "sourcePrompt": "Maximum period and duration of escalators/moving ramps to reduce to a slower speed when no activity has been detected",
+      "sourceAnswer": "1.50 minutes",
+      "sourceSection": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "sourceUnit": "",
+      "title": "1.50 minutes",
+      "answer": "1.50 minutes",
+      "clue": "Maximum period and duration of escalators/moving ramps to reduce to a slower speed when no activity has been detected",
+      "era": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1.50 minutes"
+      ],
+      "scenario": "An escalator with no detected activity remains at its normal running speed. By what maximum time should it reduce to a slower speed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "0.50 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 1.50 minutes.",
+          "topic": "green-084"
+        },
+        {
+          "label": "3 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 1.50 minutes.",
+          "topic": "green-084"
+        },
+        {
+          "label": "5 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 1.50 minutes.",
+          "topic": "green-084"
+        }
+      ]
+    },
+    {
+      "id": "green-085",
+      "number": 85,
+      "sourceNumber": "85",
+      "sourceRow": 101,
+      "sourcePrompt": "Maximum period and duration of escalators/moving ramps to automatically be put on standby mode when no activity has been detected",
+      "sourceAnswer": "5 minutes",
+      "sourceSection": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "sourceUnit": "",
+      "title": "5 minutes",
+      "answer": "5 minutes",
+      "clue": "Maximum period and duration of escalators/moving ramps to automatically be put on standby mode when no activity has been detected",
+      "era": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "5 minutes"
+      ],
+      "scenario": "A moving ramp has been empty long enough that no continued operation is necessary. By what maximum period should it enter standby mode?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "1.50 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-085"
+        },
+        {
+          "label": "3 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-085"
+        },
+        {
+          "label": "10 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-085"
+        }
+      ]
+    },
+    {
+      "id": "green-086",
+      "number": 86,
+      "sourceNumber": "86",
+      "sourceRow": 102,
+      "sourcePrompt": "Average lamp efficacy of energy efficient lighting and display lighting in the elevator car across all fittings in the car",
+      "sourceAnswer": "55 lumens / watt",
+      "sourceSection": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "sourceUnit": "",
+      "title": "55 lumens / watt",
+      "answer": "55 lumens / watt",
+      "clue": "Average lamp efficacy of energy efficient lighting and display lighting in the elevator car across all fittings in the car",
+      "era": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "55 lumens / watt"
+      ],
+      "scenario": "An elevator supplier submits the car lighting and display fixtures' efficacy data. What average lamp efficacy is required across the fittings?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "35 lumens / watt",
+          "why": "This does not match the reference for this situation. The applicable answer is 55 lumens / watt.",
+          "topic": "green-086"
+        },
+        {
+          "label": "45 lumens / watt",
+          "why": "This does not match the reference for this situation. The applicable answer is 55 lumens / watt.",
+          "topic": "green-086"
+        },
+        {
+          "label": "75 lumens / watt",
+          "why": "This does not match the reference for this situation. The applicable answer is 55 lumens / watt.",
+          "topic": "green-086"
+        }
+      ]
+    },
+    {
+      "id": "green-087",
+      "number": 87,
+      "sourceNumber": "87",
+      "sourceRow": 103,
+      "sourcePrompt": "Maximum period of lighting that will switch off after the elevator has been inactive",
+      "sourceAnswer": "5 minutes",
+      "sourceSection": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "sourceUnit": "",
+      "title": "5 minutes",
+      "answer": "5 minutes",
+      "clue": "Maximum period of lighting that will switch off after the elevator has been inactive",
+      "era": "ELEVATORS/MOVING RAMPS/WALKWAYS (SECTION 10.6.5)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "5 minutes"
+      ],
+      "scenario": "An unoccupied elevator car retains its lights. What maximum inactivity period is specified before its lighting switches off?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "1.50 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-087"
+        },
+        {
+          "label": "3 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-087"
+        },
+        {
+          "label": "10 minutes",
+          "why": "This does not match the reference for this situation. The applicable answer is 5 minutes.",
+          "topic": "green-087"
+        }
+      ]
+    },
+    {
+      "id": "green-088",
+      "number": 88,
+      "sourceNumber": "88",
+      "sourceRow": 105,
+      "sourcePrompt": "Minimum efficiency of transformers that are part of the building electrical systems as prescribed in the DOE Guidelines on Energy Conserving.",
+      "sourceAnswer": "98%",
+      "sourceSection": "TRANSFORMER (SECTION 10.6.6)",
+      "sourceUnit": "",
+      "title": "98%",
+      "answer": "98%",
+      "clue": "Minimum efficiency of transformers that are part of the building electrical systems as prescribed in the DOE Guidelines on Energy Conserving.",
+      "era": "TRANSFORMER (SECTION 10.6.6)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "98%"
+      ],
+      "scenario": "A procurement engineer checks the efficiency of a transformer that will form part of a building electrical system. What minimum efficiency is prescribed?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "90%",
+          "why": "This does not match the reference for this situation. The applicable answer is 98%.",
+          "topic": "green-088"
+        },
+        {
+          "label": "95%",
+          "why": "This does not match the reference for this situation. The applicable answer is 98%.",
+          "topic": "green-088"
+        },
+        {
+          "label": "99%",
+          "why": "This does not match the reference for this situation. The applicable answer is 98%.",
+          "topic": "green-088"
+        }
+      ]
+    },
+    {
+      "id": "green-089",
+      "number": 89,
+      "sourceNumber": "89",
+      "sourceRow": 107,
+      "sourcePrompt": "Fire reserve percentage over and above the daily demand supply for elevated water storage except buildings below 10 storeys high.",
+      "sourceAnswer": "plus 20% Fire Reserve",
+      "sourceSection": "ELEVATED WATER STORAGE (SECTION 10.6.7)",
+      "sourceUnit": "",
+      "title": "20% fire reserve",
+      "answer": "20% fire reserve",
+      "clue": "Additional fire reserve above average daily demand for elevated water storage in applicable buildings at least ten storeys high.",
+      "era": "ELEVATED WATER STORAGE (SECTION 10.6.7)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "20% fire reserve"
+      ],
+      "scenario": "An applicable 12-storey development uses a rooftop storage tank sized for average daily water demand. What additional percentage of fire reserve should be included under the referenced provision?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "10% fire reserve",
+          "why": "This does not match the reference for this situation. The applicable answer is 20% fire reserve.",
+          "topic": "green-089"
+        },
+        {
+          "label": "15% fire reserve",
+          "why": "This does not match the reference for this situation. The applicable answer is 20% fire reserve.",
+          "topic": "green-089"
+        },
+        {
+          "label": "30% fire reserve",
+          "why": "This does not match the reference for this situation. The applicable answer is 20% fire reserve.",
+          "topic": "green-089"
+        }
+      ]
+    },
+    {
+      "id": "green-090",
+      "number": 90,
+      "sourceNumber": "90",
+      "sourceRow": 109,
+      "sourcePrompt": "Maximum flow rate for Dual Flush Water Closet: Full",
+      "sourceAnswer": "≤ 6 liters / flushing cycle",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "6 L/flush",
+      "answer": "6 L/flush",
+      "clue": "Maximum flow rate for Dual Flush Water Closet: Full",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "6 L/flush"
+      ],
+      "scenario": "A designer reviews a dual-flush water closet's full-flush water consumption. What is the maximum permitted volume per full flushing cycle?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "3 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 6 L/flush.",
+          "topic": "green-090"
+        },
+        {
+          "label": "4.9 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 6 L/flush.",
+          "topic": "green-090"
+        },
+        {
+          "label": "9 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 6 L/flush.",
+          "topic": "green-090"
+        }
+      ]
+    },
+    {
+      "id": "green-091",
+      "number": 91,
+      "sourceNumber": "91",
+      "sourceRow": 110,
+      "sourcePrompt": "Maximum flow rate for Dual Flush Water Closet: low",
+      "sourceAnswer": "3 / flushing cycle",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "3 L/flush",
+      "answer": "3 L/flush",
+      "clue": "Maximum flow rate for Dual Flush Water Closet: low",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "3 L/flush"
+      ],
+      "scenario": "The same dual-flush toilet is operated using its low-flush button. What volume per flushing cycle is prescribed for that mode?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "1 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 3 L/flush.",
+          "topic": "green-091"
+        },
+        {
+          "label": "4.9 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 3 L/flush.",
+          "topic": "green-091"
+        },
+        {
+          "label": "6 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 3 L/flush.",
+          "topic": "green-091"
+        }
+      ]
+    },
+    {
+      "id": "green-092",
+      "number": 92,
+      "sourceNumber": "92",
+      "sourceRow": 111,
+      "sourcePrompt": "Maximum flow rate for Single Flush Water Closet",
+      "sourceAnswer": "4.90 liters / flushing cycle",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "4.9 L/flush",
+      "answer": "4.9 L/flush",
+      "clue": "Maximum flow rate for Single Flush Water Closet",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.9 L/flush"
+      ],
+      "scenario": "A proposed restroom uses single-flush water closets. What maximum volume is listed for each full flushing cycle?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "3 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.9 L/flush.",
+          "topic": "green-092"
+        },
+        {
+          "label": "6 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.9 L/flush.",
+          "topic": "green-092"
+        },
+        {
+          "label": "9 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.9 L/flush.",
+          "topic": "green-092"
+        }
+      ]
+    },
+    {
+      "id": "green-093",
+      "number": 93,
+      "sourceNumber": "93",
+      "sourceRow": 112,
+      "sourcePrompt": "Maximum flow rate for Shower",
+      "sourceAnswer": "≤ 9 (80 PSI) \nliters / min at 551.6 kPa",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "9 L/min",
+      "answer": "9 L/min",
+      "clue": "Maximum flow rate for Shower at 551.6 kPa (80 PSI).",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "9 L/min"
+      ],
+      "scenario": "A hotel specifies showerheads tested at 551.6 kPa (80 PSI). What maximum flow in litres per minute should each shower meet?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "4.8 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 9 L/min.",
+          "topic": "green-093"
+        },
+        {
+          "label": "6 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 9 L/min.",
+          "topic": "green-093"
+        },
+        {
+          "label": "12 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 9 L/min.",
+          "topic": "green-093"
+        }
+      ]
+    },
+    {
+      "id": "green-094",
+      "number": 94,
+      "sourceNumber": "94",
+      "sourceRow": 113,
+      "sourcePrompt": "Maximum flow rate for Urinals",
+      "sourceAnswer": "≤ 1 liters / flushing cycle",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "1 L/flush",
+      "answer": "1 L/flush",
+      "clue": "Maximum flow rate for Urinals",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1 L/flush"
+      ],
+      "scenario": "A commercial washroom is specifying efficient flushing urinals. What maximum volume is listed per flushing cycle?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "3 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 1 L/flush.",
+          "topic": "green-094"
+        },
+        {
+          "label": "4.9 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 1 L/flush.",
+          "topic": "green-094"
+        },
+        {
+          "label": "6 L/flush",
+          "why": "This does not match the reference for this situation. The applicable answer is 1 L/flush.",
+          "topic": "green-094"
+        }
+      ]
+    },
+    {
+      "id": "green-095",
+      "number": 95,
+      "sourceNumber": "95",
+      "sourceRow": 114,
+      "sourcePrompt": "Maximum flow rate for Lavatory Taps, Kitchen Faucets, and Handheld Bidet Sprays",
+      "sourceAnswer": "≤ 4.8 (60 PSI) \nliters / min at 417.7 kPA",
+      "sourceSection": "WATER FIXTURES (SECTION 11.1)",
+      "sourceUnit": "",
+      "title": "4.8 L/min",
+      "answer": "4.8 L/min",
+      "clue": "Maximum flow rate for Lavatory Taps, Kitchen Faucets, and Handheld Bidet Sprays at 417.7 kPa (60 PSI).",
+      "era": "WATER FIXTURES (SECTION 11.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "4.8 L/min"
+      ],
+      "scenario": "A plumbing submittal covers lavatory taps, kitchen faucets and handheld bidet sprays rated at 417.7 kPa (60 PSI). What maximum flow in litres per minute applies?",
+      "sourceNote": "The original worksheet includes the maximum flow units and, where relevant, the supply-pressure condition.",
+      "quizOthers": [
+        {
+          "label": "3 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.8 L/min.",
+          "topic": "green-095"
+        },
+        {
+          "label": "6 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.8 L/min.",
+          "topic": "green-095"
+        },
+        {
+          "label": "9 L/min",
+          "why": "This does not match the reference for this situation. The applicable answer is 4.8 L/min.",
+          "topic": "green-095"
+        }
+      ]
+    },
+    {
+      "id": "green-096",
+      "number": 96,
+      "sourceNumber": "96",
+      "sourceRow": 116,
+      "sourcePrompt": "Minimum storage tanks size (in cu.m) shall be calculated by dividing the building footprint area by __________",
+      "sourceAnswer": "75",
+      "sourceSection": "RAINWATER HARVESTING (SECTION 11.2.1)",
+      "sourceUnit": "",
+      "title": "75",
+      "answer": "75",
+      "clue": "To calculate minimum rainwater storage in cubic metres, divide the building footprint in square metres by what constant?",
+      "era": "RAINWATER HARVESTING (SECTION 11.2.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "75"
+      ],
+      "scenario": "The architect is sizing a rainwater storage tank using the code formula of building footprint in square metres divided by a constant to give cubic metres. What is the divisor?",
+      "sourceNote": "Formula: tank capacity (m³) = building footprint (m²) ÷ 75.",
+      "quizOthers": [
+        {
+          "label": "50",
+          "why": "This does not match the reference for this situation. The applicable answer is 75.",
+          "topic": "green-096"
+        },
+        {
+          "label": "100",
+          "why": "This does not match the reference for this situation. The applicable answer is 75.",
+          "topic": "green-096"
+        },
+        {
+          "label": "125",
+          "why": "This does not match the reference for this situation. The applicable answer is 75.",
+          "topic": "green-096"
+        }
+      ]
+    },
+    {
+      "id": "green-097",
+      "number": 97,
+      "sourceNumber": "97",
+      "sourceRow": 117,
+      "sourcePrompt": "Collected water shall be used for non-potable purposes such as:",
+      "sourceAnswer": "Toilet flushing, \nIrrigation and cooling towers",
+      "sourceSection": "RAINWATER HARVESTING (SECTION 11.2.1)",
+      "sourceUnit": "",
+      "title": "Toilet flushing; irrigation; cooling towers",
+      "answer": "Toilet flushing; irrigation; cooling towers",
+      "clue": "Collected water shall be used for non-potable purposes such as:",
+      "era": "RAINWATER HARVESTING (SECTION 11.2.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "Toilet flushing; irrigation; cooling towers"
+      ],
+      "scenario": "A facility collects roof runoff in a rainwater harvesting tank and intends to use it for appropriate non-drinking applications. Which set lists the examples in the reviewer?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Drinking; cooking; handwashing",
+          "why": "This does not match the reference for this situation. The applicable answer is Toilet flushing; irrigation; cooling towers.",
+          "topic": "green-097"
+        },
+        {
+          "label": "Swimming; drinking; food preparation",
+          "why": "This does not match the reference for this situation. The applicable answer is Toilet flushing; irrigation; cooling towers.",
+          "topic": "green-097"
+        },
+        {
+          "label": "Toilet flushing; potable supply; drinking",
+          "why": "This does not match the reference for this situation. The applicable answer is Toilet flushing; irrigation; cooling towers.",
+          "topic": "green-097"
+        }
+      ]
+    },
+    {
+      "id": "green-098",
+      "number": 98,
+      "sourceNumber": "98",
+      "sourceRow": 119,
+      "sourcePrompt": "MRF shall be fully enclosed and easily accessible from within the building and from the outside for easy collection of waste.",
+      "sourceAnswer": "",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "Fully enclosed, with easy access from inside and outside",
+      "answer": "Fully enclosed, with easy access from inside and outside",
+      "clue": "What enclosure and access arrangement is required for the materials recovery facility?",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "Fully enclosed, with easy access from inside and outside"
+      ],
+      "scenario": "A condominium waste-sorting room is being redesigned. Which enclosure and access arrangement satisfies the listed MRF requirement?",
+      "sourceNote": "The worksheet contains the requirement as a statement in the prompt column, with a blank answer cell; the quiz answer is derived directly from that statement and verified against Section 13.1.",
+      "quizOthers": [
+        {
+          "label": "Open-air waste bay with outside access only",
+          "why": "This does not match the reference for this situation. The applicable answer is Fully enclosed, with easy access from inside and outside.",
+          "topic": "green-098"
+        },
+        {
+          "label": "Fully enclosed, accessible only from inside",
+          "why": "This does not match the reference for this situation. The applicable answer is Fully enclosed, with easy access from inside and outside.",
+          "topic": "green-098"
+        },
+        {
+          "label": "Fully enclosed, accessible only from outside",
+          "why": "This does not match the reference for this situation. The applicable answer is Fully enclosed, with easy access from inside and outside.",
+          "topic": "green-098"
+        }
+      ]
+    },
+    {
+      "id": "green-099",
+      "number": 99,
+      "sourceNumber": "99",
+      "sourceRow": 120,
+      "sourcePrompt": "Solid waste containers shall be provided for at least four (4) types of wastes:",
+      "sourceAnswer": "- compostable (biodegradable) \n- non-recyclable (to be disposed off \nin the landfill) \n- recyclable (paper, cardboard, plastic, \nmetal, wood, etc.) \n- special waste",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "Compostable; non-recyclable; recyclable; special waste",
+      "answer": "Compostable; non-recyclable; recyclable; special waste",
+      "clue": "Solid waste containers shall be provided for at least four (4) types of wastes:",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "Compostable; non-recyclable; recyclable; special waste"
+      ],
+      "scenario": "A school is selecting waste bins for its materials recovery facility. Which group lists all four minimum waste-segregation categories?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "Compostable; recyclable; construction debris; wastewater",
+          "why": "This does not match the reference for this situation. The applicable answer is Compostable; non-recyclable; recyclable; special waste.",
+          "topic": "green-099"
+        },
+        {
+          "label": "Recyclable; food waste; rainwater; special waste",
+          "why": "This does not match the reference for this situation. The applicable answer is Compostable; non-recyclable; recyclable; special waste.",
+          "topic": "green-099"
+        },
+        {
+          "label": "Compostable; recyclable; mixed waste; bulky furniture",
+          "why": "This does not match the reference for this situation. The applicable answer is Compostable; non-recyclable; recyclable; special waste.",
+          "topic": "green-099"
+        }
+      ]
+    },
+    {
+      "id": "green-100",
+      "number": 100,
+      "sourceNumber": "100",
+      "sourceRow": 121,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Residential Dwelling",
+      "sourceAnswer": "2500 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "2500 m² TGFA",
+      "answer": "2500 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Residential Dwelling",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2500 m² TGFA"
+      ],
+      "scenario": "An applicable condominium estimates MRF storage using one square metre of waste space plus the circulation allowance. Per how much TGFA is that basic storage unit required?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "300 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
+          "topic": "green-102"
+        },
+        {
+          "label": "1250 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital — 1250 m² TGFA",
+          "topic": "green-103"
+        },
+        {
+          "label": "1400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
+          "topic": "green-104"
+        }
+      ]
+    },
+    {
+      "id": "green-101",
+      "number": 101,
+      "sourceNumber": "101",
+      "sourceRow": 122,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Hotel/Resort",
+      "sourceAnswer": "2500 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "2500 m² TGFA",
+      "answer": "2500 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Hotel/Resort",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "2500 m² TGFA"
+      ],
+      "scenario": "A hotel is preparing its MRF area calculation. Per how much TGFA does the table require one square metre of waste storage before adding circulation?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "300 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
+          "topic": "green-102"
+        },
+        {
+          "label": "1250 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital — 1250 m² TGFA",
+          "topic": "green-103"
+        },
+        {
+          "label": "1400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
+          "topic": "green-104"
+        }
+      ]
+    },
+    {
+      "id": "green-102",
+      "number": 102,
+      "sourceNumber": "102",
+      "sourceRow": 123,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Educational: School",
+      "sourceAnswer": "300 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "300 m² TGFA",
+      "answer": "300 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "300 m² TGFA"
+      ],
+      "scenario": "A school calculates one square metre of MRF waste storage for each specified floor-area increment before adding 50% circulation. Which TGFA increment applies?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "2500 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Hotel/Resort — 2500 m² TGFA",
+          "topic": "green-101"
+        },
+        {
+          "label": "1250 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital — 1250 m² TGFA",
+          "topic": "green-103"
+        },
+        {
+          "label": "1400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
+          "topic": "green-104"
+        }
+      ]
+    },
+    {
+      "id": "green-103",
+      "number": 103,
+      "sourceNumber": "103",
+      "sourceRow": 124,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Institutional: Hospital",
+      "sourceAnswer": "1250 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "1250 m² TGFA",
+      "answer": "1250 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1250 m² TGFA"
+      ],
+      "scenario": "An institutional hospital plans the MRF storage requirement before adding circulation. Per how much TGFA is one square metre of storage required?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "300 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
+          "topic": "green-102"
+        },
+        {
+          "label": "1400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
+          "topic": "green-104"
+        },
+        {
+          "label": "2500 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Hotel/Resort — 2500 m² TGFA",
+          "topic": "green-101"
+        }
+      ]
+    },
+    {
+      "id": "green-104",
+      "number": 104,
+      "sourceNumber": "104",
+      "sourceRow": 125,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Business: Office",
+      "sourceAnswer": "1400 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "1400 m² TGFA",
+      "answer": "1400 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "1400 m² TGFA"
+      ],
+      "scenario": "A business office's architect prepares the MRF area computation. What TGFA increment corresponds to every square metre of waste storage space?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "1250 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital — 1250 m² TGFA",
+          "topic": "green-103"
+        },
+        {
+          "label": "400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Mercantile: Mall — 400 m² TGFA",
+          "topic": "green-105"
+        },
+        {
+          "label": "300 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
+          "topic": "green-102"
+        }
+      ]
+    },
+    {
+      "id": "green-105",
+      "number": 105,
+      "sourceNumber": "105",
+      "sourceRow": 126,
+      "sourcePrompt": "Minimum TGFA - Daily Storage Space Requirement for 1.0 sqm waste storage space and +50% Circulation Space - Mercantile: Mall",
+      "sourceAnswer": "400 sqm",
+      "sourceSection": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "sourceUnit": "",
+      "title": "400 m² TGFA",
+      "answer": "400 m² TGFA",
+      "clue": "TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Mercantile: Mall",
+      "era": "MATERIAL RECOVERY FACILITY (SECTION 13.1)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "400 m² TGFA"
+      ],
+      "scenario": "A mall's building services team checks the MRF area ratio. Which TGFA increment calls for one square metre of waste storage before adding circulation?",
+      "sourceNote": "This is the TGFA denominator for each square metre of MRF waste-storage space, not a minimum overall building area. Add 50% of calculated storage space for circulation.",
+      "quizOthers": [
+        {
+          "label": "1400 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Business: Office — 1400 m² TGFA",
+          "topic": "green-104"
+        },
+        {
+          "label": "1250 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Institutional: Hospital — 1250 m² TGFA",
+          "topic": "green-103"
+        },
+        {
+          "label": "300 m² TGFA",
+          "why": "This belongs to a different worksheet entry: TGFA per 1.0 m² waste-storage space (plus 50% circulation) — Educational: School — 300 m² TGFA",
+          "topic": "green-102"
+        }
+      ]
+    },
+    {
+      "id": "green-106",
+      "number": 106,
+      "sourceNumber": "106",
+      "sourceRow": 128,
+      "sourcePrompt": "Minimum percentage of the required Unpaved Surface Area (USA) that shall be vegetated with indigenous and adaptable species.",
+      "sourceAnswer": "50%",
+      "sourceSection": "OPEN SPACE UTILIZATION (SECTION 14.2)",
+      "sourceUnit": "",
+      "title": "50%",
+      "answer": "50%",
+      "clue": "Minimum percentage of the required Unpaved Surface Area (USA) that shall be vegetated with indigenous and adaptable species.",
+      "era": "OPEN SPACE UTILIZATION (SECTION 14.2)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "50%"
+      ],
+      "scenario": "A landscape architect designs the required unpaved surface area and selects indigenous or adaptable plants. At least what proportion must be vegetated?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "25%",
+          "why": "This does not match the reference for this situation. The applicable answer is 50%.",
+          "topic": "green-106"
+        },
+        {
+          "label": "40%",
+          "why": "This does not match the reference for this situation. The applicable answer is 50%.",
+          "topic": "green-106"
+        },
+        {
+          "label": "75%",
+          "why": "This does not match the reference for this situation. The applicable answer is 50%.",
+          "topic": "green-106"
+        }
+      ]
+    },
+    {
+      "id": "green-107",
+      "number": 107,
+      "sourceNumber": "107",
+      "sourceRow": 130,
+      "sourcePrompt": "According to the rule on designated smoking areas, how far must they be located from building entrances, windows, and outside supply air \n(OSA) intakes?",
+      "sourceAnswer": "10 meters",
+      "sourceSection": "DESIGNATED SMOKING AREA (SECTION 15.2)",
+      "sourceUnit": "",
+      "title": "10 meters",
+      "answer": "10 meters",
+      "clue": "According to the rule on designated smoking areas, how far must they be located from building entrances, windows, and outside supply air (OSA) intakes?",
+      "era": "DESIGNATED SMOKING AREA (SECTION 15.2)",
+      "period": "CHAPTER II - GREEN BUILDING REQUIREMENTS",
+      "architects": [],
+      "structures": [
+        "10 meters"
+      ],
+      "scenario": "The architect proposes a designated smoking space near building entrances, windows and outdoor-air intakes. What minimum separation must be maintained?",
+      "sourceNote": "",
+      "quizOthers": [
+        {
+          "label": "3 meters",
+          "why": "This does not match the reference for this situation. The applicable answer is 10 meters.",
+          "topic": "green-107"
+        },
+        {
+          "label": "5 meters",
+          "why": "This does not match the reference for this situation. The applicable answer is 10 meters.",
+          "topic": "green-107"
+        },
+        {
+          "label": "15 meters",
+          "why": "This does not match the reference for this situation. The applicable answer is 10 meters.",
+          "topic": "green-107"
+        }
+      ]
+    }
+  ]
+}
