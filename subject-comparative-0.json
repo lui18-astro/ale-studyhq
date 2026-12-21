@@ -1,0 +1,1672 @@
+{
+ "topics": [
+  {
+   "number": 1,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Standing Room",
+   "values": {
+    "RA 9514": "0.28 sqm / person"
+   },
+   "scene": "a concert venue with a standing-only audience"
+  },
+  {
+   "number": 2,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Auditoriums/Theaters",
+   "values": {
+    "PD 1096": "0.65 sqm / person",
+    "RA 9514": "0.65 sqm / person"
+   },
+   "scene": "a theater auditorium for a regional arts center"
+  },
+  {
+   "number": 3,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Chuches and Chapels",
+   "values": {
+    "PD 1096": "0.65 sqm / person",
+    "RA 9514": "0.65 sqm / person"
+   },
+   "scene": "a chapel in a retreat complex"
+  },
+  {
+   "number": 4,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Dance Floors",
+   "values": {
+    "PD 1096": "0.65 sqm / person",
+    "RA 9514": "0.65 sqm / person"
+   },
+   "scene": "a hotel ballroom with a dedicated dance floor"
+  },
+  {
+   "number": 5,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Conference Rooms",
+   "values": {
+    "PD 1096": "1.40 sqm / person",
+    "RA 9514": "1.40 sqm / person"
+   },
+   "scene": "a conference room for a corporate office"
+  },
+  {
+   "number": 6,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Exhibit Rooms",
+   "values": {
+    "PD 1096": "1.40 sqm / person",
+    "RA 9514": "1.40 sqm / person"
+   },
+   "scene": "an exhibition room in an art gallery"
+  },
+  {
+   "number": 7,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Gymnasia",
+   "values": {
+    "PD 1096": "1.40 sqm / person",
+    "RA 9514": "1.40 sqm / person"
+   },
+   "scene": "a school gymnasium during an assembly"
+  },
+  {
+   "number": 8,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Drinking Establishments",
+   "values": {
+    "PD 1096": "1.40 sqm / person",
+    "RA 9514": "1.40 sqm / person"
+   },
+   "scene": "a drinking establishment in a hotel"
+  },
+  {
+   "number": 9,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Areas 900 below",
+   "values": {
+    "RA 9514": "0.46 sqm / person"
+   },
+   "scene": "an assembly area tagged “Areas 900 below” in the schedule",
+   "sourceNote": "The worksheet does not specify the unit for 900."
+  },
+  {
+   "number": 10,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: ASSEMBLY",
+   "requirement": "Areas 900 above",
+   "values": {
+    "RA 9514": "0.65 sqm / person"
+   },
+   "scene": "an assembly area tagged “Areas 900 above” in the schedule",
+   "sourceNote": "The worksheet does not specify the unit for 900."
+  },
+  {
+   "number": 11,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: EDUCATIONAL",
+   "requirement": "Classroom",
+   "values": {
+    "PD 1096": "1.80 sqm / person",
+    "RA 9514": "1.90 sqm / person"
+   },
+   "scene": "a classroom in a new school wing"
+  },
+  {
+   "number": 12,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: EDUCATIONAL",
+   "requirement": "Shops/Labs/Vocational",
+   "values": {
+    "PD 1096": "4.60 sqm / person",
+    "RA 9514": "4.60 sqm / person"
+   },
+   "scene": "a vocational training laboratory"
+  },
+  {
+   "number": 13,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: EDUCATIONAL",
+   "requirement": "Dry Nurseries",
+   "values": {
+    "RA 9514": "3.30 sqm / person"
+   },
+   "scene": "a dry nursery in an educational facility"
+  },
+  {
+   "number": 14,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: HEALTHCARE",
+   "requirement": "Sleeping Departments",
+   "values": {
+    "PD 1096": "11.00 sqm / person",
+    "RA 9514": "11.10 sqm / person"
+   },
+   "scene": "a hospital sleeping department"
+  },
+  {
+   "number": 15,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: HEALTHCARE",
+   "requirement": "In patient",
+   "values": {
+    "PD 1096": "22.00 sqm / person",
+    "RA 9514": "22.30 sqm / person"
+   },
+   "scene": "an inpatient area in a medical center"
+  },
+  {
+   "number": 16,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: HEALTHCARE",
+   "requirement": "Hospitals/Sanitaria",
+   "values": {
+    "PD 1096": "8.40 sqm / person"
+   },
+   "scene": "a sanitarium in a healthcare campus"
+  },
+  {
+   "number": 17,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: HEALTHCARE",
+   "requirement": "Nursing Homes",
+   "values": {
+    "PD 1096": "7.40 sqm / person"
+   },
+   "scene": "a nursing home for older residents"
+  },
+  {
+   "number": 18,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: HEALTHCARE",
+   "requirement": "Childrens Nurseries",
+   "values": {
+    "PD 1096": "3.25 sqm / person"
+   },
+   "scene": "a children’s nursery in a healthcare facility"
+  },
+  {
+   "number": 19,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: DAYCARE",
+   "requirement": "Daycare",
+   "values": {
+    "RA 9514": "3.30 sqm / person"
+   },
+   "scene": "a neighborhood daycare center"
+  },
+  {
+   "number": 20,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: RESIDENTIAL",
+   "requirement": "Dwellings",
+   "values": {
+    "PD 1096": "28.00 sqm / person"
+   },
+   "scene": "a dwelling in a housing development"
+  },
+  {
+   "number": 21,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: RESIDENTIAL",
+   "requirement": "Hotels/Apartments/Dorm",
+   "values": {
+    "PD 1096": "18.60 sqm / person",
+    "RA 9514": "18.60 sqm / person"
+   },
+   "scene": "a student dormitory"
+  },
+  {
+   "number": 22,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: RESIDENTIAL",
+   "requirement": "Board and Care",
+   "values": {
+    "RA 9514": "18.60 sqm / person"
+   },
+   "scene": "a board and care facility"
+  },
+  {
+   "number": 23,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Basement Used for Sale",
+   "values": {
+    "PD 1096": "2.80 sqm / person",
+    "RA 9514": "2.80 sqm / person"
+   },
+   "scene": "a department store basement used for sales"
+  },
+  {
+   "number": 24,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Ground Floor (For Sale)",
+   "values": {
+    "PD 1096": "2.80 sqm / person",
+    "RA 9514": "2.80 sqm / person"
+   },
+   "scene": "a ground-floor retail sales area"
+  },
+  {
+   "number": 25,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Upper floors used for Sale",
+   "values": {
+    "PD 1096": "5.60 sqm / person",
+    "RA 9514": "5.60 sqm / person"
+   },
+   "scene": "an upper-floor sales department"
+  },
+  {
+   "number": 26,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Floors not used for sale",
+   "values": {
+    "PD 1096": "9.30 sqm / person",
+    "RA 9514": "9.30 sqm / person"
+   },
+   "scene": "a retail building floor closed to sales"
+  },
+  {
+   "number": 27,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Concentrated use (Call\nCenters, IT centers, BPO)",
+   "values": {
+    "RA 9514": "4.60 sqm / person"
+   },
+   "scene": "a call center with concentrated workstation use"
+  },
+  {
+   "number": 28,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "Commercial Kitchen",
+   "values": {
+    "PD 1096": "18.60 sqm / person"
+   },
+   "scene": "a commercial kitchen behind a restaurant"
+  },
+  {
+   "number": 29,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: MERCANTILE",
+   "requirement": "2 or more floors directly\naccessible from street",
+   "values": {
+    "RA 9514": "3.70 sqm / person"
+   },
+   "scene": "a shop with two sales floors directly accessible from the street"
+  },
+  {
+   "number": 30,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: STORAGE/HAZARDOUS",
+   "requirement": "Aircraft Hangar",
+   "values": {
+    "PD 1096": "46.50 sqm / person",
+    "RA 9514": "9.30 sqm/ person"
+   },
+   "scene": "an aircraft hangar at a regional airport"
+  },
+  {
+   "number": 31,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: STORAGE/HAZARDOUS",
+   "requirement": "Parking Garage",
+   "values": {
+    "PD 1096": "18.60 sqm / person"
+   },
+   "scene": "a multilevel parking garage"
+  },
+  {
+   "number": 32,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: STORAGE/HAZARDOUS",
+   "requirement": "Warehouse",
+   "values": {
+    "PD 1096": "28.00 sqm / person"
+   },
+   "scene": "a distribution warehouse"
+  },
+  {
+   "number": 33,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: STORAGE/HAZARDOUS",
+   "requirement": "Mechanical Eq. Room",
+   "values": {
+    "PD 1096": "28.00 sqm / person"
+   },
+   "scene": "a mechanical equipment room"
+  },
+  {
+   "number": 34,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: STORAGE/HAZARDOUS",
+   "requirement": "Garage",
+   "values": {
+    "PD 1096": "9.30 sqm / person"
+   },
+   "scene": "a garage listed under the general garage row"
+  },
+  {
+   "number": 35,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: LARGE AIRPORT/TERMINAL",
+   "requirement": "Concourse",
+   "values": {
+    "RA 9514": "9.30 sqm / person"
+   },
+   "scene": "a new airport concourse"
+  },
+  {
+   "number": 36,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: LARGE AIRPORT/TERMINAL",
+   "requirement": "Waiting Areas",
+   "values": {
+    "RA 9514": "1.40 sqm / person"
+   },
+   "scene": "an airport departure waiting area"
+  },
+  {
+   "number": 37,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: LARGE AIRPORT/TERMINAL",
+   "requirement": "Baggage Claim",
+   "values": {
+    "RA 9514": "1.90 sqm / person"
+   },
+   "scene": "a terminal baggage claim area"
+  },
+  {
+   "number": 38,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: LARGE AIRPORT/TERMINAL",
+   "requirement": "Baggage Handling",
+   "values": {
+    "RA 9514": "27.90 sqm / person"
+   },
+   "scene": "an airport baggage handling area"
+  },
+  {
+   "number": 39,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: INDUSTRIAL",
+   "requirement": "Industrial",
+   "values": {
+    "RA 9514": "9.30 sqm / person"
+   },
+   "scene": "a factory production floor"
+  },
+  {
+   "number": 40,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "OCCUPANT LOAD: DETENTION & CORRECTIONAL",
+   "requirement": "Detention & Correctional",
+   "values": {
+    "RA 9514": "11.10 sqm / person"
+   },
+   "scene": "a correctional facility"
+  },
+  {
+   "number": 41,
+   "group": "A. AREA REQUIREMENTS",
+   "era": "TOILET & BATH",
+   "requirement": "Minimum Size of T&B",
+   "values": {
+    "PD 1096": "1.20 sqm / 0.90 (min dim.)",
+    "BP 344": "1800 mm x 1800 mm"
+   },
+   "scene": "A compact unit needs a toilet and bath. Which minimum size belongs on the plan?"
+  },
+  {
+   "number": 42,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Interior Lot",
+   "values": {
+    "PD 1096": "50% (A,B,C,D,J)\n20% (E,F,G,H,I)",
+    "BP 220": "50% (Residential)\n25% (Others)"
+   },
+   "scene": "The project occupies an interior lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 43,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Inside Lot",
+   "values": {
+    "PD 1096": "20% (A,B,C,D,J)\n15% (E,F,G,H,I)",
+    "BP 220": "20% (Residential)\n15% (Others)"
+   },
+   "scene": "The project occupies an inside lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 44,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Through Lot",
+   "values": {
+    "PD 1096": "10% (A,B,C,D,J)\n5% (E,F,G,H,I)",
+    "BP 220": "10% (Residential)\n15% (Others)"
+   },
+   "scene": "The project occupies a through lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 45,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Corner Lot",
+   "values": {
+    "PD 1096": "10% (A,B,C,D,J)\n5% (E,F,G,H,I)",
+    "BP 220": "10% (Residential)\n15% (Others)"
+   },
+   "scene": "The project occupies a corner lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 46,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Corner-Through Lot",
+   "values": {
+    "PD 1096": "5% (All Groups)",
+    "BP 220": "10% (Residential)\n15% (Others)"
+   },
+   "scene": "The project occupies a corner-through lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 47,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "Corner Lot abutting 3 or \nmore street",
+   "values": {
+    "PD 1096": "5% (All Groups)",
+    "BP 220": "10% (Residential)\n15% (Others)"
+   },
+   "scene": "The project occupies a corner lot abutting three streets. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 48,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "LOT TYPES",
+   "requirement": "End Lot",
+   "values": {
+    "PD 1096": "5% (All Groups)"
+   },
+   "scene": "The project occupies an end lot. Which open-space percentages apply to this lot type?"
+  },
+  {
+   "number": 49,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "COURTS",
+   "requirement": "Min. Dimension \n(Single Unit)",
+   "values": {
+    "PD 1096": "2.00 m \n1.20 m minimum width of \npassageway"
+   },
+   "scene": "A single dwelling opens onto a court. Which court and passage dimensions should appear together?"
+  },
+  {
+   "number": 50,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "COURTS",
+   "requirement": "Min. Dimension \n(Cluster Unit)",
+   "values": {
+    "PD 1096": "2.00 m / 1.50 m (if treated as yard)\n2.00 (max height of fence)",
+    "BP 220": "2.00 m / 1.50 m (if treated as yard) /\n2.00 (max height of fence)"
+   },
+   "scene": "A cluster of dwellings shares a court. Which dimensions apply when the designer also considers treating it as a yard?"
+  },
+  {
+   "number": 51,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "30m and above",
+   "values": {
+    "PD 1096": "(a+b) = 1/6 to 1/4 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)"
+   },
+   "scene": "A subdivision road has a 32 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 52,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "25m-29m",
+   "values": {
+    "PD 1096": "(a+b) = 1/6 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)"
+   },
+   "scene": "A subdivision road has a 27 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 53,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "20m-24m",
+   "values": {
+    "PD 1096": "(a+b) = 1/6 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)"
+   },
+   "scene": "A subdivision road has a 22 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 54,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "16m-19m",
+   "values": {
+    "PD 1096": "(a+b) = 1/4 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)"
+   },
+   "scene": "A subdivision road has a 17 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 55,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "15m",
+   "values": {
+    "PD 1096": "(a+b) = 1/4 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)",
+    "BP 220": "1.20 m (each side)",
+    "PD 957": "1.20 m (each side)"
+   },
+   "scene": "A subdivision road has a 15 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 56,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "12m",
+   "values": {
+    "PD 1096": "(a+b) = 1/4 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)",
+    "BP 220": "1.20 m (each side)",
+    "PD 957": "1.20 m (each side)"
+   },
+   "scene": "A subdivision road has a 12 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 57,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "10m",
+   "values": {
+    "PD 1096": "(a+b) = 1/4 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)",
+    "BP 220": "1.20 m (each side)",
+    "PD 957": "1.20 m (each side)"
+   },
+   "scene": "A subdivision road has a 10 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 58,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "Below 10m",
+   "values": {
+    "PD 1096": "(a+b) = 1/4 to 1/3 RROW",
+    "BP 344": "1500 mm (1W) /  1800 mm (2W)"
+   },
+   "scene": "A subdivision road has a 9 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 59,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "8m",
+   "values": {
+    "BP 220": "0.60 m (each side)",
+    "PD 957": "0.60 m (each side)"
+   },
+   "scene": "A subdivision road has a 8 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 60,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "SIDEWALK (AS PER ROAD SIZE)",
+   "requirement": "6.5m",
+   "values": {
+    "BP 220": "0.50 m (each side)",
+    "PD 957": "optional"
+   },
+   "scene": "A subdivision road has a 6.5 m right-of-way. Which sidewalk provision belongs on its cross section?"
+  },
+  {
+   "number": 61,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "30m and above",
+   "values": {
+    "PD 1096": "1.20 m (each side)"
+   },
+   "scene": "A subdivision road has a 32 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 62,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "25m-29m",
+   "values": {
+    "PD 1096": "0.60 m (each side)"
+   },
+   "scene": "A subdivision road has a 27 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 63,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "20m-24m",
+   "values": {
+    "PD 1096": "0.60 m (each side)"
+   },
+   "scene": "A subdivision road has a 22 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 64,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "10m-19m",
+   "values": {
+    "PD 1096": "0.40 m (each side)"
+   },
+   "scene": "A subdivision road has a 18 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 65,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "15m",
+   "values": {
+    "PD 1096": "0.40 m (each side)",
+    "BP 220": "1.30m (each side)",
+    "PD 957": "1.30m (each side)"
+   },
+   "scene": "A subdivision road has a 15 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 66,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "12m",
+   "values": {
+    "PD 1096": "0.40 m (each side)",
+    "BP 220": "0.80m (each side)",
+    "PD 957": "0.80m (each side)"
+   },
+   "scene": "A subdivision road has a 12 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 67,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "10m",
+   "values": {
+    "PD 1096": "0.40 m (each side)",
+    "BP 220": "0.80m (each side)",
+    "PD 957": "0.80m (each side)"
+   },
+   "scene": "A subdivision road has a 10 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 69,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "8m",
+   "values": {
+    "BP 220": "0.40m (each side)",
+    "PD 957": "0.40m (each side)"
+   },
+   "scene": "A subdivision road has a 8 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 70,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PLANTING STRIPS (AS PER ROAD SIZE)",
+   "requirement": "6.5m",
+   "values": {
+    "BP 220": "optional",
+    "PD 957": "optional"
+   },
+   "scene": "A subdivision road has a 6.5 m right-of-way. Which planting strip provision belongs on its cross section?"
+  },
+  {
+   "number": 71,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Car (Parallel)",
+   "values": {
+    "PD 1096": "2.15 m x 6.00 m",
+    "BP 220": "2.00 m x 5.00 m",
+    "PD 957": "2.15 m x 6.00 m"
+   },
+   "scene": "A curbside space will hold a car parallel to the street. Which stall dimensions match the schedule?"
+  },
+  {
+   "number": 72,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Car (Perpendicular)",
+   "values": {
+    "PD 1096": "2.50 m x 5.00 m",
+    "BP 344": "4000 mm x 5000 mm",
+    "BP 220": "2.50 m x 5.00 m",
+    "PD 957": "2.50 m x 5.00 m"
+   },
+   "scene": "A car faces the curb at a right angle. Which perpendicular stall dimensions belong on the layout?"
+  },
+  {
+   "number": 73,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Jeepney / Shuttle",
+   "values": {
+    "PD 1096": "3..00 m x 9.00 m",
+    "BP 220": "45 deg - 2.50 x 5.303\n60 deg - 2.50 x 5.580",
+    "PD 957": "3.00 m x 9.00 m"
+   },
+   "scene": "A transport terminal needs a jeepney or shuttle bay. Which entry should the planner use?",
+   "sourceNote": "The PD 1096 width contains a double decimal point. Only its length is tested."
+  },
+  {
+   "number": 74,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Standard Truck / Bus",
+   "values": {
+    "PD 1096": "3.60 m x 12.00 m",
+    "PD 957": "3.60 m x 12.00 m"
+   },
+   "scene": "The loading apron must accommodate a standard truck or bus. Which bay size belongs on the plan?"
+  },
+  {
+   "number": 75,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Articulated / Truck",
+   "values": {
+    "PD 1096": "3.60 m x 18.00 m",
+    "PD 957": "3.60 m x 18.00 m"
+   },
+   "scene": "A freight depot needs a bay for an articulated truck. Which dimensions match that vehicle?"
+  },
+  {
+   "number": 76,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Off-Site Parking (Res)",
+   "values": {
+    "PD 1096": "100 meters",
+    "BP 220": "100 meters"
+   },
+   "scene": "A housing project uses a separate parking parcel. What off-site distance does the residential row list?"
+  },
+  {
+   "number": 77,
+   "group": "B. OPEN SPACE REQUIREMENTS",
+   "era": "PARKING",
+   "requirement": "Off-Site Parking (Comm)",
+   "values": {
+    "PD 1096": "200 meters",
+    "PD 957": "200 meters"
+   },
+   "scene": "A retail project uses a separate parking parcel. What off-site distance does the commercial row list?"
+  },
+  {
+   "number": 78,
+   "group": "C. BUILDING DESIGN",
+   "era": "DOORS",
+   "requirement": "Main Door (Min)",
+   "values": {
+    "PD 1096": "900 mm (w) x 2.00 m (h)",
+    "RA 9514": "710 mm (w) x 2.00 m (h)",
+    "BP 344": "900 mm (w) - 1 leaf\n1800 mm (w) - 2 Leaf",
+    "BP 220": "800 mm (w) x 2.00 m (h)"
+   },
+   "scene": "A designer is preparing the door schedule for the main entrance. Which minimum dimensions should be entered?"
+  },
+  {
+   "number": 79,
+   "group": "C. BUILDING DESIGN",
+   "era": "DOORS",
+   "requirement": "Service/Bedroom (Min)",
+   "values": {
+    "PD 1096": "900 mm (w) x 2.00 m (h)",
+    "BP 220": "700 mm (w) x 2.00 m (h)"
+   },
+   "scene": "A housing unit needs a bedroom door. Which minimum dimensions should appear in the door schedule?"
+  },
+  {
+   "number": 80,
+   "group": "C. BUILDING DESIGN",
+   "era": "DOORS",
+   "requirement": "Toilet & Bath (Min)",
+   "values": {
+    "PD 1096": "900 mm (w) x 2.00 m (h)",
+    "BP 220": "600 mm (w) x 2.00 m (h)"
+   },
+   "scene": "The door schedule is missing the toilet and bath door. Which minimum dimensions complete the schedule?"
+  },
+  {
+   "number": 81,
+   "group": "C. BUILDING DESIGN",
+   "era": "DOORS",
+   "requirement": "Max Door Leaf Width",
+   "values": {
+    "PD 1096": "1.20 meters (w)",
+    "RA 9514": "1.22 meters (w)"
+   },
+   "scene": "A joinery shop proposes a wider door leaf. What maximum leaf width should the architect check?"
+  },
+  {
+   "number": 82,
+   "group": "C. BUILDING DESIGN",
+   "era": "DOORS",
+   "requirement": "Thresholds (max)",
+   "values": {
+    "PD 1096": "50 mm",
+    "RA 9514": "13 mm / 1:20 max slope",
+    "BP 344": "12 mm / beveled if more than 6mm"
+   },
+   "scene": "A tile transition creates a raised threshold at a doorway. Which threshold limit applies?"
+  },
+  {
+   "number": 83,
+   "group": "C. BUILDING DESIGN",
+   "era": "WINDOWS",
+   "requirement": "Habitable Room (Min. Area)",
+   "values": {
+    "PD 1096": "10% of F.A / 1 sqm (min)",
+    "BP 220": "10% of F.A / 1 sqm (min)"
+   },
+   "scene": "A bedroom needs a window sized by floor area. Which minimum opening rule should be checked?"
+  },
+  {
+   "number": 84,
+   "group": "C. BUILDING DESIGN",
+   "era": "WINDOWS",
+   "requirement": "T&B (Min. Area)",
+   "values": {
+    "PD 1096": "1/20 or 5% of F.A / 240 sq mm (min)",
+    "BP 220": "1/20 or 5% of F.A / 240 sq mm (min)"
+   },
+   "scene": "A toilet window is sized as a fraction of the floor area. Which percentage does the table use?",
+   "sourceNote": "The printed minimum area has a questionable unit. Only the percentage is tested."
+  },
+  {
+   "number": 85,
+   "group": "C. BUILDING DESIGN",
+   "era": "WINDOWS",
+   "requirement": "Egress (Min Dim)",
+   "values": {
+    "PD 1096": "820 mm (w) x 1m (h)",
+    "RA 9514": "1.98 m (w) x 610 mm (h) - Casement\n762 mm (w) x 914.40 mm (h) - Hung"
+   },
+   "scene": "A bedroom window forms part of an escape route. Which minimum egress opening dimensions are listed?"
+  },
+  {
+   "number": 86,
+   "group": "C. BUILDING DESIGN",
+   "era": "WINDOWS",
+   "requirement": "Egress (Max Ht. of sill)",
+   "values": {
+    "PD 1096": "820 mm (bottom)",
+    "RA 9514": "0.305 m (bottom) - Casement\n0.305 m (bottom) - Hung"
+   },
+   "scene": "A drafter is setting the sill of an egress window. Which maximum height is listed for the bottom of the opening?"
+  },
+  {
+   "number": 87,
+   "group": "C. BUILDING DESIGN",
+   "era": "CEILING HEIGHT (min)",
+   "requirement": "Naturally Ventilated",
+   "values": {
+    "PD 1096": "2.70 meters",
+    "BP 220": "2.00 meters"
+   },
+   "scene": "A living room relies on natural ventilation. What minimum clear ceiling height is listed?"
+  },
+  {
+   "number": 88,
+   "group": "C. BUILDING DESIGN",
+   "era": "CEILING HEIGHT (min)",
+   "requirement": "Artificially Ventilated (1 storey)",
+   "values": {
+    "PD 1096": "2.40 meters",
+    "BP 220": "2.00 meters"
+   },
+   "scene": "A single-storey office uses artificial ventilation. What minimum ceiling height is listed?"
+  },
+  {
+   "number": 89,
+   "group": "C. BUILDING DESIGN",
+   "era": "CEILING HEIGHT (min)",
+   "requirement": "Artificially Ventilated (M storey)",
+   "values": {
+    "PD 1096": "2.70 meters (GF)\n2.40 meters (2F)\n2.40 meters (SF)\n2.10 meters (Headroom)",
+    "BP 220": "2.00 meters"
+   },
+   "scene": "A multistorey building uses artificial ventilation. Which ceiling-height schedule should the architect check?"
+  },
+  {
+   "number": 90,
+   "group": "C. BUILDING DESIGN",
+   "era": "CEILING HEIGHT (min)",
+   "requirement": "Mezzanine",
+   "values": {
+    "PD 1096": "1.80 meters (below and above)",
+    "BP 220": "1.80 meters (below and above) 50%"
+   },
+   "scene": "A section shows a mezzanine over a work area. Which clearance entry covers the spaces above and below?"
+  },
+  {
+   "number": 91,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN WIDTH PER OCCUPANT LOAD",
+   "requirement": "10 and below",
+   "values": {
+    "PD 1096": "750 mm (w)",
+    "BP 344": "1500 mm (w)",
+    "BP 220": "600 mm (w)"
+   },
+   "scene": "A stair serves 8 occupants. Which minimum width matches that load?",
+   "sourceNote": "The two printed ranges overlap at 10. The scenario avoids that boundary."
+  },
+  {
+   "number": 92,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN WIDTH PER OCCUPANT LOAD",
+   "requirement": "10-49",
+   "values": {
+    "PD 1096": "900 mm (w)",
+    "RA 9514": "915 mm (w)",
+    "BP 344": "1500 mm (w)",
+    "BP 220": "600 mm (w)"
+   },
+   "scene": "A stair serves 34 occupants. Which minimum width matches that load?",
+   "sourceNote": "The two printed ranges overlap at 10. The scenario avoids that boundary."
+  },
+  {
+   "number": 93,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN WIDTH PER OCCUPANT LOAD",
+   "requirement": "50",
+   "values": {
+    "PD 1096": "1.10 m (w)",
+    "RA 9514": "1120 mm (w)",
+    "BP 344": "1500 mm (w)",
+    "BP 220": "600 mm (w)"
+   },
+   "scene": "A stair serves 50 occupants. Which minimum width matches that load?"
+  },
+  {
+   "number": 94,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN WIDTH PER OCCUPANT LOAD",
+   "requirement": "51-999",
+   "values": {
+    "PD 1096": "1.10 m (w)",
+    "RA 9514": "1120 mm (w)",
+    "BP 344": "1500 mm (w)",
+    "BP 220": "600 mm (w)"
+   },
+   "scene": "A stair serves 640 occupants. Which minimum width matches that load?"
+  },
+  {
+   "number": 95,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN WIDTH PER OCCUPANT LOAD",
+   "requirement": "2000 and above",
+   "values": {
+    "PD 1096": "1.10 m (w)",
+    "RA 9514": "1420 mm (w)",
+    "BP 344": "1500 mm (w)",
+    "BP 220": "600 mm (w)"
+   },
+   "scene": "A stair serves 2100 occupants. Which minimum width matches that load?"
+  },
+  {
+   "number": 96,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "New: Straight/General\n(min run/max rise)",
+   "values": {
+    "PD 1096": "250 mm (run) x 200 mm (rise)\n200 mm x 200 mm  (Group A only)",
+    "RA 9514": "280 mm (run) x 100 mm (min. rise)\n280 mm (run) x 180 mm (max. rise)",
+    "BP 344": "300 mm (run) x 150 mm (rise)",
+    "BP 220": "200 mm (run) x 250 mm (rise)"
+   },
+   "scene": "A new building has a straight stair. Which run and rise entry should the detailer use?"
+  },
+  {
+   "number": 97,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "Existing: Straight/General\n(min run/max rise)",
+   "values": {
+    "RA 9514": "230 mm (run) x 100 mm (min rise)\n230 mm (run) x 205 mm (max. rise)"
+   },
+   "scene": "An existing straight stair is being surveyed before renovation. Which run and rise entry applies to the survey?"
+  },
+  {
+   "number": 98,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "Winding (min run/max rise)",
+   "values": {
+    "PD 1096": "250 mm (run) x 200 (max. rise)\n150 mm - 300 mm (narrower side)",
+    "RA 9514": "280 mm (run) x 180 mm (max. rise)\n305 mm form narrower side\n(curved)",
+    "BP 220": "0.20 m (run) x 0.25 (max. rise)\n0.15m - 0.30m (narrower side)"
+   },
+   "scene": "A designer replaces a landing with winders. Which entry describes the winding stair geometry?"
+  },
+  {
+   "number": 99,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "Circular (min run/max rise)",
+   "values": {
+    "PD 1096": "250 mm (min. run)",
+    "RA 9514": "150 mm (min depth)\n280 mm - 305 mm (depth)\n(winding)\n280 mm (run) x 180 mm (max. rise)\n(spiral)",
+    "BP 220": "150 mm - 300 mm (run) x 200 (rise)"
+   },
+   "scene": "A lobby design uses a circular stair. Which dimensions appear in the circular stair row?"
+  },
+  {
+   "number": 100,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "",
+   "values": {
+    "RA 9514": "OL of not more than 3:\n660 mm - min clear width\n240 mm - max riser height\n190 mm - 305 mm - thread depth"
+   },
+   "scene": "The stair schedule includes an occupant load of at most three in item 100. What minimum clear width does that entry give?",
+   "sourceNote": "The requirement cell is blank. The question uses only the text in the RA 9514 column."
+  },
+  {
+   "number": 101,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "Max. variation in height of riser",
+   "values": {
+    "PD 1096": "5 mm",
+    "RA 9514": "5 mm",
+    "BP 220": "5 mm"
+   },
+   "scene": "A site inspector measures uneven stair risers. What is the listed maximum variation in riser height?"
+  },
+  {
+   "number": 102,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MIN and MAX RISER AND RUN",
+   "requirement": "Max. variation in width of run",
+   "values": {
+    "PD 1096": "5 mm",
+    "BP 220": "5 mm"
+   },
+   "scene": "A site inspector compares adjacent tread runs. What is the listed maximum variation in run width?"
+  },
+  {
+   "number": 103,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MINIMUM HEADROOM",
+   "requirement": "General (Min)",
+   "values": {
+    "PD 1096": "2.00 meters",
+    "RA 9514": "2.00 meters",
+    "BP 220": "2.00 meters"
+   },
+   "scene": "A beam crosses above a general stair flight. What minimum headroom should be checked beneath the beam?"
+  },
+  {
+   "number": 104,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MINIMUM HEADROOM",
+   "requirement": "Spiral Stairs (< 3 O.L)",
+   "values": {
+    "RA 9514": "1.98 m"
+   },
+   "scene": "A spiral stair serves two occupants. What minimum headroom is listed for that load?"
+  },
+  {
+   "number": 105,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: LANDING",
+   "requirement": "Max. vertical distance between\nLandings",
+   "values": {
+    "PD 1096": "3.60 meters",
+    "RA 9514": "3660 mm",
+    "BP 344": "3000 mm",
+    "BP 220": "3.60 meters"
+   },
+   "scene": "A stair rises through a tall lobby. What maximum vertical rise is listed between landings?"
+  },
+  {
+   "number": 106,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: LANDING",
+   "requirement": "Min. depth of Landings",
+   "values": {
+    "PD 1096": "Min - Equal to width of stairs\nMax - 1.20 m",
+    "BP 344": "1500 mm (min)"
+   },
+   "scene": "A stair changes direction at a landing. Which landing depth rule should be checked?"
+  },
+  {
+   "number": 107,
+   "group": "C. BUILDING DESIGN",
+   "era": "STAIRS: MAXIMUM REDUCTION IN WIDTH DUE TO PROJECTIONS",
+   "requirement": "Max. Reduction",
+   "values": {
+    "PD 1096": "100 mm",
+    "RA 9514": "114 mm"
+   },
+   "scene": "A projecting fitting narrows a stair flight. What is the listed maximum width reduction?"
+  },
+  {
+   "number": 108,
+   "group": "C. BUILDING DESIGN",
+   "era": "HANDRAIL AND GUIDERAILS",
+   "requirement": "Height (General)",
+   "values": {
+    "PD 1096": "800 mm - 900 mm max",
+    "RA 9514": "760 mm - 865 mm\nFire escape stairs - 760mm - 1070mm",
+    "BP 344": "700 mm - 900 mm",
+    "BP 220": "0.80 m - 1.20 m"
+   },
+   "scene": "A stair fabricator needs the general handrail height specification. Which entry should be used?"
+  },
+  {
+   "number": 109,
+   "group": "C. BUILDING DESIGN",
+   "era": "HANDRAIL AND GUIDERAILS",
+   "requirement": "Height (with Great Heights)",
+   "values": {
+    "PD 1096": "800 mm - 900 mm max",
+    "RA 9514": "760 mm - 865 mm",
+    "BP 344": "1100 mm (> 750 mm rise)"
+   },
+   "scene": "A high stair presents a substantial drop. Which height entry does the table give for handrails or guards at great heights?"
+  },
+  {
+   "number": 110,
+   "group": "C. BUILDING DESIGN",
+   "era": "HANDRAIL AND GUIDERAILS",
+   "requirement": "Intermediate Handrails",
+   "values": {
+    "PD 1096": "> 3.00 m (width)",
+    "RA 9514": "> 2.23 m (width)",
+    "BP 344": "> 3.00 m (width)"
+   },
+   "scene": "A wide stair may need an intermediate handrail. Which width condition triggers it in the table?"
+  },
+  {
+   "number": 111,
+   "group": "C. BUILDING DESIGN",
+   "era": "HANDRAIL AND GUIDERAILS",
+   "requirement": "Min. distance from wall",
+   "values": {
+    "RA 9514": "38 mm / 91 kg",
+    "BP 344": "50 mm (wall)\n40 mm (ledges)",
+    "BP 220": "38 mm"
+   },
+   "scene": "A handrail runs beside a finished wall. What minimum wall clearance does the worksheet list?"
+  },
+  {
+   "number": 112,
+   "group": "C. BUILDING DESIGN",
+   "era": "RAMPS",
+   "requirement": "Min Ramp Width",
+   "values": {
+    "RA 9514": "1120 mm",
+    "BP 344": "1200 mm"
+   },
+   "scene": "An entrance ramp passes between two walls. Which minimum ramp width belongs in the detail?"
+  },
+  {
+   "number": 113,
+   "group": "C. BUILDING DESIGN",
+   "era": "RAMPS",
+   "requirement": "Max Slope Run > 10.50m ",
+   "values": {
+    "PD 1096": "1:8 max slope",
+    "RA 9514": "1:48 (cross)\n1:12 (longitudinal)\n760 mm height",
+    "BP 344": "1:20 / 15m length / 750 mm height"
+   },
+   "scene": "A ramp has a 12 m run. Which slope entry applies to the longer run?"
+  },
+  {
+   "number": 114,
+   "group": "C. BUILDING DESIGN",
+   "era": "RAMPS",
+   "requirement": "Max Slope Run < 10.50m ",
+   "values": {
+    "PD 1096": "1:8 max slope",
+    "RA 9514": "1:48 (cross)\n1:12 (longitudinal)\n760 mm height",
+    "BP 344": "1:15 / 10m length / 700 mm height"
+   },
+   "scene": "A ramp has an 8 m run. Which slope entry applies to the shorter run?"
+  },
+  {
+   "number": 115,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Minimum Clear Width",
+   "values": {
+    "PD 1096": "1.10 meters",
+    "RA 9514": "915 mm",
+    "BP 344": "1500 mm",
+    "BP 220": "1.10 meters"
+   },
+   "scene": "A passage connects offices to an exit. Which minimum clear corridor width should the designer check?"
+  },
+  {
+   "number": 116,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Max. Dead End Limit\n(Educ, Daycare,Healthcare,\nResidential Board&Care, \nDetention,Hotels/Apartments,\nBusiness)",
+   "values": {
+    "PD 1096": "6.00 meters",
+    "RA 9514": "6.00 meters",
+    "BP 344": "100 mm (max projection)",
+    "BP 220": "6.00 meters"
+   },
+   "scene": "A school corridor ends at a blank wall. Which maximum dead-end length is listed for educational use?",
+   "sourceNote": "BP 344 lists a projection here, separate from dead-end length."
+  },
+  {
+   "number": 117,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Max. Dead End Limit\n(Places of Assembly)",
+   "values": {
+    "PD 1096": "6.00 meters",
+    "RA 9514": "6.10 meters",
+    "BP 220": "6.00 meters"
+   },
+   "scene": "An assembly hall has a dead-end corridor. What maximum length is listed for that occupancy?"
+  },
+  {
+   "number": 118,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Max. Dead End Limit\n(Business with sprinkler, IND)",
+   "values": {
+    "PD 1096": "6.00 meters",
+    "RA 9514": "15.00 meters / 15.50 meters (IND)",
+    "BP 220": "6.00 meters"
+   },
+   "scene": "A sprinklered business occupancy and an industrial unit both have dead ends. Which limit or set of limits is listed?"
+  },
+  {
+   "number": 119,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Max. Dead End Limit\n(Residential Aparment Bldgs)",
+   "values": {
+    "PD 1096": "6.00 meters",
+    "RA 9514": "No Dead End",
+    "BP 220": "6.00 meters"
+   },
+   "scene": "An apartment corridor ends beyond the last dwelling. Which dead-end restriction appears for residential apartment buildings?"
+  },
+  {
+   "number": 120,
+   "group": "C. BUILDING DESIGN",
+   "era": "CORRIDORS",
+   "requirement": "Max. Reduction in width due to\nProjections",
+   "values": {
+    "PD 1096": "200 mm",
+    "RA 9514": "2 meters (height)\n114 mm (max projection)",
+    "BP 220": "200 mm"
+   },
+   "scene": "A wall-mounted fixture projects into a corridor. Which reduction or projection limit is listed?"
+  },
+  {
+   "number": 121,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Max. Travel Distance \n(without sprinkler)",
+   "values": {
+    "PD 1096": "45 meters",
+    "RA 9514": "46 meters",
+    "BP 220": "45 meters"
+   },
+   "scene": "A floor has no sprinklers. Which maximum travel distance should be compared with the route to the exit?"
+  },
+  {
+   "number": 122,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Max. Travel Distance \n(with sprinkler)",
+   "values": {
+    "PD 1096": "60 meters",
+    "RA 9514": "61 meters",
+    "BP 220": "60 meters"
+   },
+   "scene": "A floor has sprinkler protection. Which maximum travel distance should be compared with the route to the exit?"
+  },
+  {
+   "number": 123,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (0-10) O.L",
+   "values": {
+    "PD 1096": "1 Exit",
+    "RA 9514": "2 Exits",
+    "BP 220": "1 Exit"
+   },
+   "scene": "A floor has an occupant load of 8. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 124,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (11-499)",
+   "values": {
+    "PD 1096": "2 Exits",
+    "RA 9514": "2 Exits",
+    "BP 220": "2 Exits"
+   },
+   "scene": "A floor has an occupant load of 285. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 125,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (500)",
+   "values": {
+    "PD 1096": "3 Exits",
+    "RA 9514": "2 Exits",
+    "BP 220": "3 Exits"
+   },
+   "scene": "A floor has an occupant load of 500. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 126,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (501-999)",
+   "values": {
+    "PD 1096": "3 Exits",
+    "RA 9514": "3 Exits",
+    "BP 220": "3 Exits"
+   },
+   "scene": "A floor has an occupant load of 780. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 127,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (1000)",
+   "values": {
+    "PD 1096": "4 Exits",
+    "RA 9514": "4 Exits",
+    "BP 220": "4 Exits"
+   },
+   "scene": "A floor has an occupant load of 1000. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 128,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (1000+)",
+   "values": {
+    "PD 1096": "4 Exits",
+    "RA 9514": "4 Exits",
+    "BP 220": "4 Exits"
+   },
+   "scene": "A floor has an occupant load of 1260. What minimum exit count appears for this load?"
+  },
+  {
+   "number": 129,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Number of Exit (Mezz)",
+   "values": {
+    "PD 1096": "2 stairways",
+    "RA 9514": "2 stairways",
+    "BP 220": "2 stairways"
+   },
+   "scene": "A mezzanine overlooks the sales floor. How many stairways does the worksheet list for egress?"
+  },
+  {
+   "number": 130,
+   "group": "C. BUILDING DESIGN",
+   "era": "EXITS",
+   "requirement": "Min. Exit Illumination",
+   "values": {
+    "PD 1096": "10.7 lux",
+    "RA 9514": "10.7 lux",
+    "BP 344": "100 lux (stairs & corridors)",
+    "BP 220": "10.7 lux"
+   },
+   "scene": "An engineer is checking exit lighting. Which illumination entry should be used?"
+  },
+  {
+   "number": 131,
+   "group": "C. BUILDING DESIGN",
+   "era": "FIREWALL EXTENSION",
+   "requirement": "Above Roof",
+   "values": {
+    "PD 1096": "0.40 m",
+    "BP 220": "0.30 m",
+    "PD 957": "0.30 m"
+   },
+   "scene": "A firewall continues through the roof plane. Which extension above the roof is shown?"
+  },
+  {
+   "number": 132,
+   "group": "C. BUILDING DESIGN",
+   "era": "FIREWALL EXTENSION",
+   "requirement": "From Outermost Edges",
+   "values": {
+    "PD 1096": "0.60 m",
+    "BP 220": "0.30 m",
+    "PD 957": "0.30 m"
+   },
+   "scene": "A firewall reaches the outermost edges of the building. Which extension beyond those edges is listed?"
+  },
+  {
+   "number": 133,
+   "group": "C. BUILDING DESIGN",
+   "era": "FIREWALL EXTENSION",
+   "requirement": "Under Eaves",
+   "values": {
+    "PD 1096": "0.30 m",
+    "BP 220": "0.30 m",
+    "PD 957": "0.30 m"
+   },
+   "scene": "A firewall meets the underside of the eaves. Which extension under the eaves is listed?"
+  },
+  {
+   "number": 134,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R1",
+   "values": {
+    "PD 1096": "4.50m (F) / 2.00m (S) / 2.00m (R)",
+    "BP 220": "1.50m (F) / 1.50m (S) / 2.00m (R)",
+    "PD 957": "Follow PD1096"
+   },
+   "scene": "A site plan is classified as R1. Which setback entry matches the site classification?"
+  },
+  {
+   "number": 135,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R2 (BASIC)",
+   "values": {
+    "PD 1096": "3.00m (F) / 2.00m (S) / 2.00m (R)"
+   },
+   "scene": "A site plan is classified as R2 (BASIC). Which setback entry matches the site classification?"
+  },
+  {
+   "number": 136,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R2 (MAX)",
+   "values": {
+    "PD 1096": "8.00m - 3.00m (F) / 2.00m (S)(R)"
+   },
+   "scene": "A site plan is classified as R2 (MAX). Which setback entry matches the site classification?"
+  },
+  {
+   "number": 137,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R3 (BASIC)",
+   "values": {
+    "PD 1096": "3.00m (F) / Abutments (S)"
+   },
+   "scene": "A site plan is classified as R3 (BASIC). Which setback entry matches the site classification?"
+  },
+  {
+   "number": 138,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R3 (MAX)",
+   "values": {
+    "PD 1096": "8.00m - 3.00m (F) / 2.00m (S)(R)"
+   },
+   "scene": "A site plan is classified as R3 (MAX). Which setback entry matches the site classification?"
+  },
+  {
+   "number": 139,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R4",
+   "values": {
+    "PD 1096": "4.50m (F) / 2.00m (S) / 2.00m (S)"
+   },
+   "scene": "A site plan is classified as R4. Which front setback is listed?",
+   "sourceNote": "The worksheet repeats the side label. Only the front setback is tested."
+  },
+  {
+   "number": 140,
+   "group": "C. BUILDING DESIGN",
+   "era": "RESIDENTIAL SETBACK",
+   "requirement": "R5",
+   "values": {
+    "PD 1096": "6.00m (F) / 3.00m (S) / 3.00m (R)"
+   },
+   "scene": "A site plan is classified as R5. Which setback entry matches the site classification?"
+  },
+  {
+   "number": 141,
+   "group": "C. BUILDING DESIGN",
+   "era": "SEATING AISLES (MINIMUM WIDTH)",
+   "requirement": "1 side - 60 seats or less",
+   "values": {
+    "PD 1096": "800 mm +30 mm (every 1m addition)",
+    "RA 9514": "760 mm"
+   },
+   "scene": "A theater aisle serves 45 seats on one side. Which minimum width entry matches the layout?",
+   "sourceNote": "The two printed seat ranges overlap at 60. The scenario avoids that boundary."
+  },
+  {
+   "number": 142,
+   "group": "C. BUILDING DESIGN",
+   "era": "SEATING AISLES (MINIMUM WIDTH)",
+   "requirement": "1 side - 60 seats or more",
+   "values": {
+    "PD 1096": "800 mm +30 mm (every 1m addition)",
+    "RA 9514": "915 mm"
+   },
+   "scene": "A theater aisle serves 85 seats on one side. Which minimum width entry matches the layout?",
+   "sourceNote": "The two printed seat ranges overlap at 60. The scenario avoids that boundary."
+  },
+  {
+   "number": 143,
+   "group": "C. BUILDING DESIGN",
+   "era": "SEATING AISLES (MINIMUM WIDTH)",
+   "requirement": "2 sides - 60 seats or less",
+   "values": {
+    "PD 1096": "1 meters +30 mm (every 1m addition)",
+    "RA 9514": "760 mm"
+   },
+   "scene": "A theater aisle serves 45 seats on both sides. Which minimum width entry matches the layout?",
+   "sourceNote": "The two printed seat ranges overlap at 60. The scenario avoids that boundary."
+  },
+  {
+   "number": 144,
+   "group": "C. BUILDING DESIGN",
+   "era": "SEATING AISLES (MINIMUM WIDTH)",
+   "requirement": "2 sides - 60 seats or more",
+   "values": {
+    "PD 1096": "1 meters +30 mm (every 1m addition)",
+    "RA 9514": "1220 mm"
+   },
+   "scene": "A theater aisle serves 85 seats on both sides. Which minimum width entry matches the layout?",
+   "sourceNote": "The two printed seat ranges overlap at 60. The scenario avoids that boundary."
+  },
+  {
+   "number": 145,
+   "group": "C. BUILDING DESIGN",
+   "era": "SEATING AISLES (MINIMUM WIDTH)",
+   "requirement": "Max. Distance to Exit",
+   "values": {
+    "PD 1096": "45 meters",
+    "RA 9514": "46 meters"
+   },
+   "scene": "A theater planner traces the route from a seating aisle to an exit. What maximum distance is listed?"
+  },
+  {
+   "number": 146,
+   "group": "C. BUILDING DESIGN",
+   "era": "ELEVATOR: PROVISION REQUIREMENT",
+   "requirement": "Minimum Storeys",
+   "values": {
+    "PD 1096": "5 storeys or higher",
+    "BP 220": "6 storeys or higher",
+    "PD 957": "5 storeys or higher"
+   },
+   "scene": "A developer is deciding when to include an elevator. At what storey count does the worksheet first require one?"
+  },
+  {
+   "number": 147,
+   "group": "C. BUILDING DESIGN",
+   "era": "ESCALATOR: MAXIMUM SPEED RATE",
+   "requirement": "Max Speed Rate",
+   "values": {
+    "PD 1096": "38 m/minute",
+    "RA 9514": "14.6 m/minute",
+    "BP 344": "30 m/minute"
+   },
+   "scene": "A mall operator is checking an escalator speed setting. What maximum speed is listed?"
+  },
+  {
+   "number": 148,
+   "group": "C. BUILDING DESIGN",
+   "era": "ESCALATOR: MAXIMUM SPEED RATE",
+   "requirement": "Max Inclination",
+   "values": {
+    "PD 1096": "30 deg",
+    "BP 344": "30 deg"
+   },
+   "scene": "The escalator supplier needs the maximum inclination for a mall section. Which angle is listed?"
+  },
+  {
+   "number": 149,
+   "group": "C. BUILDING DESIGN",
+   "era": "ESCALATOR: MAXIMUM SPEED RATE",
+   "requirement": "Distance Bet. Baluster",
+   "values": {
+    "PD 1096": "0.56 m - 1.20 m (width)",
+    "BP 344": "804 mm (min width)"
+   },
+   "scene": "An escalator shop drawing shows the width between balusters. Which dimension does the table give?"
+  }
+ ]
+}
