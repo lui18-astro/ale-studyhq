@@ -189,13 +189,13 @@
 .rq-jpt-options .rq-choice:has(.rq-copy){grid-column:1/-1}
 .rq-jpt-options .rq-line>button[data-pick]{justify-content:center}
 .rq-jpt-options .rq-line>button[data-pick] b{font-size:17px}
-.rq-jpt-options .rq-line button.rq-cut{width:54px;font-size:10px}
+.rq .rq-choice .rq-line button.rq-cut{width:70px;flex:0 0 70px;white-space:nowrap;align-items:center;justify-content:center;padding:4px 2px;font-size:11px}
 .rq-jpt-options .rq-line>button[data-pick] small{max-width:none}
 .rq-jpt-options .rq-line>button[data-pick] span:empty{display:none}
 .rq-discuss textarea{width:100%;min-height:105px;padding:12px;border-radius:10px;font:inherit;color:#153837;background:white;border:1px solid #b0c9c0;margin:10px 0}
 .rq-discuss p{line-height:1.55}
 .rq .rq-line>button[data-pick] span{white-space:normal;font-size:16px;font-weight:550}
-@media(max-width:630px){.rq-original{margin-inline:-8px}.rq-jpt-options.answered{grid-template-columns:1fr}.rq-jpt-options .rq-choice.out{grid-column:1/-1}.rq-jpt-options .rq-line button.rq-cut{width:46px;font-size:9px}.rq-jpt-options .rq-line>button[data-pick]{gap:4px;padding:6px}.rq-jpt-options .rq-choice button b{width:25px}}
+@media(max-width:630px){.rq-original{margin-inline:-8px}.rq-jpt-options.answered{grid-template-columns:1fr}.rq-jpt-options .rq-choice.out{grid-column:1/-1}.rq .rq-choice .rq-line button.rq-cut{width:59px;flex-basis:59px;font-size:10px}.rq-jpt-options .rq-line>button[data-pick]{gap:4px;padding:6px}.rq-jpt-options .rq-choice button b{width:25px}}
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><script src="fire-scenarios-set3.js?v=20261220d"></script><script src="hoa-worksheet-quiz.js?v=20261220e"></script><script>'use strict';
 const $=id=>document.getElementById(id),root=$('app'),nav=$('nav'),KEY='ale-studyhq-v1',ERAS=['All','Ancient','Medieval','Renaissance','Revival','Modern','Contemporary','Asian','Philippine'];
 let catalog,subject,topics=[],byId={},bank=[],affinity=new Map(),quizPrefs=null,era='All',filter='',view='home',detailId=null,origin='timeline',tableMode=false,flash=null,flashMode='clue',flashEra='All';
@@ -469,7 +469,7 @@ const showRefresherQuiz=(()=>{
         if(!area.isConnected)return;
         field.inert=false;
         area.querySelector('.jpt-caption').hidden=false;
-        if(pieces.length>1)area.querySelector('.jpt-caption span').textContent='JPT pp. '+pg+'–'+(pg+1)+' · continued below';
+        if(pieces.length>1)area.querySelector('.jpt-caption span').textContent='JPT pp. '+pg+'–'+(pg+1)+' · pages joined';
       }).catch(failed);
     };
     function failed(){
@@ -567,6 +567,7 @@ const showRefresherQuiz=(()=>{
       host.innerHTML=`<div class="rq-tools"><select aria-label="Jump to topic">${sections}</select><form><label for="rq-num">Item</label><input id="rq-num" type="number" min="1" max="625" inputmode="numeric" required value="${n}"><button type="submit">Go</button></form></div>
       <div class="rq-box"><div class="rq-top"><div class="rq-row"><b>Item ${n} / 625</b><span>JPT p. ${pg}</span></div>
       ${scan?'<div class="rq-original"><div class="jpt-viewport"><div class="jpt-wait">Loading printed item…</div></div><div class="jpt-caption"><span>JPT · Original print</span><button type="button" data-rq="zoom" aria-pressed="false">Enlarge</button></div></div>':'<h2 class="jpt-text">'+esc(question)+'</h2>'}
+      ${n>=326&&n<=330?'<small>Using Figure H01: Identify the buildings designed by the following Master Architects:</small>':''}
       ${n>=326&&n<=335?'<a href="hoa-h01.jpg" target="_blank" rel="noopener"><img class="rq-media" src="hoa-h01.jpg" alt="Figure H01 showing buildings A through E. Open full size."></a>':''}
       ${note?'<small>'+note+'</small>':''}</div>
       <div class="rq-inside"><div class="rq-row rq-stats"><span><b>${total} / 625</b> answered</span><span>Score <b>${correct} / ${count}</b>${count?' · '+Math.round(correct/count*100)+'%':''}</span></div>
