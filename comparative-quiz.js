@@ -12,9 +12,13 @@ const comparison = (() => {
      t.structures=[]; t.architects=[];
    }
  }
+ function highlight(value) {
+   return esc(value).replace(/\b(PD|RA|BP) *\d+\b/g,
+     (label,prefix)=>'<mark class="cmp-law cmp-'+prefix.toLowerCase()+'">'+label+'</mark>');
+ }
  function table(t) {
-   return '<div class="cmp-table">'+Object.entries(t.values).map(([law,v])=>'<div><b>'+esc(law)+'</b><span>'+esc(v)+'</span></div>').join('')+'</div>'+
-    (t.sourceNote?'<p class="note">'+esc(t.sourceNote)+'</p>':'');
+   return '<div class="cmp-table">'+Object.entries(t.values).map(([law,v])=>'<div><b>'+highlight(law)+'</b><span>'+highlight(v)+'</span></div>').join('')+'</div>'+
+    (t.sourceNote?'<p class="note">'+highlight(t.sourceNote)+'</p>':'');
  }
  function card(t) {
    return '<article class="card toa-compact"><p class="meta">Worksheet item '+t.number+'</p><h3>'+esc(caption(t))+'</h3>'+table(t)+
@@ -150,5 +154,5 @@ const comparison = (() => {
    const picked=[...priority,...shuffle(pool.filter(o=>!priority.includes(o)))].slice(0,3);
    return shuffle([q.correct,...picked]).map(o=>({label:o.label,why:o.why,correct:o===q.correct}));
  }
- return {laws,prepare,build,card,context,table,controls,subjectPicker,options};
+ return {laws,highlight,prepare,build,card,context,table,controls,subjectPicker,options};
 })();
