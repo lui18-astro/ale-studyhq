@@ -495,7 +495,7 @@ const showRefresherQuiz=(()=>{
   function displayOriginal(host,pg,num) {
     const area=host.querySelector('.rq-original');
     const body=area.querySelector('.jpt-viewport');
-    const field=host.querySelector('.rq-jpt-options,.rq-discuss');
+    const field=host.querySelector('.rq-jpt-options,.rq-typed-options,.rq-discuss');
     field.inert=true;
     const render=data=>{
       if(!area.isConnected)return;
@@ -659,7 +659,7 @@ const showRefresherQuiz=(()=>{
     const host=root.querySelector('.rq');
     let rows;
     try{
-      pending = fetch('refresher-625.json?v=study-3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
+      pending = fetch('refresher-625.json?v=study-4',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
       rows=await pending;
       if(rows.length!==625)throw Error();
     }catch(err){
@@ -694,7 +694,7 @@ const showRefresherQuiz=(()=>{
       if(!checking && !document.hidden && Date.now()-checkedAt>=55000){
         checkedAt=Date.now(); checking=true;
         try{
-          const response=await fetch('refresher-625.json?v=study-3',{cache:'no-cache'});
+          const response=await fetch('refresher-625.json?v=study-4',{cache:'no-cache'});
           if(response.ok){
             const fresh=await response.json();
             const sameQuiz=Array.isArray(fresh)&&fresh.length===rows.length&&fresh.every((r,i)=>r[2]===rows[i][2]&&r[3]===rows[i][3]&&r[4].length===rows[i][4].length&&r[4].every((v,j)=>v[0]===rows[i][4][j][0]&&typeof v[1]==='string'));
