@@ -119,6 +119,10 @@
 .rq-choice.out button span{color:#5a676c;text-decoration:line-through}
 .rq-choice.out button small{color:#5a676c}
 .rq-feedback small{display:block;font-size:12px;margin-top:3px}
+nav.study-links{position:static;box-shadow:none}
+.note-reader .study-return-fab{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#155b46;color:white;text-decoration:none;box-shadow:0 3px 12px #12372f42;border:2px solid #fff;font:600 12px/1.2 system-ui;touch-action:manipulation}
+.note-reader .study-return-fab:focus-visible{outline:3px solid #ecb92d;outline-offset:3px}
+.note-reader{padding-bottom:78px}
 .heritage-line{font-size:13px;color:#346356;margin:3px 0 7px}.chapter-reader{margin:18px 0;padding:12px;border:1px solid #cde0d8;border-radius:12px;overflow-wrap:anywhere}.chapter-reader article{padding:8px;scroll-margin-top:80px}.chapter-reader .study-focus{border-left:3px solid #c99927;background:#fffbee}.chapter-reader summary{font-weight:600}.study-links{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.study-links a,.study-links button,.note-jump{display:inline-block;padding:8px 11px;border:1px solid #b7d3c6;border-radius:9px;color:#15533d;background:#f4fbf7;font-size:14px;text-decoration:none}.study-links [aria-current=page]{color:white;background:#23644d}.note-jump{margin:8px 0}.note-reader{max-width:840px;margin:auto;line-height:1.6}.note-reader input{width:78px;padding:7px}.note-reader summary{cursor:pointer;padding:7px 0;color:#175740}.note-reader .card{padding:16px;overflow-wrap:anywhere}
 .rq-choice .rq-copy .rq-explainer mark.rq-term{background:rgba(255,215,0,.36);color:#20271f;font-weight:400;text-decoration:none;border-radius:2px;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rq-copy{max-height:clamp(162px,32dvh,260px);overscroll-behavior:auto}
@@ -416,9 +420,13 @@ function refresherHeader(quiz){
 function noteTabs(active){
  return '<nav class="study-links" aria-label="HOA notes"><a href="#refresher-hoa-5" '+(!active?'aria-current="page"':'')+'>Photo notes</a><a href="#hoa-study-1-A" '+(active?'aria-current="page"':'')+'>Study Notes</a></nav>';
 }
-function noteHref(num,j=0){return '#hoa-study-'+num+'-'+('ABCD'[j]||'A')}
+function noteHref(num,j=0){
+ const here=noteRoute();
+ const origin=here?.[1]==='hoa-study'?(here[4]||here[2]+'-'+here[3]):'';
+ return '#hoa-study-'+num+'-'+('ABCD'[j]||'A')+(origin?'~'+origin:'');
+}
 function noteLink(num,j){return '<a class="note-jump" href="'+noteHref(num,j)+'">Go to study notes →</a>'}
-function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])$/.exec(location.hash)}
+function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])(?:~(\d{1,3}-[A-D]))?$/.exec(location.hash)}
 const showRefresherQuiz=(()=>{
   const key='ale.refresher.hoatoa.v1',letters='ABCD';
   const tips=[
@@ -810,6 +818,16 @@ const showRefresherQuiz=(()=>{
           (related.length?'<h3>Related items</h3><div class="study-links">'+related.join('')+'</div>':'')+'</article>'+
           '<nav class="study-links">'+(n>1?link(n-1,0,'‹ Previous'):'')+(n<625?link(n+1,0,'Next ›'):'')+'</nav></div></section>';
         const reader=root.querySelector('.note-reader');
+        const ref=(route[4]||'').split('-');
+        const origin=rows[+ref[0]-1]?+ref[0]:n;
+        const choice=origin===n&&!route[4]?letters[index]:(ref[1]||letters[index]);
+        const back=document.createElement('a');
+        back.className='study-return-fab';
+        back.href='#quiz-return-'+origin+'-'+choice;
+        back.title='Back to question '+origin+(rows[origin-1][4].length?', choice '+choice:'');
+        back.setAttribute('aria-label',back.title);
+        back.innerHTML='<svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 10l6 6M4 10h11a6 6 0 0 1 6 6v3"/></svg><span>Q'+origin+'</span>';
+        reader.appendChild(back);
         reader.querySelector('article.card').style.scrollMarginTop='72px';
         const article=reader.querySelector('article.card');
         article.insertBefore(reader.querySelector('a.note-jump').cloneNode(true),article.firstChild);
