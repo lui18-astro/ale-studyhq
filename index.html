@@ -492,11 +492,11 @@ const showRefresherQuiz=(()=>{
     }
     return pages.get(pg);
   }
-  function displayOriginal(host,pg,num,optional=false) {
+  function displayOriginal(host,pg,num) {
     const area=host.querySelector('.rq-original');
     const body=area.querySelector('.jpt-viewport');
     const field=host.querySelector('.rq-jpt-options,.rq-typed-options,.rq-discuss');
-    if(!optional)field.inert=true;
+    field.inert=true;
     const render=data=>{
       if(!area.isConnected)return;
       const pieces=data[num];
@@ -504,7 +504,7 @@ const showRefresherQuiz=(()=>{
       body.innerHTML=pieces.map((src,i)=>'<img alt="JPT page '+(pg+i)+', item '+num+(i?', continued':'')+'" src="data:image/webp;base64,'+src+'">').join('');
       Promise.all([...body.querySelectorAll('img')].map(img=>img.decode())).then(()=>{
         if(!area.isConnected)return;
-        if(!optional)field.inert=false;
+        field.inert=false;
         area.querySelector('.jpt-caption').hidden=false;
         if(pieces.length>1)area.querySelector('.jpt-caption span').textContent='JPT pp. '+pg+'–'+(pg+1)+' · pages joined';
       }).catch(failed);
@@ -684,9 +684,15 @@ const showRefresherQuiz=(()=>{
     }catch(e){saved=false}
     const persist=()=>{try{localStorage.setItem(key,JSON.stringify({n,answers,cuts,drafts}));saved=true}catch(e){saved=false}};
     const sections=rows.map((r,i)=>i===0||r[1]!==rows[i-1][1]?'<option value="'+(i+1)+'">'+(i+1)+' · '+esc(r[1])+'</option>':'').join('');
-    const jump=to=>{
+    const jump=(to,anchor)=>{
       if(!Number.isInteger(to)||!rows[to-1])return;
-      n=to;expanded=answers[n]??-1;persist();draw();window.scrollTo(0,0);
+      // Keep the tapped navigation button in place as question and explanation heights change.
+      const top=anchor?.getBoundingClientRect().top;
+      n=to;expanded=answers[n]??-1;persist();draw();
+      if(!anchor){window.scrollTo(0,0);return}
+      const button=host.querySelector('[data-rq="'+anchor.dataset.rq+'"]');
+      window.scrollBy({top:button.getBoundingClientRect().top-top,behavior:'instant'});
+      if(!button.disabled)button.focus({preventScroll:true});
     };
     let checkedAt=Date.now(),checking=false;
     async function refreshStudyNotes(){
@@ -729,7 +735,6 @@ const showRefresherQuiz=(()=>{
       host.innerHTML=`<div class="rq-tools"><select aria-label="Jump to topic">${sections}</select><form><label for="rq-num">Item</label><input id="rq-num" type="number" min="1" max="625" inputmode="numeric" required value="${n}"><button type="submit">Go</button></form></div>
       <div class="rq-box"><div class="rq-top"><div class="rq-row"><b>Item ${n} / 625</b><span>JPT p. ${pg}</span></div>
       ${scan?'<div class="rq-original"><div class="jpt-viewport"><div class="jpt-wait">Loading printed item…</div></div><div class="jpt-caption"><span>JPT · Original print</span><button type="button" data-rq="zoom" aria-pressed="false">Enlarge</button></div></div>':'<h2 class="jpt-text">'+esc(question)+'</h2>'}
-      ${!scan&&n>=57?'<details class="rq-source-check"><summary>View original JPT print</summary><div class="rq-original"><div class="jpt-viewport"></div><div class="jpt-caption" hidden><span>JPT · Original print</span><button type="button" data-rq="zoom" aria-pressed="false">Enlarge</button></div></div></details>':''}
       ${n>=326&&n<=330?'<small>Using Figure H01: Identify the buildings designed by the following Master Architects:</small>':''}
       ${n>=326&&n<=335?'<a href="hoa-h01.jpg" target="_blank" rel="noopener"><img class="rq-media" src="hoa-h01.jpg" alt="Figure H01 showing buildings A through E. Open full size."></a>':''}
       ${note?'<small>'+note+'</small>':''}</div>
@@ -753,12 +758,10 @@ const showRefresherQuiz=(()=>{
       ${total===625?'<p><strong>All 625 answered.</strong> '+correct+' correct out of '+count+' graded. '+(total-count)+' practice items.</p>':''}
       <details class="rq-help"><summary>${saved?'Saved in this browser':'Progress could not be saved'} · Quiz details</summary>
       <p>Use × beside a choice to rule it out and see its explanation. Leave at least two options. Tap an eliminated choice to review it. Retry item also clears eliminations.</p>
-      <p>JPT HOA + TOA Refresher, pp. 311–384. All 625 questions are displayed as selectable text. The source is a photographed handbook; some OCR transcription errors may remain. Use View original JPT print to check the source for items 57–625 without interrupting the quiz. The five discussion prompts have no listed choices. These are study answers. No official key was provided. Practice items count toward completion only. Retrying removes that response from the score until you answer again.</p>
+      <p>JPT HOA + TOA Refresher, pp. 311–384. All 625 questions are displayed as selectable text. The source is a photographed handbook; some OCR transcription errors may remain. The five discussion prompts have no listed choices. These are study answers. No official key was provided. Practice items count toward completion only. Retrying removes that response from the score until you answer again.</p>
       <p>For items 62 and 65 the symbol notes follow the HOA workbook. Some earlier notes use other interpretations.</p>
       <button data-rq="clear">Reset this quiz</button></details>`;
       if(scan)displayOriginal(host,pg,n);
-      const sourceCheck=host.querySelector('.rq-source-check');
-      if(sourceCheck)sourceCheck.ontoggle=()=>{if(sourceCheck.open&&!sourceCheck.dataset.loaded){sourceCheck.dataset.loaded='1';displayOriginal(host,pg,n,true)}};
       const field=host.querySelector('#jpt-answer');
       if(field)field.oninput=()=>{drafts[n]=field.value;persist()};
       host.querySelector('select').value=rows.findIndex(r=>r[1]===section)+1;
@@ -794,9 +797,9 @@ const showRefresherQuiz=(()=>{
             return;
           }
           case 'discuss':answers[n]='reviewed';persist();draw();return;
-          case 'reload':if(scan)return draw();return displayOriginal(host,pg,n,true);
-          case 'back':return jump(n-1);
-          case 'next':return jump(n+1);
+          case 'reload':return draw();
+          case 'back':return jump(n-1,b);
+          case 'next':return jump(n+1,b);
           case 'gap':for(let i=1;i<=625;i++){const num=(n+i-1)%625+1;if(answers[num]===undefined)return jump(num)}break;
           case 'miss':return jump(miss.find(i=>i>n)||miss[0]);
           case 'retry':delete answers[n];delete cuts[n];return jump(n);
