@@ -521,7 +521,7 @@ const showRefresherQuiz=(()=>{
   function buildStudyPattern(rows){
     const terms=new Set('Nile|papyrus|lotus|Khepri|scarab|winged disk|Ma’at|solar renewal|pharaoh|palm rib|alluvium|sun-dried|fired brick|stupa|relief|hypostyle hall|Amun|Luxor|Thebes|Giza|Saqqara|Ur|Nanna|cuneiform|Khafajah|Sargon II|Babylon|Herodotus|Sumerian|Hagia Sophia|Constantinople|Justinian|Deir el-Bahari|Djoser|Khufu|Khafre|Menkaure|pyramidion|cella|atrium|peristyle|entasis|voussoirs|clerestory|ribbed vaults|flying buttresses|pointed arches|load transfer|reinforced concrete|pilotis|solar gain|cross ventilation|daylighting|thermal mass|natural ventilation|universal design|wheelchair|clear width|turning radius|human scale|Ivatan|Maranao|idjang|Ifugao|Batanes|Mindanao|Lanao|terraces|processional route|clerestory|truss|vaulting|architrave|keystone|mortuary temple|colonnade|post and lintel|barrel vault|Greek cross|pendentives|capitals|stained glass|fresco|mosaics|Vishnu|Borobudur|Angkor Wat|Mount Meru|pilgrims|bas-reliefs|trabeated|tesserae|Karnak|Caryatids|Cairo|Athens|acanthus|volutes|Pantheon|oculus|Corinthian|Ionic|Doric|London|Paris|Rome|Florence|Venice|Manila|Cebu|Bauhaus|proportion|hierarchy|symmetry|contrast|axis|rhythm|datum|zoning|setback|land use|density|carbon dioxide|humidity|radiation|convection|conduction|evaporation'.split('|'));
     for(const row of rows)for(const [term] of row[4])if(term.length>=5&&term.length<=48&&/^[A-ZÀ-Ž]/.test(term)&&! /^(These|Other|Which|Three|Below|Above|Small|Large|First|Second|Third|Natural|Physical|Single|Double|Building|Design|Water|Light|Space|Shape|Scale|House|Stone|Roman|Greek|Public|Private|Modern|Early|Later|Order|Group|Right|Place|Solid|Color|Space|Line|Floor|Forms)$/i.test(term))terms.add(term);
-    studyPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...terms].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^$()|[\]\\]/g,'\\  const sentence=t=>')).join('|')+')(?![\\p{L}\\p{N}])','giu');
+    studyPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...terms].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^$()|[\]\\]/g,c=>'\\'+c)).join('|')+')(?![\\p{L}\\p{N}])','giu');
   }
   function studyText(t){
     if(!studyPattern)return esc(t);
@@ -551,7 +551,7 @@ const showRefresherQuiz=(()=>{
     try{
       pending = fetch('refresher-625.json?v=study-3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
       rows=await pending;
-      if(rows.length!==625)throw Error(); buildStudyPattern(rows);
+      if(rows.length!==625)throw Error();
     }catch(err){
       pending=null;
       host.innerHTML='Questions could not load. <button>Try again</button>';
@@ -559,6 +559,7 @@ const showRefresherQuiz=(()=>{
       return;
     }
     if(!host.isConnected)return;
+    try { buildStudyPattern(rows); } catch { studyPattern=null; }
     let n=1,answers={},cuts={},drafts={},expanded=-1,saved=true;
     try{
       const data=JSON.parse(localStorage.getItem(key)||'{}');
