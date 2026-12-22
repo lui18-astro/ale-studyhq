@@ -119,6 +119,7 @@
 .rq-choice.out button span{color:#5a676c;text-decoration:line-through}
 .rq-choice.out button small{color:#5a676c}
 .rq-feedback small{display:block;font-size:12px;margin-top:3px}
+.study-links{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.study-links a,.study-links button,.note-jump{display:inline-block;padding:8px 11px;border:1px solid #b7d3c6;border-radius:9px;color:#15533d;background:#f4fbf7;font-size:14px;text-decoration:none}.study-links [aria-current=page]{color:white;background:#23644d}.note-jump{margin:8px 0}.note-reader{max-width:840px;margin:auto;line-height:1.6}.note-reader input{width:78px;padding:7px}.note-reader summary{cursor:pointer;padding:7px 0;color:#175740}.note-reader .card{padding:16px;overflow-wrap:anywhere}
 .rq-choice .rq-copy .rq-explainer mark.rq-term{background:rgba(54,174,110,.12);color:#104832;font-weight:400;text-decoration:underline solid #488164 1px;text-underline-offset:.15em;border-radius:2px;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rq-copy{max-height:clamp(162px,32dvh,260px);overscroll-behavior:auto}
 .rq-compare{margin-top:8px;border-left:3px solid #68a899;padding:5px 9px;background:#edf6f2;border-radius:0 6px 6px 0;font-size:13px}
@@ -412,6 +413,12 @@ function refresherHeader(quiz){
   return '<div class="rq-head"><h1 id="ref-title">Refresher</h1><div class="rq-tabs" role="group" aria-label="Refresher sections">'+
     [['#refresher-hoa-5','HOA Notes'],['#refresher-625','HOA + TOA Quiz · 1–625']].map(([url,title],i)=>'<a href="'+url+'"'+(i===Number(quiz)?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</div></div>';
 }
+function noteTabs(active){
+ return '<nav class="study-links" aria-label="HOA notes"><a href="#refresher-hoa-5" '+(!active?'aria-current="page"':'')+'>Photo notes</a><a href="#hoa-study-1-A" '+(active?'aria-current="page"':'')+'>Study Notes</a></nav>';
+}
+function noteHref(num,j=0){return '#hoa-study-'+num+'-'+('ABCD'[j]||'A')}
+function noteLink(num,j){return '<a class="note-jump" href="'+noteHref(num,j)+'">Go to study notes →</a>'}
+function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])$/.exec(location.hash)}
 const showRefresherQuiz=(()=>{
   const key='ale.refresher.hoatoa.v1',letters='ABCD';
   const tips=[
@@ -519,6 +526,14 @@ const showRefresherQuiz=(()=>{
   }
 
   const sentence=t=>esc(t.trim())+(/[.?!]$/.test(t.trim())?'':'.');
+  const extraStudy={
+    'Greek cross and dome':'In a Latin cross the nave extends farther than the other arms. In a Greek cross the arms balance one another, so the eye is drawn upward to the central dome.',
+    'Flying buttress':'In a section through Notre-Dame de Paris, trace the thrust from the upper nave wall across the open air to a heavy outer pier. Moving the support outside leaves room for tall windows.',
+    'Pointed arches and vaults':'Two arcs meet at a peak. Medieval masons could adjust their curvature to bring ribs spanning different widths up to a common crown height.',
+    'Dome and rectangular plan':'Hagia Sophia combines a dominant central dome with half-domes to the east and west. Those extensions give the interior a longer processional direction.',
+    'Pendentive':'Look up from one corner of the nave. The curved triangle widens toward the dome ring and narrows as it approaches the pier below.',
+    'Squinch':'A small arch across each right angle creates four additional diagonal sides. An octagonal drum can then rise from this new base.'
+  };
   function explain(opts,j,right,done,graded,n){
     function lead(text){
       if(!done)return sentence(text);
@@ -528,7 +543,7 @@ const showRefresherQuiz=(()=>{
       return '<mark class="rq-term">'+esc(line.slice(0,cut))+'</mark>'+esc(line.slice(cut));
     }
     const [label,why]=opts[j];
-    const fact=details[label];
+    const fact=extraStudy[label]||details[label];
     const more=fact&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?' '+sentence(fact):'';
     const compare=done&&right>=0&&j!==right&&n!==327?'<div class="rq-compare"><b>'+(graded?'Key distinction':'Suggested match')+' · '+esc(opts[right][0])+'</b><br>'+sentence(opts[right][1])+'</div>':'';
     const sample=done&&j===right&&!more&&why.length<70&&n!==327?opts.find((o,i)=>i!==j&&o[0]!==label):null;
@@ -617,14 +632,14 @@ const showRefresherQuiz=(()=>{
       <div class="rq-progress"><i style="width:${total*100/625}%"></i></div>
       <div class="rq-feedback" role="status">${result}</div>
       ${done&&rows[n-1][6]?'<div class="rq-compare"><b>Key clue</b><br>'+esc(rows[n-1][6])+'</div>':''}
-      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>':'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
+      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>'+noteLink(n,0):'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
       ${opts.map(([label,why],j)=>{
         const out=removed.includes(j),review=done||out,open=review&&expanded===j;
         const style=done&&showBoth&&[1,3].includes(j)?'maybe':done&&j===right?(graded?'yes':'maybe'):done&&j===pick&&graded?'no':out?'out':'';
         const tag=done&&showBoth&&[1,3].includes(j)?(pick===j?'Figure E · Yours':'Figure E'):out?(done&&j===right?(graded?'✕ Eliminated · correct':'Suggested · eliminated'):'Eliminated'):!done?'':j===right?(graded?(pick===j?'✓ Yours':'✓ Correct'):(pick===j?'Suggested · Yours':'Suggested')):pick===j?(graded?'✕ Yours':'Yours'):'';
         return `<div class="rq-choice ${style}"><div class="rq-line"><button type="button" data-pick="${j}" ${scan?'aria-label="Choice '+letters[j]+'"':''} ${review?'aria-expanded="'+open+'"':''}><b>${letters[j]}</b><span>${scan?'':esc(labels?.[j]??label)}</span>${tag?'<small>'+tag+'</small>':''}${review?'<i aria-hidden="true">'+(open?'−':'+')+'</i>':''}</button>
         ${!review&&removed.length<limit?'<button type="button" class="rq-cut" data-cut="'+j+'" aria-label="Eliminate '+letters[j]+'"><i aria-hidden="true">×</i>Eliminate</button>':''}</div>
-        ${open?'<div class="rq-copy">'+(scan?'<b>Study note · '+esc(label)+'</b>':'')+explain(opts,j,right,done,graded,n)+(done&&tip?'<details><summary>'+esc(tip[2])+'</summary><p>'+esc(tip[3])+'</p></details>':'')+'</div>':''}</div>`;
+        ${open?'<div class="rq-copy">'+(scan?'<b>Study note · '+esc(label)+'</b>':'')+explain(opts,j,right,done,graded,n)+(done&&tip?'<details><summary>'+esc(tip[2])+'</summary><p>'+esc(tip[3])+'</p></details>':'')+(done?noteLink(n,j):'')+'</div>':''}</div>`;
       }).join('')}
       ${discussion?'':'</div>'}
       </div></div>
@@ -682,14 +697,74 @@ const showRefresherQuiz=(()=>{
         }
       };
     }
+    const route=noteRoute();
+    if(route&&rows[+route[2]-1]){
+      n=+route[2];
+      const item=rows[n-1],options=item[4],index=options[letters.indexOf(route[3])]?letters.indexOf(route[3]):0;
+      if(route[1]==='hoa-study'){
+        const [label,body]=options[index]||[item[1],item[5]];
+        const tip=tips.find(([a,b])=>n>=a&&n<=b);
+        const link=(id,j,title)=>'<a href="'+noteHref(id,j)+'">'+esc(title)+'</a>';
+        const related=[];
+        for(const [i,r] of rows.entries()){
+          if(i===n-1||r[1]!==item[1]||!options.length)continue;
+          const k=r[4].findIndex(v=>v[0]===label&&v[1]!==body);
+          if(k>=0)related.push(link(i+1,k,'Item '+(i+1)+' · '+label));
+          if(related.length===4)break;
+        }
+        const matches=[];
+        if(typeof catalog!=='undefined'&&options.length&&label.length>=4){
+          const norm=x=>String(x||'').toLowerCase().trim();
+          for(const sub of catalog?.subjects||[]){
+            if(!['hoa','toa'].includes(sub.id))continue;
+            for(const t of sub.topics||[]){
+              if(!t.clue||![t.sourceAnswer,t.title].some(x=>norm(x)===norm(label)))continue;
+              if(!matches.includes(t.clue)&&matches.length<3)matches.push(t.clue);
+            }
+          }
+        }
+        root.innerHTML='<section class="ref-notes">'+refresherHeader(false)+noteTabs(true)+
+          '<div class="rq note-reader"><a class="note-jump" href="#quiz-return-'+n+'-'+letters[index]+'">‹ Back to question '+n+'</a>'+
+          '<form class="study-links"><label>Item <input type="number" min="1" max="625" required value="'+n+'"></label><button type="submit">Go</button></form>'+
+          '<p>'+esc(item[1])+' · JPT p. '+item[0]+'</p><div class="study-links">'+options.map(([title],k)=>'<a '+(k===index?'aria-current="page"':'')+' href="'+noteHref(n,k)+'">'+letters[k]+'. '+esc(n<=56?item[5]?.[k]||title:title)+'</a>').join('')+'</div>'+
+          '<div class="note-source"></div><article class="card"><h2>'+esc(label)+'</h2><div class="rq-choice"><div class="rq-copy" style="max-height:none"><div class="rq-explainer"><div><mark class="rq-term">'+esc(body.split(/(?<=[.!?])\s+/)[0])+'</mark>'+esc(body.slice(body.split(/(?<=[.!?])\s+/)[0].length))+'</div></div></div></div>'+
+          (extraStudy[label]?'<p>'+esc(extraStudy[label])+'</p>':'')+
+          (details[label]&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?'<p>'+sentence(details[label])+'</p>':'')+
+          (item[6]?'<h3>Question '+n+' explained</h3><p>'+esc(item[6])+'</p>':'')+
+          (tip?'<h3>'+esc(tip[2])+'</h3><p>'+esc(tip[3])+'</p>':'')+
+          matches.map(t=>'<details><summary>From the study guide</summary><p style="white-space:pre-wrap">'+esc(t)+'</p></details>').join('')+
+          (options.length>1?'<h3>Compare choices</h3>'+options.map(([title,copy],j)=>j===index?'':'<details><summary>'+esc(title)+'</summary><p>'+sentence(copy)+'</p></details>').join(''):'')+
+          (n===5?'<a class="note-jump" href="#refresher-hoa-5">View location photos</a>':'')+
+          (related.length?'<h3>Related items</h3><div class="study-links">'+related.join('')+'</div>':'')+'</article>'+
+          '<nav class="study-links">'+(n>1?link(n-1,0,'‹ Previous'):'')+(n<625?link(n+1,0,'Next ›'):'')+'</nav></div></section>';
+        const source=root.querySelector('.note-source');
+        if(n<=56)source.innerHTML='<h3>'+esc(item[2])+'</h3>';
+        else{
+          const print=()=>{
+            source.textContent='Loading original question…';
+            pageData(item[0]).then(data=>{
+              if(!data[n]?.length)throw Error();
+              source.innerHTML=data[n].map((image,i)=>'<img style="width:100%;height:auto" alt="JPT item '+n+', page '+(item[0]+i)+'" src="data:image/webp;base64,'+image+'">').join('');
+            }).catch(()=>{source.innerHTML='<button type="button">Retry original question</button>';source.querySelector('button').onclick=print});
+          };
+          print();
+          if(n>=326&&n<=335)source.insertAdjacentHTML('afterend','<img class="rq-media" src="hoa-h01.jpg" alt="Figure H01">');
+        }
+        const form=root.querySelector('.note-reader form');
+        form.onsubmit=e=>{e.preventDefault();location.hash=noteHref(form.querySelector('input').valueAsNumber,0)};
+        return;
+      }
+      history.replaceState(history.state,'',location.pathname+location.search+'#refresher-625');
+      expanded=answers[n]===undefined?-1:index;persist();draw();return;
+    }
     expanded=answers[n]??-1;draw();
   };
 })();
 
 function refresherPage(){
-  if(location.hash==='#refresher-625')return showRefresherQuiz();
+  if(noteRoute()||location.hash==='#refresher-625')return showRefresherQuiz();
   root.innerHTML=`<section class="ref-notes" aria-labelledby="ref-title">
-    ${refresherHeader(false)}
+    ${refresherHeader(false)}${noteTabs(false)}
     <h2>HOA Notes</h2>
     <div class="ref-question"><div>Question 5 · Prehistoric architecture</div>
       <h3>Where are the Callanish Stones?</h3>
@@ -762,11 +837,11 @@ function navRender(){nav.innerHTML=[['home','⌂','Home'],['timeline','▤','Stu
 const LOCATION_KEY=KEY+'-location';
 let locationTimer;
 function saveLocation(){if(!subject)return;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({subject:subject.id,view,detailId,origin,era,filter,flashEra,scroll:window.scrollY,pane:root.querySelector('.fire-content')?.scrollTop||0,side:root.querySelector('.fire-topic-tabs')?.scrollTop||0,expanded:[...root.querySelectorAll('.toa-expand[open]')].map(x=>x.dataset.topic)}))}catch(e){}}
-function restoreLocation(){if(['#refresher-hoa-5','#refresher-625'].includes(location.hash)){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
-window.addEventListener('hashchange',()=>{if(subject&&['#refresher-hoa-5','#refresher-625'].includes(location.hash))go('refresher')});
+function restoreLocation(){if((noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
+window.addEventListener('hashchange',()=>{if(subject&&(noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
 window.addEventListener('pagehide',saveLocation);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocation()});root.addEventListener('toggle',()=>{if(subject)saveLocation()},true);document.addEventListener('scroll',()=>{clearTimeout(locationTimer);locationTimer=setTimeout(saveLocation,250)},true);
 window.addEventListener('hashchange',()=>{if(location.hash==='#comparative-quiz'){history.replaceState(history.state,'',location.pathname+location.search);switchSubject('comparative','quiz')}});
-function go(v){if(['#refresher-hoa-5','#refresher-625'].includes(location.hash)&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
+function go(v){if((noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
 function render(){if(subject)queueMicrotask(saveLocation);if(['quiz','mistakes'].includes(view))ensureBank();navRender();if(view==='refresher')return refresherPage();if(view==='mistakes')return mistakesPage();if(view==='home')home();else if(view==='timeline')timeline();else if(view==='detail')detail();else if(view==='flash')flashPage();else if(view==='quiz')quizSetup();else if(view==='quizrun')quizPage();else if(view==='result')result();else if(view==='progress')progress();else if(view==='bookmarks')bookmarks();else if(view==='settings')settings();else home()}
 function tile(g,t,d,a,v=''){return '<button class="tile" data-action="'+a+'" data-value="'+esc(v)+'"><div class="glyph">'+g+'</div><b>'+t+'</b><span>'+d+'</span></button>'}
 function home(){const s=stats();root.innerHTML='<div class="chips">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="subject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+'</div><div class="hero"><span class="eyebrow">ALE Review · '+esc(subject.short)+'</span><h1>'+esc(subject.name)+'</h1><p>'+(isComparison()?'Compare the requirements in five building laws. Review worksheet entries and practice direct and situational questions.':subject.id==='green'?'Study all 107 Green Building Code worksheet entries, with practical questions and source notes.':subject.id==='fire'?'Study the uploaded Fire Code requirements and definitions.':'Connect the style, period, architect and structure. Learn first, then recall without clues.')+'</p><div class="between"><b>'+s.studied+' / '+topics.length+' items studied</b><b>'+fmt(s.studied,topics.length)+'%</b></div><div class="bar"><i style="width:'+fmt(s.studied,topics.length)+'%"></i></div><button class="primary lime full" style="margin-top:18px" data-action="continue">Continue studying</button></div><div class="statrow"><div class="stat"><b>'+topics.length+'</b><span>Study topics</span></div><div class="stat"><b>'+(bankCache.has(subject.id)?bank.length:'Ready')+'</b><span>Quiz questions</span></div><div class="stat"><b>'+fmt(s.correct,s.attempts)+'%</b><span>Quiz accuracy</span></div></div><h2>Study tools</h2><div class="grid">'+tile('▤','Study lessons','Browse subject topics','go','timeline')+tile('◫','Flashcards','Active recall and mastery tracking','go','flash')+tile('✓','Practice quizzes','Shuffled questions with explanations','go','quiz')+tile('↻','Retry mistakes',''+s.mistakes+' questions need review','mistakeQuiz')+tile('☆','Saved topics',''+s.bookmarks+' bookmarked topics','go','bookmarks')+tile('▥','Study progress','Review accuracy and quiz history','go','progress')+'</div><h2>Subjects</h2><div class="stack">'+catalog.subjects.map(x=>'<button class="card between" data-action="subject" data-value="'+esc(x.id)+'"><div><h3>'+esc(x.name)+'</h3><div class="meta">'+x.topics.length+' topics</div></div><span class="pill">'+(x.id===subject.id?'Active':'Study')+'</span></button>').join('')+'<p class="note">More ALE subjects can be added through future app updates.</p></div>'}
