@@ -531,7 +531,7 @@ const showRefresherQuiz=(()=>{
     const host=root.querySelector('.rq');
     let rows;
     try{
-      pending ||= fetch('refresher-625.json?v=jpt-original-1').then(r=>{if(!r.ok)throw Error();return r.json()});
+      pending ||= fetch('refresher-625.json?v=jpt-study-2').then(r=>{if(!r.ok)throw Error();return r.json()});
       rows=await pending;
       if(rows.length!==625)throw Error();
     }catch(err){
@@ -585,6 +585,7 @@ const showRefresherQuiz=(()=>{
       <div class="rq-inside"><div class="rq-row rq-stats"><span><b>${total} / 625</b> answered</span><span>Score <b>${correct} / ${count}</b>${count?' · '+Math.round(correct/count*100)+'%':''}</span></div>
       <div class="rq-progress"><i style="width:${total*100/625}%"></i></div>
       <div class="rq-feedback" role="status">${result}</div>
+      ${done&&rows[n-1][6]?'<div class="rq-compare"><b>Key clue</b><br>'+esc(rows[n-1][6])+'</div>':''}
       ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>':'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
       ${opts.map(([label,why],j)=>{
         const out=removed.includes(j),review=done||out,open=review&&expanded===j;
