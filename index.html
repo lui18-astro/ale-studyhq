@@ -119,7 +119,8 @@
 .rq-choice.out button span{color:#5a676c;text-decoration:line-through}
 .rq-choice.out button small{color:#5a676c}
 .rq-feedback small{display:block;font-size:12px;margin-top:3px}
-.rq-choice .rq-copy{max-height:clamp(162px,32dvh,260px);overscroll-behavior:auto}
+.rq-choice .rq mark.rq-term{background:#d6f3df;color:#124c37;font-weight:650;border-radius:3px;padding:0 .09em;box-decoration-break:clone}
+.rq-copy{max-height:clamp(162px,32dvh,260px);overscroll-behavior:auto}
 .rq-compare{margin-top:8px;border-left:3px solid #68a899;padding:5px 9px;background:#edf6f2;border-radius:0 6px 6px 0;font-size:13px}
 .rq-photo{margin:8px 0 3px}
 @media(min-width:690px){
@@ -516,8 +517,25 @@ const showRefresherQuiz=(()=>{
     d.onclose=()=>{d.remove();if(btn.isConnected)btn.focus({preventScroll:true})};
     d.onclick=()=>d.close();d.showModal();
   }
+  let studyPattern;
+  function buildStudyPattern(rows){
+    const terms=new Set('Nile|papyrus|lotus|Khepri|scarab|winged disk|Ma’at|solar renewal|pharaoh|palm rib|alluvium|sun-dried|fired brick|stupa|relief|hypostyle hall|Amun|Luxor|Thebes|Giza|Saqqara|Ur|Nanna|cuneiform|Khafajah|Sargon II|Babylon|Herodotus|Sumerian|Hagia Sophia|Constantinople|Justinian|Deir el-Bahari|Djoser|Khufu|Khafre|Menkaure|pyramidion|cella|atrium|peristyle|entasis|voussoirs|clerestory|ribbed vaults|flying buttresses|pointed arches|load transfer|reinforced concrete|pilotis|solar gain|cross ventilation|daylighting|thermal mass|natural ventilation|universal design|wheelchair|clear width|turning radius|human scale|Ivatan|Maranao|idjang|Ifugao|Batanes|Mindanao|Lanao|terraces|processional route|clerestory|truss|vaulting|architrave|keystone|mortuary temple|colonnade|post and lintel|barrel vault|Greek cross|pendentives|capitals|stained glass|fresco|mosaics|Vishnu|Borobudur|Angkor Wat|Mount Meru|pilgrims|bas-reliefs|trabeated|tesserae|Karnak|Caryatids|Cairo|Athens|acanthus|volutes|Pantheon|oculus|Corinthian|Ionic|Doric|London|Paris|Rome|Florence|Venice|Manila|Cebu|Bauhaus|proportion|hierarchy|symmetry|contrast|axis|rhythm|datum|zoning|setback|land use|density|carbon dioxide|humidity|radiation|convection|conduction|evaporation'.split('|'));
+    for(const row of rows)for(const [term] of row[4])if(term.length>=5&&term.length<=48&&/^[A-ZÀ-Ž]/.test(term)&&! /^(These|Other|Which|Three|Below|Above|Small|Large|First|Second|Third|Natural|Physical|Single|Double|Building|Design|Water|Light|Space|Shape|Scale|House|Stone|Roman|Greek|Public|Private|Modern|Early|Later|Order|Group|Right|Place|Solid|Color|Space|Line|Floor|Forms)$/i.test(term))terms.add(term);
+    studyPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...terms].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^$()|[\]\\]/g,'\\  const sentence=t=>')).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  }
+  function studyText(t){
+    if(!studyPattern)return esc(t);
+    let html='',pos=0;const seen=new Set();
+    for(const m of t.matchAll(studyPattern)){
+      const k=m[0].toLowerCase();if(seen.has(k))continue;
+      html+=esc(t.slice(pos,m.index))+'<mark class="rq-term">'+esc(m[0])+'</mark>';
+      seen.add(k);pos=m.index+m[0].length;if(seen.size===3)break;
+    }
+    return html+esc(t.slice(pos));
+  }
   const sentence=t=>esc(t.trim())+(/[.?!]$/.test(t.trim())?'':'.');
   function explain(opts,j,right,done,graded,n){
+    const sentence=t=>(done?studyText:esc)(t.trim())+(/[.?!]$/.test(t.trim())?'':'.');
     const [label,why]=opts[j];
     const fact=details[label];
     const more=fact&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?' '+sentence(fact):'';
@@ -533,7 +551,7 @@ const showRefresherQuiz=(()=>{
     try{
       pending = fetch('refresher-625.json?v=study-3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
       rows=await pending;
-      if(rows.length!==625)throw Error();
+      if(rows.length!==625)throw Error(); buildStudyPattern(rows);
     }catch(err){
       pending=null;
       host.innerHTML='Questions could not load. <button>Try again</button>';
@@ -606,8 +624,8 @@ const showRefresherQuiz=(()=>{
       <div class="rq-inside"><div class="rq-row rq-stats"><span><b>${total} / 625</b> answered</span><span>Score <b>${correct} / ${count}</b>${count?' · '+Math.round(correct/count*100)+'%':''}</span></div>
       <div class="rq-progress"><i style="width:${total*100/625}%"></i></div>
       <div class="rq-feedback" role="status">${result}</div>
-      ${done&&rows[n-1][6]?'<div class="rq-compare"><b>Key clue</b><br>'+esc(rows[n-1][6])+'</div>':''}
-      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>':'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
+      ${done&&rows[n-1][6]?'<div class="rq-compare"><b>Key clue</b><br>'+studyText(rows[n-1][6])+'</div>':''}
+      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+studyText(labels)+'</p>':'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
       ${opts.map(([label,why],j)=>{
         const out=removed.includes(j),review=done||out,open=review&&expanded===j;
         const style=done&&showBoth&&[1,3].includes(j)?'maybe':done&&j===right?(graded?'yes':'maybe'):done&&j===pick&&graded?'no':out?'out':'';
