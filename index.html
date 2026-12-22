@@ -711,7 +711,7 @@ const showRefresherQuiz=(()=>{
     setTimeout(refreshStudyNotes,60000);
     function draw(){
       const [pg,section,question,k,opts]=rows[n-1],pick=answers[n],done=pick!==undefined,graded=k===k.toUpperCase(),right=letters.indexOf(k.toUpperCase());
-      const discussion=discussions.has(n),scan=n>56,labels=rows[n-1][5],showBoth=n===327;
+      const discussion=discussions.has(n),scan=!question,labels=rows[n-1][5],showBoth=n===327;
       const removed=cuts[n]||[],limit=Math.min(2,opts.length-2),failed=graded&&done&&removed.includes(right);
       let count=0,correct=0,miss=[];
       for(const [num,index] of Object.entries(answers)){
@@ -736,12 +736,12 @@ const showRefresherQuiz=(()=>{
       <div class="rq-progress"><i style="width:${total*100/625}%"></i></div>
       <div class="rq-feedback" role="status">${result}</div>
       ${done&&rows[n-1][6]?'<div class="rq-compare"><b>Key clue</b><br>'+esc(rows[n-1][6])+'</div>':''}
-      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>'+noteLink(n,0):'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+(scan?'rq-jpt-options':'rq-typed-options')+(done?' answered':'')+'">'}
+      ${discussion?'<div class="rq-discuss"><label for="jpt-answer">Your response</label><textarea id="jpt-answer" placeholder="Write your notes here…">'+esc(drafts[n]||'')+'</textarea>'+(done?'<p><b>Study note</b></p><p>'+esc(labels)+'</p>'+noteLink(n,0):'<button class="rq-primary" data-rq="discuss">Review discussion</button>')+'</div>':'<div class="'+'rq-typed-options'+(done?' answered':'')+'">'}
       ${opts.map(([label,why],j)=>{
         const out=removed.includes(j),review=done||out,open=review&&expanded===j;
         const style=done&&showBoth&&[1,3].includes(j)?'maybe':done&&j===right?(graded?'yes':'maybe'):done&&j===pick&&graded?'no':out?'out':'';
         const tag=done&&showBoth&&[1,3].includes(j)?(pick===j?'Figure E · Yours':'Figure E'):out?(done&&j===right?(graded?'✕ Eliminated · correct':'Suggested · eliminated'):'Eliminated'):!done?'':j===right?(graded?(pick===j?'✓ Yours':'✓ Correct'):(pick===j?'Suggested · Yours':'Suggested')):pick===j?(graded?'✕ Yours':'Yours'):'';
-        return `<div class="rq-choice ${style}"><div class="rq-line"><button type="button" data-pick="${j}" ${scan?'aria-label="Choice '+letters[j]+'"':''} ${review?'aria-expanded="'+open+'"':''}><b>${letters[j]}</b><span>${scan?'':esc(labels?.[j]??label)}</span>${tag?'<small>'+tag+'</small>':''}${review?'<i aria-hidden="true">'+(open?'−':'+')+'</i>':''}</button>
+        return `<div class="rq-choice ${style}"><div class="rq-line"><button type="button" data-pick="${j}" ${scan?'aria-label="Choice '+letters[j]+'"':''} ${review?'aria-expanded="'+open+'"':''}><b>${letters[j]}</b><span>${esc(Array.isArray(labels)?labels[j]??label:label)}</span>${tag?'<small>'+tag+'</small>':''}${review?'<i aria-hidden="true">'+(open?'−':'+')+'</i>':''}</button>
         ${!review&&removed.length<limit?'<button type="button" class="rq-cut" data-cut="'+j+'" aria-label="Eliminate '+letters[j]+'"><i aria-hidden="true">×</i>Eliminate</button>':''}</div>
         ${open?'<div class="rq-copy">'+(scan?'<b>Study note · '+esc(label)+'</b>':'')+explain(opts,j,right,done,graded,n)+(done&&tip?'<details><summary>'+esc(tip[2])+'</summary><p>'+esc(tip[3])+'</p></details>':'')+(done?noteLink(n,j):'')+'</div>':''}</div>`;
       }).join('')}
@@ -752,7 +752,7 @@ const showRefresherQuiz=(()=>{
       ${total===625?'<p><strong>All 625 answered.</strong> '+correct+' correct out of '+count+' graded. '+(total-count)+' practice items.</p>':''}
       <details class="rq-help"><summary>${saved?'Saved in this browser':'Progress could not be saved'} · Quiz details</summary>
       <p>Use × beside a choice to rule it out and see its explanation. Leave at least two options. Tap an eliminated choice to review it. Retry item also clears eliminations.</p>
-      <p>JPT HOA + TOA Refresher, pp. 311–384. Items 1–56 are transcribed. The remaining items show the printed questions and choices. Tap Enlarge to read small print. Use the letters below to answer. The five discussion prompts have no listed choices. These are study answers. No official key was provided. Practice items count toward completion only. Retrying removes that response from the score until you answer again.</p>
+      <p>JPT HOA + TOA Refresher, pp. 311–384. Transcribed questions appear as text. Items awaiting transcription retain the original printed question. Answer buttons display the available choice labels; consult the original print for exact wording. Tap Enlarge to read small print. The five discussion prompts have no listed choices. These are study answers. No official key was provided. Practice items count toward completion only. Retrying removes that response from the score until you answer again.</p>
       <p>For items 62 and 65 the symbol notes follow the HOA workbook. Some earlier notes use other interpretations.</p>
       <button data-rq="clear">Reset this quiz</button></details>`;
       if(scan)displayOriginal(host,pg,n);
