@@ -531,7 +531,7 @@ const showRefresherQuiz=(()=>{
     const host=root.querySelector('.rq');
     let rows;
     try{
-      pending ||= fetch('refresher-625.json?v=jpt-study-2').then(r=>{if(!r.ok)throw Error();return r.json()});
+      pending = fetch('refresher-625.json?v=study-3',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()});
       rows=await pending;
       if(rows.length!==625)throw Error();
     }catch(err){
@@ -559,6 +559,27 @@ const showRefresherQuiz=(()=>{
       if(!Number.isInteger(to)||!rows[to-1])return;
       n=to;expanded=answers[n]??-1;persist();draw();window.scrollTo(0,0);
     };
+    let checkedAt=Date.now(),checking=false;
+    async function refreshStudyNotes(){
+      if(!host.isConnected)return;
+      if(!checking && !document.hidden && Date.now()-checkedAt>=55000){
+        checkedAt=Date.now(); checking=true;
+        try{
+          const response=await fetch('refresher-625.json?v=study-3',{cache:'no-cache'});
+          if(response.ok){
+            const fresh=await response.json();
+            const sameQuiz=Array.isArray(fresh)&&fresh.length===rows.length&&fresh.every((r,i)=>r[2]===rows[i][2]&&r[3]===rows[i][3]&&r[4].length===rows[i][4].length&&r[4].every((v,j)=>v[0]===rows[i][4][j][0]&&typeof v[1]==='string'));
+            if(sameQuiz && host.isConnected){
+              const changed=JSON.stringify(rows[n-1])!==JSON.stringify(fresh[n-1]);
+              rows=fresh;
+              if(changed&&answers[n]!==undefined&&!host.querySelector('input:focus,textarea:focus,select:focus,details[open]'))draw();
+            }
+          }
+        }catch{}finally{checking=false}
+      }
+      if(host.isConnected)setTimeout(refreshStudyNotes,60000);
+    }
+    setTimeout(refreshStudyNotes,60000);
     function draw(){
       const [pg,section,question,k,opts]=rows[n-1],pick=answers[n],done=pick!==undefined,graded=k===k.toUpperCase(),right=letters.indexOf(k.toUpperCase());
       const discussion=discussions.has(n),scan=n>56,labels=rows[n-1][5],showBoth=n===327;
