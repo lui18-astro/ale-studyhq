@@ -517,32 +517,23 @@ const showRefresherQuiz=(()=>{
     d.onclose=()=>{d.remove();if(btn.isConnected)btn.focus({preventScroll:true})};
     d.onclick=()=>d.close();d.showModal();
   }
-  let studyPattern;
-  function buildStudyPattern(rows){
-    const terms=new Set('Java|central stupa|temple mountain|Khmer|Buddhist|Great Hypostyle Hall|Egyptian|Nile|papyrus|lotus|Khepri|scarab|winged disk|Ma’at|solar renewal|pharaoh|palm rib|alluvium|sun-dried|fired brick|stupa|relief|hypostyle hall|Amun|Luxor|Thebes|Giza|Saqqara|Ur|Nanna|cuneiform|Khafajah|Sargon II|Babylon|Herodotus|Sumerian|Hagia Sophia|Constantinople|Justinian|Deir el-Bahari|Djoser|Khufu|Khafre|Menkaure|pyramidion|cella|atrium|peristyle|entasis|voussoirs|clerestory|ribbed vaults|flying buttresses|pointed arches|load transfer|reinforced concrete|pilotis|solar gain|cross ventilation|daylighting|thermal mass|natural ventilation|universal design|wheelchair|clear width|turning radius|human scale|Ivatan|Maranao|idjang|Ifugao|Batanes|Mindanao|Lanao|terraces|processional route|clerestory|truss|vaulting|architrave|keystone|mortuary temple|colonnade|post and lintel|barrel vault|Greek cross|pendentives|capitals|stained glass|fresco|mosaics|Vishnu|Borobudur|Angkor Wat|Mount Meru|pilgrims|bas-reliefs|trabeated|tesserae|Karnak|Caryatids|Cairo|Athens|acanthus|volutes|Pantheon|oculus|Corinthian|Ionic|Doric|London|Paris|Rome|Florence|Venice|Manila|Cebu|Bauhaus|proportion|hierarchy|symmetry|contrast|axis|rhythm|datum|zoning|setback|land use|density|carbon dioxide|humidity|radiation|convection|conduction|evaporation'.split('|'));
-    for(const row of rows)for(const [term] of row[4])if(term.length>=5&&term.length<=48&&/^[A-ZÀ-Ž]/.test(term)&&! /^(These|Other|Which|Three|Below|Above|Small|Large|First|Second|Third|Natural|Physical|Single|Double|Building|Design|Water|Light|Space|Shape|Scale|House|Stone|Roman|Greek|Public|Private|Modern|Early|Later|Order|Group|Right|Place|Solid|Color|Space|Line|Floor|Forms)$/i.test(term))terms.add(term);
-    studyPattern=new RegExp('(?<![\\p{L}\\p{N}])(?:'+[...terms].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^$()|[\]\\]/g,c=>'\\'+c)).join('|')+')(?![\\p{L}\\p{N}])','giu');
-  }
-  function studyText(t){
-    if(!studyPattern)return esc(t);
-    let html='',pos=0;const seen=new Set();
-    for(const m of t.matchAll(studyPattern)){
-      const k=m[0].toLowerCase();if(seen.has(k))continue;
-      html+=esc(t.slice(pos,m.index))+'<mark class="rq-term">'+esc(m[0])+'</mark>';
-      seen.add(k);pos=m.index+m[0].length;if(seen.size===3)break;
-    }
-    return html+esc(t.slice(pos));
-  }
+
   const sentence=t=>esc(t.trim())+(/[.?!]$/.test(t.trim())?'':'.');
   function explain(opts,j,right,done,graded,n){
-    const sentence=t=>(done?studyText:esc)(t.trim())+(/[.?!]$/.test(t.trim())?'':'.');
+    function lead(text){
+      if(!done)return sentence(text);
+      const line=text.trim().replace(/([^.!?])$/,'$1.');
+      const end=line.search(/[.!?](?=\s|$)/);
+      const cut=end<0?line.length:end+1;
+      return '<mark class="rq-term">'+esc(line.slice(0,cut))+'</mark>'+esc(line.slice(cut));
+    }
     const [label,why]=opts[j];
     const fact=details[label];
     const more=fact&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?' '+sentence(fact):'';
     const compare=done&&right>=0&&j!==right&&n!==327?'<div class="rq-compare"><b>'+(graded?'Key distinction':'Suggested match')+' · '+esc(opts[right][0])+'</b><br>'+sentence(opts[right][1])+'</div>':'';
     const sample=done&&j===right&&!more&&why.length<70&&n!==327?opts.find((o,i)=>i!==j&&o[0]!==label):null;
     const contrast=sample?'<div class="rq-compare"><b>Compare with '+esc(sample[0])+'</b><br>'+sentence(sample[1])+'</div>':'';
-    return '<div class="rq-explainer"><div>'+sentence(why)+more+compare+contrast+'</div>'+picture(label,n)+'</div>';
+    return '<div class="rq-explainer"><div>'+lead(why)+more+compare+contrast+'</div>'+picture(label,n)+'</div>';
   }
   return async function mountQuiz(){
     root.innerHTML='<section aria-labelledby="ref-title" class="rq-wrap">'+refresherHeader(true)+'<div class="rq">Loading questions…</div></section>';
@@ -559,7 +550,7 @@ const showRefresherQuiz=(()=>{
       return;
     }
     if(!host.isConnected)return;
-    try { buildStudyPattern(rows); } catch { studyPattern=null; }
+
     let n=1,answers={},cuts={},drafts={},expanded=-1,saved=true;
     try{
       const data=JSON.parse(localStorage.getItem(key)||'{}');
