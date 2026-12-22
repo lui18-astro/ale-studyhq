@@ -151,6 +151,25 @@ nav.study-links{position:static;box-shadow:none}
 .rq-photo summary{font-size:11px;padding:1px 0}
 .rq-photo a{color:#126c62;overflow-wrap:anywhere}
 .rq-viewer{border:0;max-width:95vw;max-height:91dvh;background:#11272d;color:white;border-radius:14px;padding:10px;box-shadow:0 10px 54px #0004}
+.note-reader .rq-photo{margin:12px auto 16px;max-width:620px}
+.note-reader .rq-photo button{border:1px solid #d6e1db;padding:0;overflow:hidden;background:#f7f8f5}
+.note-reader .rq-photo img{display:block;width:100%;height:auto;max-height:clamp(240px,44dvh,430px);object-fit:contain}
+.note-reader .study-plate button,.note-reader .study-plate button:hover{background:#faf9f3}
+.note-reader .rq-photo figcaption{font-size:14px;line-height:1.45;margin-top:7px;color:#37524c}
+.note-reader .shape-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.note-reader .shape-links a{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:7px;border:1px solid #cedfd7;border-radius:12px;text-align:center;font-size:14px;line-height:1.3;color:#104f44;text-decoration:none;font-weight:650;background:#faf9f3}
+.note-reader .shape-links img{display:block;width:100%;max-width:132px}
+.note-reader .shape-links a[aria-current]{border:2px solid #126c62;padding:6px;background:#eaf6f1}
+.note-reader .shape-links a[aria-current] span{color:#094d44}
+.note-reader .shape-links a:focus-visible,.note-reader .rq-photo button:focus-visible{outline:3px solid #b46223;outline-offset:2px}
+.note-reader .study-example{margin:18px 0;background:#f4f8f6;border-radius:12px;padding:14px}
+.note-reader .study-example h3,.note-reader .study-example figure{margin:0}
+.note-reader .study-example p{margin:5px 0 10px}
+.note-reader .study-example img{height:clamp(235px,42dvh,385px)}
+.note-reader .study-example a{text-decoration:underline}
+.note-reader .study-plate img{aspect-ratio:550/290}
+.note-reader .study-guide{margin:10px 0 14px}
+@media(max-width:560px){.note-reader .shape-links{grid-template-columns:repeat(2,minmax(0,1fr))}.note-reader .shape-links img{max-width:110px}.note-reader .study-plate{margin-inline:-8px}}
 .rq-viewer::backdrop{background:#061316d9}
 .rq-viewer div{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:14px;padding:0 3px 8px}
 .rq-viewer button{background:white;color:#102c2c;border:0;border-radius:50%;height:42px;width:42px;flex:none;font-size:25px}
@@ -572,12 +591,248 @@ const showRefresherQuiz=(()=>{
     try{localStorage.setItem(storageKey,'shown')}catch{}
     setTimeout(()=>hint.remove(),3000);
   }
+  function studyPlate(term,compact=false){
+    const ink='#263f3b',leaf='#79b298',dark='#34826f',light='#c2ddba',stone='#e6dfd1',edge='#b8b09f',gold='#efb45e',paper='#faf9f3';
+    const group=(transform,body)=>`<g transform="${transform}">${body}</g>`;
+    const path=(d,fill='none',stroke=ink,w=1.8)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+    const box=(x,y,w,h,f=stone)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+    const circle=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+    const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+    const mirror=s=>s+group('translate(300 0) scale(-1 1)',s);
+    const highlight=(label,f=stone)=>term===label?gold:f;
+    let drawing='',keys=[],caption='';
+    const feature=(x,y,text,detail)=>keys.push([x,y,text,detail]);
+    const flutes=(x,y,w,h,count=7)=>box(x,y,w,h)+repeat(count,i=>path(`M${x+(i+.15)*w/count} ${y+h}v-${h-9}q${w/count*.35} -12 ${w/count*.7} 0v${h-9}`,'none','#9d988b',1.3));
+    const curl=path('M0 0C0 -36 54 -36 54 0C54 35 5 36 5 5C5 -18 38 -19 38 2C38 15 19 16 19 4C19 -1 26 -3 27 2','none',ink,4);
+    const fan=repeat(11,i=>{
+      const a=i-5,h=126-Math.abs(a)*9;
+      return group(`rotate(${a*16})`,path(`M0 0 Q-4 -28 -12 -${h-22} Q-16 -${h+5} 0 -${h} Q16 -${h+5} 12 -${h-22} Q4 -28 0 0`,i%2?leaf:light)+path(`M0 -17V-${h-12}`,'none',dark,1.3))
+    });
+    const scallop=path('M0 0Q-17 -11 -32 -24Q-28 -20 -22 -23Q-33 -25 -35 -41Q-26 -39 -17 -31Q-24 -51 -34 -60Q-29 -54 -20 -55Q-28 -67 -26 -76L-9 -65Q-15 -91 0 -107Q15 -91 9 -65L26 -76Q28 -67 20 -55Q29 -54 34 -60Q24 -51 17 -31Q26 -39 35 -41Q33 -25 22 -23Q28 -20 32 -24Q17 -11 0 0',leaf)+
+      path('M0 -1V-90M0 -9L-22 -29M0 -9L22 -29M0 -29L-19 -58M0 -29L19 -58','none','#205e4d',2)+
+      path('M-12 -79Q0 -104 12 -79L8 -67Q0 -78 -8 -67Z',light)+path('M-8 -67Q0 -73 8 -67Q0 -57 -8 -67',dark);
+    const capital=(mode)=>{
+      const hybrid=mode==='Composite',ionic=mode==='Ionic',plain=['Doric','Abacus','Echinus'].includes(mode);
+      let s=flutes(83,plain?152:ionic?158:217,134,plain?117:ionic?111:52);
+      if(plain){
+        return s+box(79,143,142,12)+box(77,136,146,7,edge)+path('M35 82H265Q259 122 222 136H78Q41 122 35 82Z',highlight('Echinus',mode==='Doric'?leaf:stone))+box(24,53,252,29,highlight('Abacus'))+path('M36 88H264M79 147H221','none',edge);
+      }
+      const y=ionic?79:32;
+      s+=box(26,y-13,248,15)+path(`M37 ${y+2}H263L218 ${ionic?149:221}H82Z`,stone);
+      if(!ionic){
+        s+=mirror(path('M126 184Q126 77 50 75M107 155Q107 88 140 71','none',dark,7)+group('translate(73 62) scale(-.68 .68)',curl)+group('translate(115 72) scale(.49)',curl));
+        s+=repeat(4,i=>group(`translate(${69+54*i} 187) rotate(${(i-1.5)*10}) scale(.93 ${hybrid ? .78 : 1.04})`,scallop));
+        s+=repeat(3,i=>group(`translate(${96+54*i} 218) rotate(${(i-1)*10}) scale(.92 .87)`,scallop));
+        s+=box(78,217,144,9)+box(82,226,136,5,edge);
+      }
+      if(hybrid||ionic){
+        s+=group(`translate(0 ${y})`,path('M22 34Q22 3 55 3H245Q278 3 278 34L224 37H76Z',light)+box(70,30,160,18)+repeat(8,i=>path(`M${73+i*20} 31q7 28 14 0Z`,gold))+mirror(circle(53,36,34,leaf)+group('translate(21 37) scale(1.18)',curl)));
+        if(ionic)s+=box(78,145,144,14)+box(76,139,148,7,edge);
+      }
+      return s;
+    };
+    switch(term){
+      case 'Lotus':
+        drawing=flutes(103,194,94,72,5)+box(95,190,110,11,edge)+
+          path('M39 80Q149 15 261 80L192 190H108Z',leaf)+
+          repeat(7,i=>group(`translate(150 194) rotate(${(i-3)*14})`,path(`M0 0Q-35 -70 0 -${152-Math.abs(i-3)*6}Q35 -70 0 0`,i%2?leaf:light)+path('M0 -4V-125','none',dark,1.35)))+
+          mirror(path('M150 192Q88 188 29 94Q100 104 150 192Z',dark))+
+          path('M118 193Q106 143 150 88Q194 143 182 193Z',light)+path('M150 99V190','none',dark)+box(91,187,118,11,gold)+box(97,199,106,7);
+        feature(183,69,'Smooth petals','Pointed tips');feature(215,148,'Open bloom','Flares outward');feature(179,193,'Neck band','Above the shaft');
+        caption='Open lotus capital. A closed lotus bud has a narrower, rounded outline.';break;
+      case 'Acanthus':case 'Corinthian':case 'Composite':case 'Doric':case 'Echinus':case 'Abacus':case 'Ionic':
+        drawing=capital(term);
+        if(term==='Acanthus'||term==='Corinthian'){
+          feature(237,56,'Small scroll','At the corner');feature(172,128,'Deep cuts','Lobes curl out');feature(197,193,'Lower leaves','Overlapping tiers');
+          caption='Corinthian capital. Follow the two staggered rows of acanthus leaves around the bell.';
+        }else if(term==='Ionic'||term==='Composite'){
+          feature(241,term==='Ionic'?113:67,'Volute','Spiral scroll');feature(156,term==='Ionic'?119:71,'Egg and dart','Carved band');feature(170,term==='Ionic'?212:174,term==='Ionic'?'Fluting':'Acanthus',term==='Ionic'?'Shaft grooves':'Leaf basket');
+          caption=term==='Ionic'?'Ionic capital. The paired scrolls dominate the front view.':'Composite capital. Large Ionic volutes sit above Corinthian foliage.';
+        }else{
+          feature(215,67,'Abacus','Square slab');feature(212,109,'Echinus','Rounded cushion');feature(190,224,'Shaft','Vertical flutes');
+          caption='Doric capital. From the shaft upward, find the curved echinus and the flat abacus.';
+        }break;
+      case 'Palmette':
+        drawing=group('translate(150 179) scale(1.24 1.16)',fan)+mirror(path('M150 181Q132 222 65 198Q80 238 150 244Z',dark)+group('translate(116 224) scale(-1.1 1.1)',curl))+path('M150 211Q114 173 150 157Q186 173 150 211',gold)+path('M150 170V202')+box(92,253,116,10);
+        feature(184,60,'Central fan','Rounded lobes');feature(151,177,'Single base','Lobes converge');feature(207,224,'Scroll','Curled support');
+        caption='Palmette ornament. Trace the symmetrical fan down to a single point above the scrolls.';break;
+      case 'Laurel':{
+        const blade=path('M0 0Q-22 -24 0 -56Q22 -24 0 0',leaf)+path('M0 0V-45','none',dark,1.5);
+        const branch=path('M165 260C33 232 28 97 104 64','none',ink,5)+repeat(9,i=>{
+          const a=(98+i*16.2)*Math.PI/180;
+          return group(`translate(${150+91*Math.cos(a)} ${152+103*Math.sin(a)}) rotate(${98+i*16.2+180})`,group('rotate(-38) scale(.87)',blade)+group('rotate(28) scale(.9)',blade))
+        });
+        drawing=mirror(branch)+path('M150 254l-34 -14v31l34 -12 34 12v-31Z',gold)+circle(150,255,8,gold);
+        feature(224,63,'Pointed tip','Smooth edge');feature(240,153,'Branch','Leaves follow it');feature(163,255,'Tied stems','Wreath form');
+        caption='Laurel wreath. The leaves grow along two curved branches that meet at the bottom.';break;
+      }
+  
+      case 'Scotia':case 'Torus':case 'Apophyge':{
+        drawing=box(40,16,102,50)+path('M40 65H142Q142 93 177 93V100H40Z',highlight('Apophyge'))+
+          box(40,100,146,7)+path('M40 107H188A19 19 0 0 1 188 145H40Z',highlight('Torus'))+
+          box(40,145,146,7)+path('M40 152H185C147 152 147 194 210 194H40Z',highlight('Scotia'))+
+          box(40,194,174,7)+path('M40 201H216A26 26 0 0 1 216 253H40Z',highlight('Torus'))+box(40,253,218,19)+
+          path('M40 16V272','none',paper,4);
+        if(term==='Apophyge')feature(149,84,'Apophyge','Shaft flares out');
+        else feature(203,121,'Upper torus','Convex ring');
+        feature(166,177,'Scotia','Deep hollow');feature(239,225,'Lower torus','Convex ring');
+        caption='Attic base in section. The stone is on the left. Trace the exposed edge between the shaft and the square plinth.';break;
+      }
+      case 'Cavetto':case 'Ovolo':{
+        const hollow=term==='Cavetto',arc=hollow?'M223 73A128 128 0 0 0 95 201':'M223 73A128 128 0 0 1 95 201';
+        drawing=box(32,37,206,36)+path('M32 73H223'+arc.slice(7)+'H32Z',stone)+box(32,201,82,45)+path('M32 37V246','none',paper,4)+path(arc,'none',dark,8)+path(hollow?'M223 73H95V201':'M223 73V201H95','none',edge,1.6);
+        feature(216,55,'Top band','Projects out');feature(hollow?133:185,hollow?111:163,hollow?'Cavetto':'Ovolo',hollow?'Curves inward':'Bulges outward');feature(101,222,'Lower band','Recessed');
+        caption=(hollow?'Concave':'Convex')+' quarter-round in section. The green curve is the exposed face of the molding.';break;
+      }
+      case 'Acroterion':case 'Tympanum':case 'Pediment':case 'Cornice':case 'Frieze':case 'Architrave':{
+        drawing=repeat(4,i=>group(`translate(${31+68*i} 190)`,box(0,0,34,8)+path('M0 8H34L28 18H6Z',edge)+flutes(6,18,22,53,3)))+
+          box(18,261,264,7)+box(9,268,282,7)+box(24,164,252,26,highlight('Architrave'))+box(24,135,252,29,highlight('Frieze'))+
+          repeat(7,i=>group(`translate(${26+i*39} 136)`,box(0,0,14,27,highlight('Frieze',edge))+path('M4 3V24M10 3V24')))+
+          path('M12 122L150 48L288 122Z',highlight('Pediment'))+path('M45 115L150 60L255 115Z',term==='Pediment'?gold:highlight('Tympanum',light))+
+          box(12,122,276,13,term==='Pediment'?gold:highlight('Cornice'))+
+          [22,150,278].map((x,i)=>group(`translate(${x} ${i===1?48:115}) scale(${i===1 ? .96 : .68})`,box(-12,-6,24,6)+path('M0 -6Q-28 -20 -16 -30L-6 -19L0 -39L6 -19L16 -30Q28 -20 0 -6Z',highlight('Acroterion',leaf)))).join('');
+        if(['Acroterion','Tympanum','Pediment'].includes(term)){
+          feature(154,32,'Acroterion','Roof ornament');feature(165,94,'Tympanum','Inner field');feature(238,127,'Cornice','Projecting ledge');
+          caption='The pediment spans the full triangle. The tympanum fills its center. Acroteria stand on top of its peak and corners.';
+        }else{
+          feature(243,127,'Cornice','Top projection');feature(208,149,'Frieze','Middle band');feature(220,178,'Architrave','Rests on capitals');
+          caption='Entablature. Read the three horizontal bands upward from the column capitals to the roof.';
+        }break;
+      }
+      case 'Keystone':case 'Voussoir':case 'Impost':case 'Semicircular arch':case 'Pointed arch':case 'Traceried ogee arch':{
+        drawing=mirror(box(32,151,47,117)+box(25,143,61,14,highlight('Impost'))+box(25,262,61,11));
+        if(term==='Pointed arch'||term==='Traceried ogee arch'){
+          const ogee=term==='Traceried ogee arch';
+          drawing+=mirror(ogee?path('M32 143C32 59 130 100 150 13L150 74C120 120 79 98 79 143Z',leaf)+path('M81 144Q97 124 115 144Q123 119 148 121M115 144V268','none',dark,6):path('M32 143Q32 55 150 10V53Q79 89 79 143Z',leaf));
+          feature(150,31,'Apex','Pointed crown');feature(240,ogee?111:90,ogee?'Ogee':'Arch ring',ogee?'Reverse curve':'Curved sides');feature(246,213,'Pier','Side support');
+          caption=ogee?'An ogee reverses its curvature on the way up to the point. Tracery divides the opening.':'Two curves meet at a point above the center of the opening.';
+        }else{
+          drawing+=repeat(13,i=>group(`rotate(${(i-6)*180/13} 150 143)`,path('M135.78 25.86A118 118 0 0 1 164.22 25.86L158.56 72.52A71 71 0 0 0 141.44 72.52Z',i===6?highlight('Keystone',light):term==='Semicircular arch'?leaf:i===9?highlight('Voussoir',leaf):stone)));
+          feature(150,45,'Keystone','Crown wedge');feature(214,72,'Voussoir','Wedge block');feature(251,150,'Impost','Arch starts here');
+          caption='Semicircular arch. Each wedge is a voussoir. The one centered at the crown is the keystone.';
+        }break;
+      }
+      case 'Post and lintel':case 'Flat lintel':case 'Lintel beam':case 'Trabeated colonnade':case 'Corbelled arch':{
+        if(term==='Corbelled arch'){
+          drawing=mirror(box(23,170,54,102)+repeat(5,i=>box(23,145-i*25,69+i*12,25,i%2?stone:leaf)))+box(104,24,92,21,gold);
+          feature(150,36,'Capstone','Closes the gap');feature(197,109,'Corbel','Steps inward');feature(251,199,'Pier','Side support');
+          caption='Each horizontal course projects beyond the one below it, narrowing the gap until a capstone can bridge it.';
+        }else{
+          const many=term==='Trabeated colonnade';
+          drawing=repeat(many?4:2,i=>group(`translate(${29+(many?70:210)*i} 79)`,flutes(0,12,32,163,3)+box(-5,0,42,12)+box(-6,175,44,12)))+box(18,47,264,32,gold)+box(10,266,280,10);
+          feature(196,63,'Lintel','Horizontal beam');feature(256,143,many?'Column':'Post','Vertical support');feature(223,270,'Platform','Carries the load');
+          caption=many?'A trabeated colonnade repeats the post-and-lintel system across several bays.':'A straight beam spans the opening and bears on two uprights.';
+        }break;
+      }
+      case 'Entasis':
+        drawing=box(84,20,132,15)+path('M111 35H189Q214 142 203 249H97Q86 142 111 35Z',light)+box(79,249,142,19)+
+          '<g stroke-dasharray="6 5">'+path('M111 35L97 249M189 35L203 249','none',ink,2)+'</g>';
+        feature(190,41,'Top','Narrower end');feature(204,155,'Entasis','Outward curve');feature(200,226,'Dashed line','Straight taper');
+        caption='Entasis is exaggerated here. Compare the shaft’s slight outward bow with the straight taper shown by the dashed lines.';break;
+      
+      case 'Arcade':case 'Triforium':case 'Clerestory':{
+        const lancet=(w,h,f)=>path(`M0 ${h}V${w*.65}Q0 ${w*.3} ${w/2} 0Q${w} ${w*.3} ${w} ${w*.65}V${h}Z`,f);
+        drawing=box(35,17,230,252)+repeat(3,i=>group(`translate(${41+75*i} 0)`,
+          group('translate(4 23)',lancet(56,81,highlight('Clerestory','#c5e5e9'))+path('M28 81V40Q10 19 0 52M28 40Q46 19 56 52')+circle(28,22,7,paper))+
+          repeat(3,j=>group(`translate(${3+j*21} 119)`,lancet(17,27,highlight('Triforium','#739a91'))))+
+          group('translate(1 166)',lancet(62,103,highlight('Arcade',paper)))))+
+          box(30,107,240,6)+box(30,151,240,7)+box(27,269,246,6,edge);
+        feature(209,70,'Clerestory','High windows');feature(223,135,'Triforium','Middle tier');feature(221,218,'Arcade','Ground level');
+        caption='Gothic nave elevation. Read upward from the tall arches through the shallow gallery to the windows.';break;
+      }
+      case 'Hammerbeam':case 'Tie beam':case 'Collar beam':{
+        const beam=(d,f=edge)=>path(d,'none',ink,13)+path(d,'none',f,8);
+        drawing=mirror(box(19,143,30,123)+beam('M23 143L150 26')+beam('M40 145V245'));
+        if(term==='Hammerbeam'){
+          drawing+=mirror(beam('M40 219Q44 176 96 158')+beam('M96 159V77')+beam('M33 158H105',gold))+beam('M96 143Q150 55 204 143');
+          feature(214,86,'Rafter','Sloping timber');feature(222,158,'Hammerbeam','Short projection');feature(251,190,'Brace','Curved support');
+          caption='Hammerbeam roof in section. Short horizontal beams project from each side and leave an open center.';
+        }else{
+          const tie=term==='Tie beam';
+          drawing+=tie?beam('M32 143H268',gold):beam('M96 76H204',gold);
+          feature(187,60,tie?'Rafter':'Collar beam',tie?'Sloping timber':'High connection');feature(212,143,tie?'Tie beam':'Open span',tie?'Wall to wall':'Below the collar');feature(266,217,'Wall','Roof support');
+          if(!tie)keys[0][1]=76;
+          caption=tie?'A tie beam links the feet of opposing rafters across the span.':'A collar beam joins two opposing rafters above their feet.';
+        }break;
+      }
+      case 'Pylon':case 'Obelisk':case 'Stelae':case 'Hypostyle':case 'Dense hypostyle hall':{
+        if(term==='Pylon'){
+          drawing=mirror(path('M16 244L32 68H109L119 244Z',leaf)+box(28,59,86,13)+box(48,96,7,148)+path('M51 96V39L83 47L51 59',gold))+box(113,135,74,109)+box(126,156,48,88,paper)+box(108,128,84,11)+box(10,244,280,8,edge);
+          feature(231,49,'Pennant','Flag on a staff');feature(217,132,'Tower','Inward slope');feature(162,215,'Gateway','Central opening');
+          caption='A pylon has two massive towers flanking a central doorway. Both towers narrow toward the top.';
+        }else if(term==='Obelisk'){
+          drawing=path('M113 232L128 61L150 24L172 61L187 232Z',stone)+path('M150 61H172L187 232H150Z',edge)+path('M128 61L150 24L172 61Z',gold)+box(97,232,106,27)+box(85,259,130,9,edge);
+          feature(150,48,'Pyramidion','Pointed cap');feature(162,133,'Shaft','Tapers upward');feature(178,246,'Pedestal','Stone base');
+          caption='An obelisk is a tall, four-sided shaft with a small pyramidal cap.';
+        }else if(term==='Stelae'){
+          drawing=path('M68 251V111A82 82 0 0 1 232 111V251Z',stone)+circle(150,68,17,gold)+box(85,105,130,66,light)+repeat(4,i=>path(`M88 ${187+i*14}h123`,'none',dark,4))+box(51,251,198,12);
+          feature(202,57,'Rounded top','One common form');feature(181,141,'Relief panel','Carved scene');feature(178,214,'Inscription','Text on the slab');
+          caption='One stele, several stelae. This upright slab provides a surface for an image and inscription.';
+        }else{
+          drawing=box(24,33,252,224)+box(32,41,236,208,paper)+repeat(6,i=>repeat(5,j=>circle(54+48*j,58+31*i+(i>2?19:0),11,leaf)))+path('M15 145H278','none','#a74b26',2);
+          feature(246,58,'Column','Circular in plan');feature(198,145,'Central aisle','Wider passage');feature(261,251,'Wall','Hall enclosure');
+          caption='Hypostyle hall in plan. Each circle marks a roof support. A broad central path separates the column groups.';
+        }break;
+      }
+      case 'Octagonal':case 'Polygonal':case 'Latin cross':case 'Greek cross':case 'Greek cross and dome':{
+        const latin=term==='Latin cross';
+        if(term==='Octagonal'||term==='Polygonal'){
+          const sides=term==='Octagonal'?8:6;
+          drawing=path(repeat(sides,i=>{const a=(2*i+1)*Math.PI/sides;return (i?'L':'M')+(150+118*Math.cos(a))+' '+(145+118*Math.sin(a))})+'Z',light,ink,8);
+          feature(150,145,'Center','Central plan');feature(150,145+118*Math.cos(Math.PI/sides),'Perimeter',sides===8?'Eight sides':'Six shown here');
+          caption=sides===8?'An octagon is a polygon with exactly eight sides.':'A polygon has straight sides. This six-sided example is one of many possible forms.';
+        }else{
+          drawing=group(latin?'translate(0 -24)':'translate(0 29)',path(`M117 18H183V83H248V149H183V${latin?290:214}H117V149H52V83H117Z`,stone,ink,7)+box(117,83,66,66,leaf)+(term.includes('dome')?circle(150,116,30,gold):''));
+          feature(150,latin?92:145,'Crossing','Arms intersect');feature(216,latin?92:145,'Transept','Cross arm');feature(150,latin?218:213,latin?'Long nave':'Equal arms',latin?'Extended arm':'Balanced plan');
+          caption=latin?'Latin cross plan. The entrance arm extends farther than the other three.':'Greek cross plan. Four equal arms meet at the central crossing.';
+        }break;
+      }
+      case 'Few and large':case 'Many and large':case 'Few and small':case 'Many and small':{
+        const many=term.startsWith('Many'),large=term.endsWith('large'),count=many?6:2;
+        drawing=box(18,53,264,180)+box(14,46,272,10,edge)+box(12,233,276,10,edge)+repeat(count,i=>group(`translate(${150+(i-(count-1)/2)*(many?42:104)} 181) scale(${large?1:.55})`,path('M-16 0V-95A16 16 0 0 1 16 -95V0Z',light)));
+        feature(246,69,'Wall','Solid masonry');feature(many?255:202,155,'Windows',large?'Large openings':'Small openings');
+        caption='Compare the number of openings and their size relative to the same wall area.';break;
+      }
+          default:return null;
+    }
+    const callouts=keys.map(([x,y,name,detail],i)=>{
+      const cy=53+i*91;
+      return path(`M${x} ${y}L294 ${cy}H315`,'none','#a74b26',2.2)+circle(x,y,5.8,'#ffcc70')+`<text x="326" y="${cy+2}" fill="${ink}" stroke="none" font-size="22" font-weight="700">${name}</text><text x="326" y="${cy+28}" fill="#4a615d" stroke="none" font-size="19">${detail}</text>`;
+    }).join('');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${compact?300:550}" height="290" viewBox="0 0 ${compact?300:550} 290" font-family="Arial, sans-serif" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect fill="${paper}" stroke="none" width="100%" height="100%"/>${drawing}${compact?'':callouts}</svg>`;
+    return {svg,caption,src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replace(/'/g,'%27')};
+  }
+  function noteArt(n,index,label,options){
+    const motifs={
+      Lotus:['An Egyptian lotus capital turns the top of the column into a flower. In the closed form, the petals gather into a bud. In the open form, their tips spread outward above the shaft.','Trace one petal from its base to its point. Its smooth outline separates it from the deeply notched leaves of acanthus.',556599,1210696,'Egyptian wooden furniture element shaped like a column','Look at the closed bud at the top. The drawing above shows the open form.'],
+      Acanthus:['Acanthus is the carved leaf on a Corinthian or Composite capital. A capital is the wider top of a column. The leaves wrap its bell-shaped core in staggered rows, with the upper leaves rising through the gaps in the lower row.','Look for deep cuts along each leaf and tips curling away from the stone. Large spiral scrolls above this foliage point to the Composite order.',252548,1777666,'Roman marble pilaster capital','Find the three acanthus leaves rising from the bottom. The slender curling stems between them carry flowers.'],
+      Palmette:['A palmette is a fan-shaped ornament. A tall central lobe divides matching groups of shorter lobes. All spread from a single base, often supported by two scrolls.','Look for a single fan at the top of a grave marker or a row of fans along a border. On a capital, acanthus leaves overlap in tiers.',247985,2017437,'Greek marble ornament from the monument of Timotheos and Nikon','Find the fan above the spiral tendrils. The lobed foliage underneath it is acanthus. Both motifs appear on this carving.'],
+      Laurel:['A laurel wreath is made of branches with narrow, pointed leaves. The branches bend into a crown or ring. In Greek and Roman decoration, the wreath often signifies victory or honor.','Follow the center of the branch. Each leaf joins it at a different point. In a palmette, the lobes radiate from one base.',646262,1533870,'Greek silver drinking cup with gilded decoration','Follow the gold laurel wreath around the inner rim of the cup. The center shows Scylla.']
+    };
+    const motif=n===88?motifs[label]:null;
+    const mapped={611:['Semicircular arch'],614:['Pointed arch',null,'Semicircular arch'],37:['Post and lintel','Trabeated colonnade',null,'Semicircular arch'],362:[null,null,'Cavetto'],363:[null,null,null,'Cavetto'],367:[null,'Corinthian'],368:['Composite']};
+    const term=n===89?'Entasis':mapped[n]?.[index]||label;
+    const plate=studyPlate(term);
+    const plateHtml=plate?`<figure class="rq-photo study-plate"><button type="button" data-rq="enlarge" aria-label="Enlarge ${esc(term)} diagram"><img alt="${esc(term)} · ${esc(plate.caption)}" src="${plate.src}"><i aria-hidden="true">⛶</i></button><figcaption>${esc(plate.caption)}</figcaption></figure>`:'';
+    const photo=plate&&term!==label?'':picture(label,n);
+    let example='',compare='';
+    if(motif){
+      const [,,object,id,name,guide]=motif;
+      example=`<section class="study-example"><h3>Look closely</h3><p>${esc(guide)}</p><figure class="rq-photo"><button data-rq="enlarge" type="button" aria-label="Enlarge ${esc(name)}"><img loading="lazy" referrerpolicy="no-referrer" src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/${object}/${id}/main-image" alt="${esc(name)}"><i aria-hidden="true">⛶</i></button><figcaption><a href="https://www.metmuseum.org/art/collection/search/${object}" target="_blank" rel="noopener">${esc(name)} ↗</a><br>The Metropolitan Museum of Art · Public domain</figcaption></figure></section>`;
+    }
+    const thumbs=plate&&options.length>1?options.map(([name])=>studyPlate(name,true)):[];
+    if(thumbs.length&&thumbs.every(Boolean)){
+      compare='<h3>Compare the shapes</h3><div class="shape-links">'+options.map(([name],j)=>`<a href="${noteHref(n,j)}" ${j===index?'aria-current="page"':''}><img loading="lazy" alt="" src="${thumbs[j].src}"><span>${letters[j]}. ${esc(name)}</span></a>`).join('')+'</div>';
+    }
+    return {primary:plateHtml||photo,secondary:compare+example+(plateHtml?photo:''),motif};
+  }
   function fullLesson(host,n,index,label){
     const target=host.querySelector('.chapter-reader');
     const series=contextLines[n]?.[index]||'';
     const groups=[[/Prehist|Megalith|Neolithic/i,1],[/Mesopotam|Sumer|Babylon|Assyria|Persia/i,2],[/Maya|Mesoamerica/i,3],[/Egypt/i,4],[/Greece|Greek/i,5],[/Ancient Rome|Roman Empire|Roman architecture/i,6],[/Early Christian|Christian communities/i,8],[/Byzant|Eastern Roman/i,9],[/Islamic|Ottoman/i,10],[/Romanesque/i,11],[/Gothic/i,12],[/Renaissance|Baroque/i,13],[/Revival/i,14],[/Modern architecture/i,15],[/Khmer|Java/i,16],[/Philippin|Ivatan|Mindanao|Maranao|Cordillera|Sama-Bajau/i,17]];
     let ids=groups.filter(([p])=>p.test(series)).map(x=>x[1]);
     if(/Eastern Roman|Byzantine Empire/.test(series))ids=ids.filter(x=>x!==6);
+    if(n===88)ids=index===0?[4]:[5,6];
     if(label==='Colonnettes')ids=[12,11];
     if(label==='Rococo')ids=[13];
     if(label==='Rock-cut'||label==='Rock-hewn')ids=[4];
@@ -812,7 +1067,9 @@ const showRefresherQuiz=(()=>{
       n=+route[2];
       const item=rows[n-1],options=item[4],index=options[letters.indexOf(route[3])]?letters.indexOf(route[3]):0;
       if(route[1]==='hoa-study'){
-        const [label,body]=options[index]||[item[1],item[5]];
+        const [label,definition]=options[index]||[item[1],item[5]];
+        const art=noteArt(n,index,label,options);
+        const body=art.motif?.[0]||definition;
         const tip=tips.find(([a,b])=>n>=a&&n<=b);
         const link=(id,j,title)=>'<a href="'+noteHref(id,j)+'">'+esc(title)+'</a>';
         const related=[];
@@ -837,20 +1094,35 @@ const showRefresherQuiz=(()=>{
           '<div class="rq note-reader"><a class="note-jump" href="#quiz-return-'+n+'-'+letters[index]+'">‹ Back to question '+n+'</a>'+
           '<form class="study-links"><label>Item <input type="number" min="1" max="625" required value="'+n+'"></label><button type="submit">Go</button></form>'+
           '<p>'+esc(item[1])+' · JPT p. '+item[0]+'</p><div class="study-links">'+options.map(([title],k)=>'<a '+(k===index?'aria-current="page"':'')+' href="'+noteHref(n,k)+'">'+letters[k]+'. '+esc(n<=56?item[5]?.[k]||title:title)+'</a>').join('')+'</div>'+
-          '<div class="note-source"></div><article class="card"><h2>'+esc(label)+'</h2>'+heritage(n,index)+'<div class="rq-choice"><div class="rq-copy" style="max-height:none"><div class="rq-explainer"><div><mark class="rq-term">'+esc(body.split(/(?<=[.!?])\s+/)[0])+'</mark>'+esc(body.slice(body.split(/(?<=[.!?])\s+/)[0].length))+'</div></div></div></div>'+
+          '<div class="note-source"></div><article class="card"><h2>'+esc(label)+'</h2>'+heritage(n,index)+art.primary+'<div class="rq-choice"><div class="rq-copy" style="max-height:none"><div class="rq-explainer"><div><mark class="rq-term">'+esc(body.split(/(?<=[.!?])\s+/)[0])+'</mark>'+esc(body.slice(body.split(/(?<=[.!?])\s+/)[0].length))+'</div></div></div></div>'+
+          (art.motif?'<p class="study-guide"><b>How to spot it</b> · '+esc(art.motif[1])+'</p>':'')+
+          art.secondary+
           (label==="Pyramid"&&n>75?[]:lessons[label]||[]).map(line=>{const [title,copy]=line.split('|');return '<h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'}).join('')+
           (['Rock-hewn','Rock-cut'].includes(label)?'<a class="note-jump" href="https://egymonuments.gov.eg/monuments/the-tomb-of-khnumhotep-ii/" target="_blank" rel="noopener">Explore Khnumhotep II’s tomb · Egyptian Ministry of Tourism and Antiquities ↗</a>':'')+
-          '<section class="chapter-reader"></section>'+
           (extraStudy[label]?'<p>'+esc(extraStudy[label])+'</p>':'')+
-          (details[label]&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?'<p>'+sentence(details[label])+'</p>':'')+
+          (!art.motif&&details[label]&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?'<p>'+sentence(details[label])+'</p>':'')+
           (item[6]?'<h3>Question '+n+' explained</h3><p>'+esc(item[6])+'</p>':'')+
-          (tip?'<h3>'+esc(tip[2])+'</h3><p>'+esc(tip[3])+'</p>':'')+
+          (tip&&n!==88?'<h3>'+esc(tip[2])+'</h3><p>'+esc(tip[3])+'</p>':'')+
           matches.map(t=>'<details><summary>From the study guide</summary><p style="white-space:pre-wrap">'+esc(t)+'</p></details>').join('')+
           (options.length>1?'<h3>Compare choices</h3>'+options.map(([title,copy],j)=>j===index?'':'<details><summary>'+esc(title)+'</summary><p>'+sentence(copy)+'</p></details>').join(''):'')+
+          '<section class="chapter-reader"></section>'+
           (n===5?'<a class="note-jump" href="#refresher-hoa-5">View location photos</a>':'')+
           (related.length?'<h3>Related items</h3><div class="study-links">'+related.join('')+'</div>':'')+'</article>'+
           '<nav class="study-links">'+(n>1?link(n-1,0,'‹ Previous'):'')+(n<625?link(n+1,0,'Next ›'):'')+'</nav></div></section>';
         const reader=root.querySelector('.note-reader');
+        reader.addEventListener('click',event=>{
+          const button=event.target.closest('button[data-rq="enlarge"]');
+          if(button)enlarge(button);
+        });
+        reader.querySelectorAll('.rq-photo img').forEach(img=>{
+          const fallback=()=>{
+            const figure=img.closest('figure');
+            if(figure.closest('.study-example'))img.closest('button').remove();
+            else figure.remove();
+          };
+          if(img.complete&&!img.naturalWidth)fallback();
+          else img.addEventListener('error',fallback,{once:true});
+        });
         const ref=(route[4]||'').split('-');
         const origin=rows[+ref[0]-1]?+ref[0]:n;
         const choice=origin===n&&!route[4]?letters[index]:(ref[1]||letters[index]);
@@ -868,18 +1140,8 @@ const showRefresherQuiz=(()=>{
         requestAnimationFrame(()=>{if(reader.isConnected)article.scrollIntoView({block:'start'})});
         fullLesson(reader,n,index,label);
         const source=root.querySelector('.note-source');
-        if(n<=56)source.innerHTML='<h3>'+esc(item[2])+'</h3>';
-        else{
-          const print=()=>{
-            source.textContent='Loading original question…';
-            pageData(item[0]).then(data=>{
-              if(!data[n]?.length)throw Error();
-              source.innerHTML=data[n].map((image,i)=>'<img style="width:100%;height:auto" alt="JPT item '+n+', page '+(item[0]+i)+'" src="data:image/webp;base64,'+image+'">').join('');
-            }).catch(()=>{source.innerHTML='<button type="button">Retry original question</button>';source.querySelector('button').onclick=print});
-          };
-          print();
-          if(n>=326&&n<=335)source.insertAdjacentHTML('afterend','<img class="rq-media" src="hoa-h01.jpg" alt="Figure H01">');
-        }
+        source.innerHTML='<h3>'+esc(item[2])+'</h3>';
+        if(n>=326&&n<=335)source.insertAdjacentHTML('afterend','<img class="rq-media" src="hoa-h01.jpg" alt="Figure H01">');
         const form=root.querySelector('.note-reader form');
         form.onsubmit=e=>{e.preventDefault();location.hash=noteHref(form.querySelector('input').valueAsNumber,0)};
         return;
