@@ -591,6 +591,79 @@ const showRefresherQuiz=(()=>{
     try{localStorage.setItem(storageKey,'shown')}catch{}
     setTimeout(()=>hint.remove(),3000);
   }
+  const venueNotes={
+    "Hippodrome of Constantinople": {
+        "intro": "This was the chariot racetrack of Constantinople, now Istanbul, Türkiye. Its site is now Sultanahmet Square.",
+        "identify": "The kathisma was the emperor’s viewing box, connected to the Great Palace. The curved end of the stands was called the sphendone.",
+        "look": "Look for the Obelisk of Theodosius, the Serpent Column and the Masonry Obelisk. Their alignment still traces the spina, the central divider.",
+        "reason": "It had the right function. The word “largest” points to Circus Maximus in Rome, even though this was also an imperial racetrack.",
+        "source": "https://www.thebyzantinelegacy.com/hippodrome",
+        "credit": "The Byzantine Legacy"
+    },
+    "Circus Maximus": {
+        "intro": "Circus Maximus was the largest circus in the Roman world. It occupied the long valley between the Palatine and Aventine hills in Rome, Italy.",
+        "identify": "Chariots left the carceres (starting gates) and raced along one side of the spina (central divider). At each end, drivers rounded the metae (turning posts) to enter the opposite straight.",
+        "look": "The cavea was the tiered seating along the sides and around the curved end. At about 600 m long, the venue could hold an estimated 150,000 spectators. Capacity estimates vary by period.",
+        "reason": "Two choices hosted chariot races. The superlative “largest” identifies Circus Maximus. The long valley provided space for both the circuit and extensive banks of seats.",
+        "source": "https://www.turismoroma.it/en/places/circus-maximus",
+        "credit": "Turismo Roma"
+    },
+    "Olympia Stadium": {
+        "intro": "The stadium at Olympia in Greece hosted footraces at the ancient Olympic Games. A separate hippodrome at Olympia held the horse and chariot races.",
+        "identify": "In the stadion sprint, runners covered one straight length of about 192 m. Stone strips marked the ends of the course, and spectators watched from sloping earth banks.",
+        "look": "Both venues needed long, open ground. Trace the athlete’s route to tell them apart. A sprinter ran directly to the far line. A chariot team needed room to turn and race back.",
+        "reason": "The choice names Olympia’s footrace stadium. Even the nearby hippodrome belonged to a Greek sanctuary, while the question asks for the largest Roman circus.",
+        "source": "https://www.olympia-greece.org/stadium1.html",
+        "credit": "Ancient Olympia"
+    },
+    "Colosseum": {
+        "intro": "The Colosseum in Rome, Italy, is the Flavian Amphitheatre. Spectators surrounded a sand-covered arena for gladiatorial contests and staged hunts.",
+        "identify": "The oval seating brought spectators close to the action in the center. Radial aisles divided the seats into wedges, and corridors beneath the tiers helped people reach their sections.",
+        "look": "The hypogeum was the network of passages and chambers below the arena floor. Lifts brought animals and scenery up into view. The exposed passages you see today were once hidden under the floor.",
+        "reason": "The Colosseum is in Rome and held large crowds, but it was an amphitheater. A circus needed long straights and a central divider for racing laps.",
+        "source": "https://colosseo.it/en/area/the-colosseum/",
+        "credit": "Parco archeologico del Colosseo"
+    }
+};
+  const raceIntro='<p class="study-guide"><b>What is a hippodrome?</b> A long, open-air track for horse and chariot races. The Romans called their version a <b>circus</b>.</p>';
+  function venuePlan(term,compact){
+    const circus=term==='Circus Maximus'||term==='Circus',east=term==='Hippodrome of Constantinople';
+    const ink='#143e3b',sand='#f8e5be',tier='#accec1',gold='#efac4c',red='#ac441e';
+    const tag=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="23" font-weight="700" fill="${ink}" stroke="none">${t}</text>`;
+    const point=(x,y,tx,ty)=>`<path d="M${x} ${y}L${tx} ${ty}" fill="none" stroke="${red}" stroke-width="2.5"/><circle cx="${tx}" cy="${ty}" r="4.5" fill="${red}" stroke="white"/>`;
+    const row=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+    let plan,notes,caption;
+    if(circus||east){
+      const rim=(r,fill)=>`<path d="M38 ${145-r}H425a${r} ${r} 0 0 1 0 ${2*r}H38Q16 145 38 ${145-r}Z" fill="${fill}"/>`;
+      plan=rim(83,tier)+rim(74,'none')+rim(65,'none')+rim(55,sand)+
+        row(12,i=>`<rect x="${30+Math.pow(i-5.5,2)*.23}" y="${91+i*9}" width="22" height="8" fill="${gold}"/>`)+
+        `<path d="M138 112H420a33 33 0 0 1 0 66H138a33 33 0 0 1 0-66Z" fill="none" stroke="#23796b" stroke-width="4" stroke-dasharray="9 7"/>
+        <path d="M294 102L274 112L294 122ZM274 168L294 178L274 188Z" fill="#166555" stroke="none"/>
+        <rect x="134" y="136" width="284" height="18" rx="8" fill="${gold}"/>`+
+        [134,418].map(x=>row(3,i=>`<circle cx="${x}" cy="${138+i*7}" r="3.5" fill="${red}" stroke="none"/>`)).join('');
+      if(east)plan+=`<rect x="176" y="57" width="64" height="36" fill="${gold}"/>`+
+        [202,262,322].map(x=>`<rect x="${x-7}" y="138" width="14" height="14" fill="${ink}"/>`).join('');
+      notes=east?tag(140,34,'Imperial box')+point(165,42,206,73)+tag(402,34,'Curved end')+point(450,42,488,101)+tag(136,273,'Starting gates')+point(97,250,43,177)+tag(378,273,'Monuments on spina')+point(355,249,322,145):
+        tag(90,34,'Carceres')+point(75,42,44,111)+tag(377,34,'Cavea')+point(377,43,377,77)+tag(159,273,'Spina')+point(159,249,222,145)+tag(430,273,'Metae')+point(430,249,418,145);
+      caption=east?'The emperor watched from the imperial box. Monuments lined the divider between the two runs.':'Follow the arrows around the central divider. The tight turns at both ends brought the teams close together.';
+    }else if(term==='Olympia Stadium'){
+      plan=`<path d="M20 55H530L504 102H46ZM20 235H530L504 188H46Z" fill="${tier}"/>
+        <rect x="46" y="102" width="458" height="86" fill="${sand}"/>
+        <path d="M82 103V187M468 103V187" stroke-width="7"/>
+        <path d="M110 145H435" stroke="#166555" stroke-width="5"/><path d="M440 145L415 132V158Z" stroke="none" fill="#166555"/>`+
+        row(18,i=>`<path d="M${52+i*26} 63l${(9-i)*.9} 29M${52+i*26} 227l${(9-i)*.9} -29" stroke="#618f81"/>`);
+      notes=tag(275,32,'Earthen spectator banks')+point(275,39,275,76)+tag(275,177,'Straight sprint')+tag(85,272,'Start')+point(85,249,82,182)+tag(462,272,'Finish')+point(462,249,468,182);
+      caption='A single stadion race ran straight between two stone lines. The banks gave spectators a view along the course.';
+    }else if(term==='Colosseum'){
+      const ring=(rx,ry,f)=>`<ellipse cx="275" cy="145" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+      plan=ring(183,117,tier)+row(32,i=>{const a=i*Math.PI/16;return `<path d="M275 145L${275+183*Math.cos(a)} ${145+117*Math.sin(a)}" stroke="#618f81"/>`})+
+        ring(162,103,'none')+ring(140,88,'none')+ring(116,74,'none')+ring(92,57,sand);
+      notes=tag(275,153,'Arena')+tag(90,34,'Seating')+point(93,42,161,86)+tag(417,275,'Radial aisles')+point(410,251,393,220);
+      caption='The seating wraps all the way around the arena. Aisles divide the tiers into wedge-shaped sections.';
+    }else return null;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="550" height="${compact?245:290}" viewBox="0 ${compact?22:0} 550 ${compact?245:290}" font-family="Arial,sans-serif" stroke="${ink}" stroke-width="1.8"><rect width="550" height="290" fill="#faf9f3" stroke="none"/>${plan}${compact?'':notes}</svg>`;
+    return {svg,caption:caption+' Schematic plan, not to scale.',src:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+  }
   function studyPlate(term,compact=false){
     const ink='#263f3b',leaf='#79b298',dark='#34826f',light='#c2ddba',stone='#e6dfd1',edge='#b8b09f',gold='#efb45e',paper='#faf9f3';
     const group=(transform,body)=>`<g transform="${transform}">${body}</g>`;
@@ -793,7 +866,7 @@ const showRefresherQuiz=(()=>{
         feature(246,69,'Wall','Solid masonry');feature(many?255:202,155,'Windows',large?'Large openings':'Small openings');
         caption='Compare the number of openings and their size relative to the same wall area.';break;
       }
-          default:return null;
+      default:return venuePlan(term,compact);
     }
     const callouts=keys.map(([x,y,name,detail],i)=>{
       const cy=53+i*91;
@@ -824,6 +897,15 @@ const showRefresherQuiz=(()=>{
     if(thumbs.length&&thumbs.every(Boolean)){
       compare='<h3>Compare the shapes</h3><div class="shape-links">'+options.map(([name],j)=>`<a href="${noteHref(n,j)}" ${j===index?'aria-current="page"':''}><img loading="lazy" alt="" src="${thumbs[j].src}"><span>${letters[j]}. ${esc(name)}</span></a>`).join('')+'</div>';
     }
+    const venue=(n===102||n===112)?venueNotes[label]:null;
+    if(venue){
+      const intro=n===102||label==='Circus Maximus'?raceIntro:'';
+      const verdict=n===102?'<p class="study-guide"><b>'+(index===1?'Why B fits':'Why '+letters[index]+' falls short')+'</b> · '+esc(venue.reason)+'</p>':'';
+      const heading={'Hippodrome of Constantinople':'What survives in Istanbul','Circus Maximus':'Where the crowd sat','Olympia Stadium':'Two venues at Olympia','Colosseum':'Beneath the arena'}[label];
+      const source='<p><a href="'+venue.source+'" target="_blank" rel="noopener">'+esc(venue.credit)+' ↗</a></p>';
+      return {venue,primary:intro,secondary:verdict+plateHtml+'<h3>Read the plan</h3><p>'+esc(venue.identify)+'</p><h3>'+esc(heading)+'</h3><p>'+esc(venue.look)+'</p>'+photo+source+compare};
+    }
+    if(label==='Circus')return {primary:raceIntro+plateHtml,secondary:photo};
     return {primary:plateHtml||photo,secondary:compare+example+(plateHtml?photo:''),motif};
   }
   function fullLesson(host,n,index,label){
@@ -833,6 +915,7 @@ const showRefresherQuiz=(()=>{
     let ids=groups.filter(([p])=>p.test(series)).map(x=>x[1]);
     if(/Eastern Roman|Byzantine Empire/.test(series))ids=ids.filter(x=>x!==6);
     if(n===88)ids=index===0?[4]:[5,6];
+    if(n===102)ids=[[9,5,6],[6,5],[5,6],[6]][index];
     if(label==='Colonnettes')ids=[12,11];
     if(label==='Rococo')ids=[13];
     if(label==='Rock-cut'||label==='Rock-hewn')ids=[4];
@@ -852,6 +935,9 @@ const showRefresherQuiz=(()=>{
         const group=t=>chapters.indexOf(t.group||t.era);
         const rank=t=>{
           const title=norm(t.sourceAnswer||t.title);
+          if(n===102&&title==='hippodrome')return index===2?3:5;
+          if(n===102&&index===2&&title==='stadium stadion')return 5;
+          if((n===102||label==='Circus Maximus'||label==='Circus')&&title==='roman circus')return index===3&&n===102?1:5;
           if(key.length<3)return 0;
           if(title===key)return 4;
           const contains=v=>(' '+v+' ').includes(' '+key+' ');
@@ -902,6 +988,10 @@ const showRefresherQuiz=(()=>{
       return '<mark class="rq-term">'+esc(line.slice(0,cut))+'</mark>'+esc(line.slice(cut));
     }
     const [label,why]=opts[j];
+    if(n===102&&done&&venueNotes[label]){
+      const v=venueNotes[label];
+      return '<div class="rq-explainer"><div>'+heritage(n,j)+lead(v.intro)+'<p>'+esc(v.reason)+'</p></div>'+picture(label,n)+'</div>';
+    }
     const fact=extraStudy[label]||details[label];
     const more=fact&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?' '+sentence(fact):'';
     const compare=done&&right>=0&&j!==right&&n!==327?'<div class="rq-compare"><b>'+(graded?'Key distinction':'Suggested match')+' · '+esc(opts[right][0])+'</b><br>'+sentence(opts[right][1])+'</div>':'';
@@ -1069,7 +1159,7 @@ const showRefresherQuiz=(()=>{
       if(route[1]==='hoa-study'){
         const [label,definition]=options[index]||[item[1],item[5]];
         const art=noteArt(n,index,label,options);
-        const body=art.motif?.[0]||definition;
+        const body=art.venue?.intro||art.motif?.[0]||definition;
         const tip=tips.find(([a,b])=>n>=a&&n<=b);
         const link=(id,j,title)=>'<a href="'+noteHref(id,j)+'">'+esc(title)+'</a>';
         const related=[];
@@ -1100,11 +1190,11 @@ const showRefresherQuiz=(()=>{
           (label==="Pyramid"&&n>75?[]:lessons[label]||[]).map(line=>{const [title,copy]=line.split('|');return '<h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'}).join('')+
           (['Rock-hewn','Rock-cut'].includes(label)?'<a class="note-jump" href="https://egymonuments.gov.eg/monuments/the-tomb-of-khnumhotep-ii/" target="_blank" rel="noopener">Explore Khnumhotep II’s tomb · Egyptian Ministry of Tourism and Antiquities ↗</a>':'')+
           (extraStudy[label]?'<p>'+esc(extraStudy[label])+'</p>':'')+
-          (!art.motif&&details[label]&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?'<p>'+sentence(details[label])+'</p>':'')+
-          (item[6]?'<h3>Question '+n+' explained</h3><p>'+esc(item[6])+'</p>':'')+
-          (tip&&n!==88?'<h3>'+esc(tip[2])+'</h3><p>'+esc(tip[3])+'</p>':'')+
+          (!art.venue&&!art.motif&&details[label]&&!(n>6&&['Court','Passage','Gallery','Portal','Wedge'].includes(label))&&!(n>75&&label==='Pyramid')?'<p>'+sentence(details[label])+'</p>':'')+
+          (item[6]&&n!==102?'<h3>Question '+n+' explained</h3><p>'+esc(item[6])+'</p>':'')+
+          (tip&&n!==88&&n!==102?'<h3>'+esc(tip[2])+'</h3><p>'+esc(tip[3])+'</p>':'')+
           matches.map(t=>'<details><summary>From the study guide</summary><p style="white-space:pre-wrap">'+esc(t)+'</p></details>').join('')+
-          (options.length>1?'<h3>Compare choices</h3>'+options.map(([title,copy],j)=>j===index?'':'<details><summary>'+esc(title)+'</summary><p>'+sentence(copy)+'</p></details>').join(''):'')+
+          (options.length>1?'<h3>Compare choices</h3>'+options.map(([title,copy],j)=>j===index?'':'<details><summary>'+esc(title)+'</summary><p>'+sentence(n===102&&venueNotes[title]?venueNotes[title].intro+' '+venueNotes[title].reason:copy)+'</p></details>').join(''):'')+
           '<section class="chapter-reader"></section>'+
           (n===5?'<a class="note-jump" href="#refresher-hoa-5">View location photos</a>':'')+
           (related.length?'<h3>Related items</h3><div class="study-links">'+related.join('')+'</div>':'')+'</article>'+
