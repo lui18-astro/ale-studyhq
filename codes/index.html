@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132830"><title>Codes &amp; SPP · ALE StudyHQ</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#132830;background:#f1f4f2;--dark:#132830;--muted:#50696b;--green:#126c62;--lime:#c7ef71;--edge:#d5e1de}
+body,h1,h2,h3,p{margin:0}body{padding-bottom:54px}a,button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button,a,input,select{border-radius:11px}button,a,select{cursor:pointer}a{text-decoration:none}
+button,input,select{padding:10px 13px;border:1px solid var(--edge);background:white;min-height:44px;max-width:100%}button{font-weight:650}button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:var(--green);box-shadow:0 2px 7px #10262512}
+:focus-visible{outline:3px solid #d68b19;outline-offset:2px}
+.wrap{width:min(1080px,94%);margin:auto}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.apart{justify-content:space-between}.grow{flex:1;min-width:0}
+header{background:var(--dark);color:white;position:sticky;top:0;z-index:4;padding:11px 0}
+header a{font-weight:750;font-size:18px;letter-spacing:-.5px;padding:7px 0}header a span{font-weight:500;color:var(--lime)}
+header button{color:white;border-color:#ffffff40;background:#ffffff0b;font-size:14px;min-height:40px}
+main{padding-top:20px}h1{letter-spacing:-1px;font-size:clamp(25px,4.6vw,36px);line-height:1.13}h2{font-size:22px;letter-spacing:-.5px;line-height:1.25}
+h3{font-size:17px}small,.small,summary{font-size:14px;color:var(--muted)}.over{font-size:12px;letter-spacing:1px;font-weight:800;text-transform:uppercase;color:var(--green)}
+.panel,.subject{background:white;border:1px solid var(--edge);border-radius:18px;padding:20px;box-shadow:0 4px 14px #14303006;overflow-wrap:anywhere}
+.hero{background:var(--dark);color:white;padding:clamp(20px,4vw,34px);border:0}
+.hero .over{color:var(--lime)}.hero h1{margin:6px 0 10px}.hero p{color:#ccdddc;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,296px),1fr));gap:14px;margin-top:17px}
+.subject{display:flex;flex-direction:column;gap:14px}.subject h2{font-size:21px;margin-top:4px}.subject .row:last-child{margin-top:auto}
+.no{font-weight:800;color:var(--green);font-size:13px;letter-spacing:.09em}
+.primary,.on{background:var(--green);color:white;border-color:transparent}.lime{color:var(--dark);background:var(--lime);border:0}
+.spaced{margin-top:16px}.stack>*+*{margin-top:13px}.ink{color:var(--green)}.toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.6fr);gap:10px}
+label{display:block;color:var(--muted);font-size:13px;font-weight:650;min-width:0}
+label input,label select{width:100%;display:block;margin-top:4px;color:var(--dark);font-size:16px;font-weight:400}
+.picker{width:min(100%,450px);background:transparent;border-color:#b7ccca;font-weight:750;font-size:17px}
+.bar{background:#e0eae7;height:6px;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.note,.answer,.prompt,.opt,.source{white-space:pre-line;overflow-wrap:anywhere}.note{font-size:17px;line-height:1.65}
+.tag{padding:4px 9px;border-radius:7px;font-size:13px;font-weight:750;background:#e4f3ef;color:#116256}
+.answer{background:#f1f7f5;border-left:4px solid var(--green);padding:12px 15px;border-radius:6px}
+.answer.old{border-color:#a69578;background:#f7f4ef}.answer b{display:block;margin-bottom:5px;font-size:13px;color:#425957}
+.mark{color:var(--c);background:color-mix(in srgb,var(--c) 13%,white);border-radius:3px}
+.heading{font-size:16px;border-radius:9px;padding:11px 14px;overflow-wrap:anywhere}
+.narrow{max-width:800px;margin-inline:auto}.optrow{display:flex;gap:7px;align-items:stretch;margin-top:11px}
+.opt{padding:14px;flex:1;display:flex;gap:12px;text-align:left;align-items:baseline;min-width:0;font-weight:500;line-height:1.5}
+.opt b{font-weight:800;color:var(--green)}.cut{width:45px;padding:0;color:var(--muted);font-size:20px}
+.strike{text-decoration:line-through}.opt.right,.right{color:#075b3e;background:#e1f5e8;border-color:#88c9a5;opacity:1}
+.opt.wrong,.wrong{color:#932f36;background:#fff0ee;border-color:#e79d94;opacity:1}
+.opt:disabled:not(.right,.wrong){opacity:.73}.prompt{font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.55;letter-spacing:0}
+summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--green)}details .source{font-size:15px;margin:6px 0 15px}
+#status{color:#983630}footer{margin-top:30px!important;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:740px){.toolbar{grid-template-columns:1fr 1fr}.toolbar label:nth-child(-n+2){grid-column:1/-1}.panel,.subject{padding:15px}.grid{gap:10px}.opt{padding:12px;gap:8px}.row{gap:7px}main{padding-top:13px}.picker{width:100%}header a{font-size:16px}.subject{gap:10px}.subject h2{font-size:20px}.note{font-size:16px}}
+</style></head>
+<body><header><div class="wrap row apart"><a href="../">‹ ALE <span>StudyHQ</span></a><button data-act="all">All 11 subjects</button></div></header>
+<div class="wrap" id="status" role="status"></div>
+<main id="app" class="wrap"><p>Opening Codes &amp; SPP…</p></main>
+<footer class="wrap">Based on Ar. Luna’s ALE Building Codes / SPP · Batch 4<br>Answers follow the reviewer. Check current official texts for practice.</footer>
+<script src="app.js"></script></body></html>
