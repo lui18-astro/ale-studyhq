@@ -235,7 +235,7 @@ nav.study-links{position:static;box-shadow:none}
 #app .chips.all-subjects .chip{display:inline-flex;align-items:center;justify-content:center;white-space:normal;min-height:40px;line-height:1.2;padding:9px 12px;font-size:14px}
 .subject-link{color:inherit;text-decoration:none}.batch-shortcut{display:block;padding:12px 14px;margin:0 0 16px;background:#dff0e9;color:#095f56;font-weight:750;border-radius:12px;text-decoration:none}
 @media(max-width:540px){#app .chips.all-subjects .chip{padding:8px;font-size:13px}}
-</style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
+</style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style><style>#app .choice .expl{display:block;line-height:1.52;font-size:15px;text-decoration:none;margin-top:8px;color:#27474a;white-space:pre-line}#app .option-source{display:block;font-size:13px;color:#11665d;margin-bottom:4px}#app .choice-row.eliminated .choice:has(.expl){opacity:1;text-decoration:none}#app .choice-row.eliminated .expl{opacity:1;text-decoration:none}</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
 .cmp-table>div:nth-child(odd){background:#f0f8f5}
@@ -246,7 +246,7 @@ nav.study-links{position:static;box-shadow:none}
 .cmp-bp{background:#ebdfff;color:#54278a}
 .cmp-table b{color:#116a60;font-size:13px}
 #app .chips:has([data-action=quizSubject]){display:flex;flex-wrap:wrap;margin:0 0 16px}
-</style><script src="comparative-quiz.js?v=2"></script><script src="fire-scenarios-set3.js?v=20261220d"></script><script src="hoa-worksheet-quiz.js?v=20261220e"></script><script>'use strict';
+</style><script defer src="choice-bank.js?v=c1"></script><script src="comparative-quiz.js?v=2"></script><script src="fire-scenarios-set3.js?v=20261220d"></script><script src="hoa-worksheet-quiz.js?v=20261220e"></script><script>'use strict';
 const $=id=>document.getElementById(id),root=$('app'),nav=$('nav'),KEY='ale-studyhq-v1',ERAS=['All','Ancient','Medieval','Renaissance','Revival','Modern','Contemporary','Asian','Philippine'];
 let catalog,subject,topics=[],byId={},bank=[],affinity=new Map(),quizPrefs=null,era='All',filter='',view='home',detailId=null,origin='timeline',tableMode=false,flash=null,flashMode='clue',flashEra='All';
 const fresh=()=>({schema:1,subject:'hoa',session:null,history:{},completed:{},bookmarks:{},flash:{},results:[],quizPrefs:{}});
@@ -1776,7 +1776,30 @@ function greenQuestionOptions(q,difficulty){
  }
  return greenMixOptions(q,[]);
 }
-function questionOptions(q,difficulty){if(isComparison())return comparison.options(q,difficulty);if(subject.id==='hoa'&&q.hoaWorksheet)return hoaIndividualOptions(q,difficulty,shuffle);if(subject.id==='green')return greenQuestionOptions(q,difficulty);if(subject.id==='fire'){if(q.format==='situational'&&q.caseOptions)return fireCuratedQuestionOptions(q,difficulty);return fireQuizOptions(q,difficulty);}let ranked=shuffle(q.others).map(o=>({o,s:matchScore(q,o)})).sort((a,b)=>a.s-b.s);
+function questionOptions(q,difficulty){
+ const local=sameSubjectOptions(q,difficulty),right=local.find(o=>o.correct);
+ const index={fire:3,green:4,comparative:5,hoa:11,toa:12}[subject.id];
+ if(index==null||!right||typeof ALEChoices==='undefined')return local;
+ const mixed=ALEChoices.mix(index,right.label,q.prompt,local);
+ const item=byId[q.topic],type=ALEChoices.classify(right.label)[0];
+ const shaped=[right,...mixed].map(o=>{
+  if(o.i!=null)return {label:o.label,correct:false,why:ALEChoices.gloss(o.i,o.label)||o.description,ref:ALEChoices.source(o.i,o.src)};
+  let why=o.why||'';
+  if(!q.caseOptions&&ALEChoices.gloss(index,o.label))why=ALEChoices.gloss(index,o.label);
+  const isDate=['date','paired','year'].includes(type);
+  if(isDate&&o.correct&&index!==5)why=ALEChoices.lookup(index,o.label)||why;
+  const synthetic=/practice (distractor|value|option)|not the worksheet requirement|generated (value|alternative)|numerical distractor/i.test(why);
+  if(!why||synthetic){
+   const what=ALEChoices.brief(item?.sourcePrompt||item?.clue||q.prompt,145);
+   why=o.correct?what:'Practice alternative for '+what+' The reviewer gives '+right.label+'.'
+  }
+  const ref=subject.short+(o.correct&&item?.number!=null?' · Item '+item.number:'');
+  return {...o,why,ref}
+ });
+ return shuffle(shaped)
+}
+
+function sameSubjectOptions(q,difficulty){if(isComparison())return comparison.options(q,difficulty);if(subject.id==='hoa'&&q.hoaWorksheet)return hoaIndividualOptions(q,difficulty,shuffle);if(subject.id==='green')return greenQuestionOptions(q,difficulty);if(subject.id==='fire'){if(q.format==='situational'&&q.caseOptions)return fireCuratedQuestionOptions(q,difficulty);return fireQuizOptions(q,difficulty);}let ranked=shuffle(q.others).map(o=>({o,s:matchScore(q,o)})).sort((a,b)=>a.s-b.s);
  // Distinct periods for easy; closer historical periods and features for hard; medium spans both.
  const pick=(arr,n)=>shuffle(arr).slice(0,n).map(x=>x.o);
  const span=Math.min(ranked.length,Math.max(3,Math.ceil(ranked.length*.16)));
@@ -1802,7 +1825,7 @@ function quizPage(){
  '<div class="elimination-guide"><strong>Elimination</strong><span>'+removed.length+' / 2 used</span><small>'+(answered?'Question locked.':removed.length===2?'Choose one of the two remaining answers.':'Tap × beside a choice to remove it, or tap an answer to submit. Eliminating the correct answer counts as wrong.')+'</small></div>'+
  '<div class="stack">'+q.options.map((o,i)=>{
   const cut=removed.includes(i),cls=answered?(o.correct?'correct':a===i?'wrong':''):'';
-  return '<div class="choice-row '+(cut?'eliminated':'')+'"><button class="choice '+cls+'" data-action="answer" data-value="'+i+'" '+(answered||cut?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choice-content"><span class="option-label">'+quizText(o.label)+'</span>'+(cut?'<span class="removed-label">'+(o.correct?'Correct answer eliminated':'Eliminated')+'</span>':'')+((answered||cut)?'<span class="expl">'+quizText(o.why)+'</span>':'')+'</div>'+(answered&&o.correct?'<span aria-label="Correct answer">✓</span>':'')+'</button><button class="eliminate-control" data-action="eliminate" data-value="'+i+'" aria-label="Eliminate choice '+String.fromCharCode(65+i)+'" '+(answered||cut||removed.length>=2?'disabled':'')+'><span aria-hidden="true">'+(cut?'✓':'×')+'</span><small>'+(cut?'Removed':'Eliminate')+'</small></button></div>'
+  return '<div class="choice-row '+(cut?'eliminated':'')+'"><button class="choice '+cls+'" data-action="answer" data-value="'+i+'" '+(answered||cut?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choice-content"><span class="option-label">'+quizText(o.label)+'</span>'+(cut?'<span class="removed-label">'+(o.correct?'Correct answer eliminated':'Eliminated')+'</span>':'')+((answered||cut)?'<span class="expl"><b class="option-source">'+esc(o.ref||subject.short)+'</b>'+quizText(o.why||byId[q.topic]?.clue||q.prompt)+'</span>':'')+'</div>'+(answered&&o.correct?'<span aria-label="Correct answer">✓</span>':'')+'</button><button class="eliminate-control" data-action="eliminate" data-value="'+i+'" aria-label="Eliminate choice '+String.fromCharCode(65+i)+'" '+(answered||cut||removed.length>=2?'disabled':'')+'><span aria-hidden="true">'+(cut?'✓':'×')+'</span><small>'+(cut?'Removed':'Eliminate')+'</small></button></div>'
  }).join('')+'</div>'+
  (answered?'<div class="feedback '+(ok?'':'wrong')+'"><b>'+(badElimination?'Not quite. You eliminated the correct answer.':ok?'Correct!':'Not quite.')+'</b><p class="feedback-explanation">'+quizText(q.options.find(o=>o.correct).why)+'</p>'+(isComparison()?comparison.table(byId[q.topic]):subject.id==='green'&&byId[q.topic]?'<div class="meta">Original worksheet reference</div><p style="white-space:pre-wrap">'+esc(byId[q.topic].sourcePrompt)+'</p><p><b>Answer:</b> '+esc(byId[q.topic].answer)+'</p>':'')+'</div><button class="primary full" data-action="nextQuestion">'+(s.index===n-1?'See results':'Next question')+'</button>':'')
 }

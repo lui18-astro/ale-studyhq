@@ -159,12 +159,47 @@ function start(keys){
 }
 function currentRun(){return mode==='practice'?activeGroup().run:prefs.run}
 function scoreText(r){return r.right+'/'+r.keys.length+' ('+Math.round(100*r.right/r.keys.length)+'%)'}
+// Keep original local question keys for grading. New distractors are snapshots
+// on the attempt so a reload or a bank update cannot change an open question.
 function setChoices(r){
- const k=r.keys[r.pos],q=data.qs[k];
+ const k=r.keys[r.pos],q=data.qs[k],t=data.notes[q[0]];
  const [first,...others]=q[4];
- r.opts=shuffled([k,first,...shuffled(others).slice(0,2)]);
+ const locals=[k,first,...shuffled(others)].map(x=>({label:data.qs[x][3],correct:x===k,x}));
+ const picked=ALEChoices.mix(id,q[3],q[2]||t.p[0],locals);
+ r.foreign=[];
+ r.opts=shuffled([k,...picked.map(o=>{
+  if(o.x!==undefined)return o.x;
+  return -r.foreign.push({label:o.label,why:ALEChoices.gloss(o.i,o.label)||o.description,ref:ALEChoices.source(o.i,o.src)})
+ })]);
  r.cut=[];r.pick=null;r.eliminated=false;
+}
+function choiceLabel(r,x){return x<0?r.foreign[-x-1].label:data.qs[x][3]}
+function describeChoice(r,x){
+ if(x<0)return r.foreign[-x-1];
+ const [idx,tag,prompt,label]=data.qs[x],t=data.notes[idx];
+ const kind=ALEChoices.classify(label)[0];
+ const clue=(prompt||t.p[0]).trim(),ctx=t.ctx.split(' › ').at(-1);
+ const ref=[ALEChoices.source(id,t.n!==''?'Item '+t.n:'Row '+t.j),t.law,tag].filter(Boolean).join(' · ');
+ let why=ALEChoices.gloss(id,label);
+ if(why&&/payment|billing|fees|compensation|expenses/i.test(ctx))why=ALEChoices.brief(clue,150)+' · '+why;
+ if(['date','paired','year'].includes(kind))why=ALEChoices.lookup(id,label);
+ if(!why&&id===8&&prompt)why=ctx+' — '+tag+' applies to '+prompt.replace(' · ',' in the bracket ')+'.'+(label.includes('excess')?' Add the base fee to the percentage of the excess above the lower limit.':'');
+ if(!why&&id===1&&prompt)why=tag+' — '+prompt+'. This property helps distinguish the tactile block types.';
+ if(!why&&id===5)why=ctx+' — '+tag+' lists this value for '+clue+'.';
+ if(!why&&id===10&&/^Div\./i.test(label))why='This specification division covers '+clue.replace(/^includes?\s+/i,'');
+ if(!why&&t.extra?.some(([n])=>n==='Previous IRR'))why='Amended IRR · '+clue+'. '+t.extra.find(([n])=>n==='Previous IRR')[1][0].replace(/^OLD:\s*/i,'Earlier rule — ');
+ if(!why){
+  const prefix=ctx&&ctx!=='Overview'&&clue.length<120&&!clue.toLowerCase().includes(ctx.toLowerCase())?ctx+' — ':'';
+  const text=clue.replace(/_{2,}/g,' '+label+' ').replace(/^[-•]\s*/,'');
+  why=prefix+(kind&&typeof ALEChoices.classify(label)[1]==='number'&&text.length<100?'Applies to '+text.replace(/^Minimum /,'the minimum ').replace(/^Maximum /,'the maximum '):text);
  }
+ return {label,ref,why:ALEChoices.brief(why,275)}
+}
+function choiceNote(r,x){
+ const {why,ref}=describeChoice(r,x);
+ return `<div class="choice-note"><b>${esc(ref)}</b><div>${esc(why)}</div></div>`
+}
+
 function prepare(){
  setChoices(currentRun());save();
  if(mode==='run'||mode==='practice')quizPage();else go(id+'/run')
@@ -182,7 +217,7 @@ function respond(x,cut){
  if(x===k&&!cut){r.right++;delete prefs.miss[k]}
  else{r.errors.push(k);prefs.miss[k]=true}
  save();quizPage(false);
- $('feedback').scrollIntoView({block:'nearest'})
+ $('verdict').scrollIntoView({block:'start'})
 }
 function advance(){
  const r=currentRun();if(r.done||r.pick===null)return;
@@ -201,17 +236,18 @@ function quizPage(scroll=true){
  s+=`<article class="panel spaced stack"><div class="row apart"><b>Question ${r.pos+1} / ${total}</b><small>${r.right} correct</small></div><div class="bar"><i style="width:${(r.pos+Number(done))*100/total}%"></i></div>
  <div class="row">${line(t)}${q[1]?'<span class="tag">'+esc(q[1])+'</span>':''}</div>
  <p class="small">${esc(t.ctx)}</p><h2 class="prompt">${esc(q[2]||t.p[0])}</h2>
+ ${done?`<div id="verdict" role="status" class="panel ${r.eliminated||r.pick!==k?'wrong':'right'}"><b>${r.eliminated?'You eliminated the correct choice.':r.pick===k?'Correct':'Incorrect'} · Answer ${'ABCD'[r.opts.indexOf(k)]}</b><p class="small">Review each option below.</p></div>`:''}
  <div>${r.opts.map((x,j)=>{
  const removed=r.cut.includes(x),state=done?(x===k?'right':x===r.pick?'wrong':''):removed?'strike':'';
- return `<div class="optrow">${button('answer','<b>'+'ABCD'[j]+'</b><span>'+esc(data.qs[x][3])+'</span>','opt '+state,x,done||removed)}${done?'':`<button class="cut" aria-label="${removed?'Restore':'Eliminate'} ${'ABCD'[j]}" data-act="cut" data-v="${x}" ${r.cut.length>=2&&!removed?'disabled':''}>${removed?'↶':'×'}</button>`}</div>`
+ const status=x===k?'Correct answer':x===r.pick?'Your choice':removed?'Eliminated':'';
+ const title='<b>'+'ABCD'[j]+'</b><span>'+esc(choiceLabel(r,x))+'</span>';
+ if(done)return `<section class="review-option ${state}"><div class="opt">${title}</div>${status?'<div class="review-status">'+status+'</div>':''}${choiceNote(r,x)}</section>`;
+ return `<div class="optrow">${button('answer',title,'opt '+state,x,removed)}<button class="cut" aria-label="${removed?'Restore':'Eliminate'} ${'ABCD'[j]}" data-act="cut" data-v="${x}" ${r.cut.length>=2&&!removed?'disabled':''}>${removed?'↶':'×'}</button></div>${removed?choiceNote(r,x):''}`
  }).join('')}</div>
- ${done?`<div id="feedback" class="stack"><div class="panel ${r.pick===k&&!r.eliminated?'right':'wrong'}"><b>${r.eliminated?'You eliminated the correct choice.':r.pick===k?'Correct':'Incorrect'}</b><p class="source">Answer ${'ABCD'[r.opts.indexOf(k)]} · ${esc(q[3])}</p></div>
+ ${done?`<div id="feedback" class="stack">
  <div class="row">${button('advance',r.pos+1===total?'View score':'Next question →','primary grow')}</div>
  <details><summary>Study notes · Row ${t.j}</summary>${noteContent(t)}</details>
- <details><summary>What the other choices refer to</summary>${r.opts.map((x,j)=>{
- if(x===k)return '';const [idx,tag,p,a]=data.qs[x],n=data.notes[idx];
- return `<div class="source"><strong>${'ABCD'[j]} · ${esc(a)}</strong><br><small>${item(n)} · ${esc([n.ctx,n.law,tag].filter(Boolean).join(' › '))}</small><br>${esc(p||n.p[0])}</div>`
- }).join('')}</details></div>`:`<small>× Eliminate up to two choices. Selecting or eliminating an answer is saved automatically.</small>`}</article>`
+</div>`:`<small>× Eliminate up to two choices. Selecting or eliminating an answer is saved automatically.</small>`}</article>`
  }
  app.innerHTML='<div class="narrow">'+s+'</div>';
 }
