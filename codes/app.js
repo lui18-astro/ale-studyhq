@@ -21,22 +21,25 @@ function topPage(){window.scrollTo(0,0)}
 function go(path){if(location.hash==='#'+path)route();else location.hash=path}
 function landing(){
  const count=k=>subjects.reduce((a,b)=>a+b[k],0).toLocaleString('en-US');
+ const byBatch=location.hash==='#batches';
  const quiz=new URLSearchParams(location.search).get('mode')==='quiz';
  app.innerHTML=`<div class="hero panel"><div class="over">Architecture licensure review</div>
- <h1>Codes &amp; SPP${quiz?' quizzes':''}</h1><p>${count(2)} study entries · ${count(3)} practice questions</p></div>
+ <h1>Codes &amp; SPP${byBatch?' · Batch quizzes':quiz?' quizzes':''}</h1><p>${count(2)} study entries · ${count(3)} practice questions</p>${byBatch?'<p>Choose Batches under any subject to set your own pace.</p>':''}</div>
  <div class="grid">${subjects.map(([label,title,n,q],i)=>{
  const s=read(i),seen=Object.keys(s.seen).length,run=s.run;
  return `<article class="subject"><div><div class="row apart"><span class="no">${String(i+1).padStart(2,'0')}</span><small>${n} entries · ${q} questions</small></div><h2>${esc(label)}</h2><p class="small">${esc(title)}</p></div>
  <div><div class="bar"><i style="width:${seen/n*100}%"></i></div><small>${seen} reviewed${s.last?' · Last score '+s.last:''}</small></div>
  <div class="row">${button('study','Study','grow '+(!quiz?'primary':''),i)}${button('quiz','Quiz','grow '+(quiz?'primary':''),i)}
- ${run?button('resume',run.done?'Results':'Resume','lime',i):''}</div></article>`}).join('')}</div>`;
+ ${button('batches','Batches','grow lime',i)}</div>
+ ${s.plan?'<small>'+planProgress(s.plan)+'</small>':''}
+ ${run?button('resume',run.done?'Quiz results':'Resume quiz','wide',i):''}</article>`}).join('')}</div>`;
 }
 async function route(){
  const turn=++loadId;topPage();
  try{
  subjects=await fetchData('list');
  if(turn!==loadId)return;
- const [,idx,view]=location.hash.match(/^#(\d+)\/(study|quiz|run)$/)||[];
+ const [,idx,view,num]=location.hash.match(/^#(\d+)\/(study|quiz|run|batches|deck|recall|practice)(?:\/(\d+))?$/)||[];
  if(!subjects[idx]){id=null;mode='all';landing();return}
  const loaded=await fetchData(idx);
  if(turn!==loadId)return;
@@ -44,6 +47,13 @@ async function route(){
  if(id===3)for(const t of data.notes){
   const parent=data.headers.find(([j,,bg])=>bg==='#fff2cc'&&j<t.j&&t.j<sectionEnd(j));
   if(parent&&parent[0]!==t.sub&&!t.ctx.includes(parent[1][0].trim()))t.ctx=t.ctx.replace(' › ',' › '+parent[1][0].trim()+' › ')
+ }
+ if(view==='batches')return batchesPage();
+ if(['practice','deck','recall'].includes(view)){
+  if(!prefs.plan?.groups[+num-1])return go(id+'/batches');
+  prefs.plan.active=+num-1;save();
+  if(view==='practice')return activeGroup().run?quizPage():go(id+'/batches');
+  return deckPage()
  }
  if(view==='run'&&prefs.run)quizPage();else{if(view==='run')mode='quiz';subjectPage()}
  }catch(e){console.error(e);app.innerHTML='<div class="panel">Could not open this subject. '+button('reload','Try again')+'</div>'}
@@ -84,7 +94,7 @@ function subjectPage(){
  const sections=[['','All sections'],...data.headers.filter(([j])=>{const end=sectionEnd(j);return data.notes.some(t=>t.j>j&&t.j<end)}).map(([j,[s]])=>[j,s])];
  const laws=id===5?['PD 1096','RA 9514','BP 344','BP 220','PD 957']:id===2?Array.from(new Set(data.notes.map(t=>t.law).filter(Boolean))):[];
  app.innerHTML=`<div class="row apart"><select aria-label="Subject" class="picker" id="picker">${options(subjects.map((x,i)=>[i,x[0]]),id)}</select>
- <div class="row">${button('study','Study',mode==='study'?'on':'',id)}${button('quiz','Quiz',mode==='quiz'?'on':'',id)}${prefs.run?button('resume',prefs.run.done?'Results':'Resume','lime',id):''}</div></div>
+ <div class="row">${button('study','Study',mode==='study'?'on':'',id)}${button('quiz','Quiz',mode==='quiz'?'on':'',id)}${button('batches','Batches','lime',id)}${prefs.run?button('resume',prefs.run.done?'Results':'Resume','lime',id):''}</div></div>
  <p class="spaced over">${esc(data.title)}</p>
  <div class="panel spaced stack"><div class="toolbar">
  <label>Section<select data-filter="sec">${options(sections,f.sec)}</select></label>
@@ -116,6 +126,7 @@ function drawContent(){
  const c=$('content');
  if(mode==='quiz'){
  c.innerHTML=`<section class="panel stack narrow"><div class="row apart"><h2>Build your quiz</h2><span class="tag">${qs.length} available</span></div>
+ ${button('batches',prefs.plan?'My batches · '+planProgress(prefs.plan):'Split into batches →','lime wide',id)}
  <p class="small">Choose the answer that matches the worksheet. Questions and choices are shuffled. The passing score is 70%.</p>
  <label>Questions<input id="length" type="number" required min="1" max="${qs.length}" value="${Math.min(qs.length,prefs.count)}"></label>
  <div class="row">${[10,20,50,100].filter(n=>n<qs.length).map(n=>button('length',n,'grow',n)).join('')}${button('length','All','grow',qs.length)}</div>
@@ -146,15 +157,20 @@ function start(keys){
  if(prefs.run&&!prefs.run.done&&!confirm('Replace this subject’s unfinished quiz?'))return;
  prefs.run={keys:shuffled(keys),pos:0,right:0,errors:[],done:false};prepare()
 }
-function prepare(){
- const r=prefs.run,k=r.keys[r.pos],q=data.qs[k];
+function currentRun(){return mode==='practice'?activeGroup().run:prefs.run}
+function scoreText(r){return r.right+'/'+r.keys.length+' ('+Math.round(100*r.right/r.keys.length)+'%)'}
+function setChoices(r){
+ const k=r.keys[r.pos],q=data.qs[k];
  const [first,...others]=q[4];
  r.opts=shuffled([k,first,...shuffled(others).slice(0,2)]);
  r.cut=[];r.pick=null;r.eliminated=false;
- save();if(mode==='run')quizPage();else go(id+'/run');
+ }
+function prepare(){
+ setChoices(currentRun());save();
+ if(mode==='run'||mode==='practice')quizPage();else go(id+'/run')
 }
 function respond(x,cut){
- const r=prefs.run,k=r.keys[r.pos];
+ const r=currentRun(),k=r.keys[r.pos];
  if(r.done||r.pick!==null||!r.opts.includes(x))return;
  if(cut){
   if(r.cut.includes(x))r.cut=r.cut.filter(y=>y!==x);
@@ -169,16 +185,17 @@ function respond(x,cut){
  $('feedback').scrollIntoView({block:'nearest'})
 }
 function advance(){
- const r=prefs.run;if(r.done||r.pick===null)return;
+ const r=currentRun();if(r.done||r.pick===null)return;
  if(r.pos+1<r.keys.length){r.pos++;prepare();return}
- r.done=true;prefs.last=r.right+'/'+r.keys.length+' ('+Math.round(r.right*100/r.keys.length)+'%)';save();quizPage()
+ r.done=true;if(mode==='practice')finishBatch(r);else prefs.last=scoreText(r);save();quizPage()
 }
 function quizPage(scroll=true){
  if(scroll)topPage();
- const r=prefs.run,total=r.keys.length,k=r.keys[r.pos],q=data.qs[k],t=data.notes[q[0]],done=r.pick!==null;
- let s=`<div class="row apart"><span class="over">${esc(subjects[id][0])} · Quiz</span>${button('quiz',r.done?'Quiz setup':'Save & exit','',id)}</div>`;
+ const r=currentRun(),total=r.keys.length,k=r.keys[r.pos],q=data.qs[k],t=data.notes[q[0]],done=r.pick!==null;
+ const isBatch=mode==='practice';
+ let s=isBatch?`<div class="row apart"><span class="over">${esc(subjects[id][0])} · Batch ${prefs.plan.active+1}${r.missed?' · Retry':''}</span>${button('batches',r.done?'My batches':'Save & exit','',id)}</div>`:`<div class="row apart"><span class="over">${esc(subjects[id][0])} · Quiz</span>${button('quiz',r.done?'Quiz setup':'Save & exit','',id)}</div>`;
  if(r.done){
- s+=`<section class="hero panel spaced stack"><div class="over">${r.right/total>=.7?'Passed':'Keep practicing'}</div><h1>${prefs.last}</h1><p>${r.errors.length} missed · 70% to pass</p><div class="row">${r.errors.length?button('retry','Retry missed ('+r.errors.length+')','lime'):''}${button('again','Retake','primary')}${button('quiz','New quiz','primary',id)}</div></section>`;
+ s+=`<section class="hero panel spaced stack"><div class="over">${r.right/total>=.7?'Passed':'Keep practicing'}</div><h1>${scoreText(r)}</h1><p>${r.errors.length} missed · 70% to pass</p>${isBatch?batchActions():`<div class="row">${r.errors.length?button('retry','Retry missed ('+r.errors.length+')','lime'):''}${button('again','Retake','primary')}${button('quiz','New quiz','primary',id)}</div>`}</section>`;
  for(const x of r.errors){const [idx,label,p,a]=data.qs[x],n=data.notes[idx];s+=`<article class="panel spaced stack">${line(n)}<p class="small">${esc(n.ctx+' '+label)}</p><p class="prompt">${esc(p||n.p[0])}</p><div class="answer">${esc(a)}</div><details><summary>Study notes</summary>${noteContent(n)}</details></article>`}
  }else{
  s+=`<article class="panel spaced stack"><div class="row apart"><b>Question ${r.pos+1} / ${total}</b><small>${r.right} correct</small></div><div class="bar"><i style="width:${(r.pos+Number(done))*100/total}%"></i></div>
@@ -199,6 +216,7 @@ function quizPage(scroll=true){
  app.innerHTML='<div class="narrow">'+s+'</div>';
 }
 app.addEventListener('input',e=>{
+ if(['parts','scope'].includes(e.target.id))return previewPlan();
  const f=e.target.dataset.filter;
  if(f){prefs.filters[f]=e.target.value;prefs.page=0;save();drawContent()}
 });
@@ -207,6 +225,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  const act=b.dataset.act,x=Number(b.dataset.v);
  switch(act){
+ default:batchClick(act,x);break;
  case 'all':go('subjects');break;
  case 'reload':location.reload();break;
  case 'study':case 'quiz':go(x+'/'+act);break;
