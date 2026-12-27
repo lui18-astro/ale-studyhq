@@ -5,7 +5,7 @@ const key='ale-codes-spp-1:', cache=new Map();
 let subjects,id,data,prefs,mode,loadId=0;
 async function fetchData(name){
  if(cache.has(name))return cache.get(name);
- const res=await fetch('./'+name+'.json');
+ const res=await fetch('./'+name+'.json?v=case1');
  if(!res.ok)throw Error('Unavailable');
  const d=await res.json();cache.set(name,d);return d;
 }
@@ -24,13 +24,14 @@ function landing(){
  const byBatch=location.hash==='#batches';
  const quiz=new URLSearchParams(location.search).get('mode')==='quiz';
  app.innerHTML=`<div class="hero panel"><div class="over">Architecture licensure review</div>
- <h1>Codes &amp; SPP${byBatch?' · Batch quizzes':quiz?' quizzes':''}</h1><p>${count(2)} study entries · ${count(3)} practice questions</p>${byBatch?'<p>Choose Batches under any subject to set your own pace.</p>':''}</div>
+ <h1>Codes &amp; SPP${byBatch?' · Batch quizzes':quiz?' quizzes':''}</h1><p>${count(2)} study entries · ${count(3)} questions including ${count(4)} situational cases</p>${byBatch?'<p>Choose Batches under any subject to set your own pace.</p>':''}</div>
  <div class="grid">${subjects.map(([label,title,n,q],i)=>{
  const s=read(i),seen=Object.keys(s.seen).length,run=s.run;
  return `<article class="subject"><div><div class="row apart"><span class="no">${String(i+1).padStart(2,'0')}</span><small>${n} entries · ${q} questions</small></div><h2>${esc(label)}</h2><p class="small">${esc(title)}</p></div>
  <div><div class="bar"><i style="width:${seen/n*100}%"></i></div><small>${seen} reviewed${s.last?' · Last score '+s.last:''}</small></div>
  <div class="row">${button('study','Study','grow '+(!quiz?'primary':''),i)}${button('quiz','Quiz','grow '+(quiz?'primary':''),i)}
  ${button('batches','Batches','grow lime',i)}</div>
+ ${button('cases','Situational · '+subjects[i][4]+' cases','wide cases',i)}
  ${s.plan?'<small>'+planProgress(s.plan)+'</small>':''}
  ${run?button('resume',run.done?'Quiz results':'Resume quiz','wide',i):''}</article>`}).join('')}</div>`;
 }
@@ -39,11 +40,17 @@ async function route(){
  try{
  subjects=await fetchData('list');
  if(turn!==loadId)return;
- const [,idx,view,num]=location.hash.match(/^#(\d+)\/(study|quiz|run|batches|deck|recall|practice)(?:\/(\d+))?$/)||[];
+ const [,idx,view,num]=location.hash.match(/^#(\d+)\/(study|quiz|cases|run|batches|deck|recall|practice)(?:\/(\d+))?$/)||[];
  if(!subjects[idx]){id=null;mode='all';landing();return}
- const loaded=await fetchData(idx);
+ const [loaded,practice]=await Promise.all([fetchData(idx),fetchData('practice')]);
  if(turn!==loadId)return;
- id=+idx;mode=view;data=loaded;prefs=read(id);
+ id=+idx;mode=view;
+ data={...loaded,first:loaded.qs.length,qs:loaded.qs.concat(practice[id])};
+ prefs=read(id);
+ if(view==='cases'){
+  mode='quiz';prefs.kind='Situational';prefs.filters=read('defaults').filters;save();
+  history.replaceState(null,'','#'+id+'/quiz')
+ }
  if(id===3)for(const t of data.notes){
   const parent=data.headers.find(([j,,bg])=>bg==='#fff2cc'&&j<t.j&&t.j<sectionEnd(j));
   if(parent&&parent[0]!==t.sub&&!t.ctx.includes(parent[1][0].trim()))t.ctx=t.ctx.replace(' › ',' › '+parent[1][0].trim()+' › ')
@@ -89,6 +96,32 @@ function sectionEnd(j){
  const d=depth(data.headers[pos]);
  return data.headers.slice(pos+1).find(h=>depth(h)<=d)?.[0]||Infinity
 }
+const formats=['Mixed','Situational','Direct'];
+function selectedKind(){return prefs.kind||'Mixed'}
+function kindButtons(){
+ return `<div class="types" role="group" aria-label="Question type">${formats.map((label,i)=>button('kind',label,selectedKind()===label?'on':'',i)).join('')}</div>`
+}
+function bankKeys(matches=null,kind=selectedKind()){
+ return data.qs.flatMap(([i,tag,,,,extra],k)=>extra&&(!matches||matches.has(i)&&(!prefs.filters.law||id!==5||tag===prefs.filters.law))&&(kind==='Mixed'||extra[0]===kind)?[k]:[])
+}
+function sampleQuiz(keys,n){
+ const groups=new Map(),out=[];
+ for(const k of shuffled(keys)){
+  const [i,tag,,, ,extra]=data.qs[k],label=i+'-'+tag;
+  if(!groups.has(label))groups.set(label,[[],[]]);
+  groups.get(label)[Number(extra[0]==='Situational')].push(k)
+ }
+ let turn=Math.random()<.5?1:0;
+ while(out.length<Math.min(n,keys.length)){
+  for(const pair of shuffled([...groups.values()])){
+   if(!pair[0].length&&!pair[1].length)continue;
+   const side=pair[turn].length?turn:1-turn;
+   out.push(pair[side].pop());turn=1-side;
+   if(out.length>=n)break
+  }
+ }
+ return out
+}
 function subjectPage(){
  const f=prefs.filters;
  const sections=[['','All sections'],...data.headers.filter(([j])=>{const end=sectionEnd(j);return data.notes.some(t=>t.j>j&&t.j<end)}).map(([j,[s]])=>[j,s])];
@@ -96,6 +129,7 @@ function subjectPage(){
  app.innerHTML=`<div class="row apart"><select aria-label="Subject" class="picker" id="picker">${options(subjects.map((x,i)=>[i,x[0]]),id)}</select>
  <div class="row">${button('study','Study',mode==='study'?'on':'',id)}${button('quiz','Quiz',mode==='quiz'?'on':'',id)}${button('batches','Batches','lime',id)}${prefs.run?button('resume',prefs.run.done?'Results':'Resume','lime',id):''}</div></div>
  <p class="spaced over">${esc(data.title)}</p>
+ ${mode==='quiz'?'<section class="panel spaced stack"><b>Question type</b>'+kindButtons()+'<small>Situational tests decisions and calculations. Direct tests recall. Mixed draws from both.</small></section>':''}
  <div class="panel spaced stack"><div class="toolbar">
  <label>Section<select data-filter="sec">${options(sections,f.sec)}</select></label>
  <label>Search<input type="search" data-filter="text" placeholder="Term or #item" value="${esc(f.text)}"></label>
@@ -108,16 +142,21 @@ function subjectPage(){
 }
 function filtered(){
  const f=prefs.filters,x=f.text.trim().toLowerCase();
- const matches=new Set();
+ const matches=new Set(),questionMatches=new Set();
+ if(x&&mode!=='study'&&!/^#?\d+$/.test(x)){
+  for(const q of data.qs.slice(data.first)){
+   if([q[2],q[3],q[5][1]].join(' ').toLowerCase().includes(x))questionMatches.add(q[0])
+  }
+ }
  const end=f.sec?sectionEnd(f.sec):Infinity;
  data.notes.forEach((t,i)=>{
  if(f.sec&&(t.j<=+f.sec||t.j>=end))return;
  if((f.min||f.max)&&(t.n===''||f.min!==''&&+t.n<+f.min||f.max!==''&&+t.n>+f.max))return;
  if(f.law&&t.law!==f.law&&!t.a.some(a=>a[0]===f.law))return;
- if(x&&(/^#?\d+$/.test(x)?t.n!==x.replace('#',''):![t.ctx,t.law,t.p[0],...t.a.map(a=>a[1][0]),...t.extra.map(a=>a[1][0])].join(' ').toLowerCase().includes(x)))return;
+ if(x&&(/^#?\d+$/.test(x)?t.n!==x.replace('#',''):![t.ctx,t.law,t.p[0],...t.a.map(a=>a[1][0]),...t.extra.map(a=>a[1][0])].join(' ').toLowerCase().includes(x)&&!questionMatches.has(i)))return;
  matches.add(i);
  });
- return [[...matches],data.qs.flatMap(([i,tag],k)=>matches.has(i)&&(!f.law||id!==5||tag===f.law)?[k]:[])];
+ return [[...matches],bankKeys(matches,mode==='study'?'Mixed':selectedKind())];
 }
 const batch=15;
 function drawContent(){
@@ -126,13 +165,14 @@ function drawContent(){
  const c=$('content');
  if(mode==='quiz'){
  c.innerHTML=`<section class="panel stack narrow"><div class="row apart"><h2>Build your quiz</h2><span class="tag">${qs.length} available</span></div>
+ ${prefs.run&&!data.qs[prefs.run.keys[0]]?.[5]?'<p class="small">Your saved quiz uses the earlier worksheet questions. Start a new quiz for the revised questions.</p>':''}
  ${button('batches',prefs.plan?'My batches · '+planProgress(prefs.plan):'Split into batches →','lime wide',id)}
- <p class="small">Choose the answer that matches the worksheet. Questions and choices are shuffled. The passing score is 70%.</p>
+ <p class="small">Choose one best answer. After answering, review all four explanations and the original study note. Passing score is 70%.</p>
  <label>Questions<input id="length" type="number" required min="1" max="${qs.length}" value="${Math.min(qs.length,prefs.count)}"></label>
  <div class="row">${[10,20,50,100].filter(n=>n<qs.length).map(n=>button('length',n,'grow',n)).join('')}${button('length','All','grow',qs.length)}</div>
  ${prefs.run&&!prefs.run.done?'<p class="small">A new quiz replaces the unfinished attempt in this subject.</p>':''}
  <div class="row">${button('start','Start quiz','primary grow','',!qs.length)}${button('miss','Retry mistakes ('+miss+')','grow','',!miss)}</div>
- <p class="small">${!qs.length?'No questions match. Change your filters or review the study notes.':'Tap × to eliminate up to two choices. Eliminating the correct answer counts as a mistake.'}</p>
+ <p class="small">${!qs.length?'No revised questions match. Try Mixed, clear filters or open Study for the original notes.':'Tap × to eliminate up to two choices. Eliminating the correct answer counts as a mistake.'}</p>
  <small>${prefs.last?'Last score · '+prefs.last+' · ':''}Progress saves in this browser.</small></section>`;return;
  }
  if(!total){c.innerHTML='<p class="panel">No entries match these filters. Try a wider range or clear the filters.</p>';return}
@@ -163,6 +203,10 @@ function scoreText(r){return r.right+'/'+r.keys.length+' ('+Math.round(100*r.rig
 // on the attempt so a reload or a bank update cannot change an open question.
 function setChoices(r){
  const k=r.keys[r.pos],q=data.qs[k],t=data.notes[q[0]];
+ if(q[5]){
+  r.foreign=q[5][2].map(([label,why,ref])=>({label,why,ref}));
+  r.opts=shuffled([k,-1,-2,-3]);r.cut=[];r.pick=null;r.eliminated=false;return
+ }
  const [first,...others]=q[4];
  const locals=[k,first,...shuffled(others)].map(x=>({label:data.qs[x][3],correct:x===k,x}));
  const picked=ALEChoices.mix(id,q[3],q[2]||t.p[0],locals);
@@ -177,6 +221,7 @@ function choiceLabel(r,x){return x<0?r.foreign[-x-1].label:data.qs[x][3]}
 function describeChoice(r,x){
  if(x<0)return r.foreign[-x-1];
  const [idx,tag,prompt,label]=data.qs[x],t=data.notes[idx];
+ if(data.qs[x][5])return {label,ref:[subjects[id][0],t.n!==''?'Item '+t.n:'Row '+t.j,tag].filter(Boolean).join(' · '),why:data.qs[x][5][1]};
  const kind=ALEChoices.classify(label)[0];
  const clue=(prompt||t.p[0]).trim(),ctx=t.ctx.split(' › ').at(-1);
  const ref=[ALEChoices.source(id,t.n!==''?'Item '+t.n:'Row '+t.j),t.law,tag].filter(Boolean).join(' · ');
@@ -231,18 +276,18 @@ function quizPage(scroll=true){
  let s=isBatch?`<div class="row apart"><span class="over">${esc(subjects[id][0])} · Batch ${prefs.plan.active+1}${r.missed?' · Retry':''}</span>${button('batches',r.done?'My batches':'Save & exit','',id)}</div>`:`<div class="row apart"><span class="over">${esc(subjects[id][0])} · Quiz</span>${button('quiz',r.done?'Quiz setup':'Save & exit','',id)}</div>`;
  if(r.done){
  s+=`<section class="hero panel spaced stack"><div class="over">${r.right/total>=.7?'Passed':'Keep practicing'}</div><h1>${scoreText(r)}</h1><p>${r.errors.length} missed · 70% to pass</p>${isBatch?batchActions():`<div class="row">${r.errors.length?button('retry','Retry missed ('+r.errors.length+')','lime'):''}${button('again','Retake','primary')}${button('quiz','New quiz','primary',id)}</div>`}</section>`;
- for(const x of r.errors){const [idx,label,p,a]=data.qs[x],n=data.notes[idx];s+=`<article class="panel spaced stack">${line(n)}<p class="small">${esc(n.ctx+' '+label)}</p><p class="prompt">${esc(p||n.p[0])}</p><div class="answer">${esc(a)}</div><details><summary>Study notes</summary>${noteContent(n)}</details></article>`}
+ for(const x of r.errors){const [idx,label,p,a]=data.qs[x],n=data.notes[idx];s+=`<article class="panel spaced stack">${line(n)}<p class="small">${esc(n.ctx+' '+label)}</p><p class="prompt">${esc(p||n.p[0])}</p><div class="answer">${esc(a)}${data.qs[x][5]?'<p>'+esc(data.qs[x][5][1])+'</p>':''}</div><details><summary>Study notes</summary>${noteContent(n)}</details></article>`}
  }else{
  s+=`<article class="panel spaced stack"><div class="row apart"><b>Question ${r.pos+1} / ${total}</b><small>${r.right} correct</small></div><div class="bar"><i style="width:${(r.pos+Number(done))*100/total}%"></i></div>
- <div class="row">${line(t)}${q[1]?'<span class="tag">'+esc(q[1])+'</span>':''}</div>
- <p class="small">${esc(t.ctx)}</p><h2 class="prompt">${esc(q[2]||t.p[0])}</h2>
+ <div class="row">${q[5]?'<span class="tag">'+q[5][0]+'</span>':line(t)}${q[1]?'<span class="tag">'+esc(q[1])+'</span>':''}</div>
+ ${!q[5]||done?'<p class="small">'+esc(t.ctx)+'</p>':''}<h2 class="prompt">${esc(q[2]||t.p[0])}</h2>
  ${done?`<div id="verdict" role="status" class="panel ${r.eliminated||r.pick!==k?'wrong':'right'}"><b>${r.eliminated?'You eliminated the correct choice.':r.pick===k?'Correct':'Incorrect'} · Answer ${'ABCD'[r.opts.indexOf(k)]}</b><p class="small">Review each option below.</p></div>`:''}
  <div>${r.opts.map((x,j)=>{
  const removed=r.cut.includes(x),state=done?(x===k?'right':x===r.pick?'wrong':''):removed?'strike':'';
  const status=x===k?'Correct answer':x===r.pick?'Your choice':removed?'Eliminated':'';
  const title='<b>'+'ABCD'[j]+'</b><span>'+esc(choiceLabel(r,x))+'</span>';
  if(done)return `<section class="review-option ${state}"><div class="opt">${title}</div>${status?'<div class="review-status">'+status+'</div>':''}${choiceNote(r,x)}</section>`;
- return `<div class="optrow">${button('answer',title,'opt '+state,x,removed)}<button class="cut" aria-label="${removed?'Restore':'Eliminate'} ${'ABCD'[j]}" data-act="cut" data-v="${x}" ${r.cut.length>=2&&!removed?'disabled':''}>${removed?'↶':'×'}</button></div>${removed?choiceNote(r,x):''}`
+ return `<div class="optrow">${button('answer',title,'opt '+state,x,removed)}<button class="cut" aria-label="${removed?'Restore':'Eliminate'} ${'ABCD'[j]}" data-act="cut" data-v="${x}" ${r.cut.length>=2&&!removed?'disabled':''}>${removed?'↶':'×'}</button></div>${removed?(q[5]&&/^[₱\d]/.test(choiceLabel(r,x))?'<small>Eliminated · Calculation shown after answering</small>':choiceNote(r,x)):''}`
  }).join('')}</div>
  ${done?`<div id="feedback" class="stack">
  <div class="row">${button('advance',r.pos+1===total?'View score':'Next question →','primary grow')}</div>
@@ -264,6 +309,12 @@ document.addEventListener('click',e=>{
  default:batchClick(act,x);break;
  case 'all':go('subjects');break;
  case 'reload':location.reload();break;
+ case 'cases':go(x+'/cases');break;
+ case 'kind':prefs.kind=formats[x];save();
+ if(mode==='batches')batchesPage(true);
+ else if(location.hash.endsWith('/cases'))go(id+'/quiz');
+ else subjectPage();
+ break;
  case 'study':case 'quiz':go(x+'/'+act);break;
  case 'resume':go(x+'/run');break;
  case 'reset':prefs.filters=read('defaults').filters;prefs.page=0;save();subjectPage();break;
@@ -271,7 +322,7 @@ document.addEventListener('click',e=>{
  case 'check':if(prefs.seen[x])delete prefs.seen[x];else prefs.seen[x]=true;
  b.classList.toggle('on',!!prefs.seen[x]);b.textContent=prefs.seen[x]?'✓ Reviewed':'Mark reviewed';save();break;
  case 'length':$('length').value=x;break;
- case 'start':if($('length').reportValidity()&&+$('length').value>0){prefs.count=+$('length').value;start(shuffled(filtered()[1]).slice(0,prefs.count))}break;
+ case 'start':if($('length').reportValidity()&&+$('length').value>0){prefs.count=+$('length').value;start(sampleQuiz(filtered()[1],prefs.count))}break;
  case 'miss':start(filtered()[1].filter(k=>prefs.miss[k]));break;
  case 'answer':case 'cut':respond(x,act==='cut');break;
  case 'advance':advance();break;

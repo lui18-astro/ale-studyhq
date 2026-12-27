@@ -10,11 +10,12 @@ function splitBatches(ids,n){
 }
 function planProgress(p){return p.groups.filter(g=>g.attempts).length+' / '+p.groups.length+' batches completed'}
 function batchBuilder(){
- const all=data.qs.length,subset=filtered()[1].length;
+ const all=bankKeys().length,subset=filtered()[1].length;
  const html=`<section class="panel stack narrow spaced">
  <div class="row apart"><h2>Split into batches</h2><span class="tag">${all} questions</span></div>
+ <b>Question type</b>${kindButtons()}
  <label>Include<select id="scope"><option value="all">Entire subject (${all})</option>${subset<all?`<option value="filtered" ${subset?'':'disabled'}>Current quiz filters (${subset})</option>`:''}</select></label>
- <label>Number of batches<input id="parts" inputmode="numeric" type="number" min="1" required max="${all}" value="${prefs.plan?.groups.length||Math.ceil(all/30)}"></label>
+ <label>Number of batches<input id="parts" inputmode="numeric" type="number" min="1" required max="${all}" value="${Math.min(all,prefs.plan?.groups.length||Math.ceil(all/30))}"></label>
  <div class="row">${[2,5,10,15,20].filter(n=>n<=all).map(n=>button('parts',n,'grow',n)).join('')}</div>
  <div id="batch-preview" class="answer" aria-live="polite"></div>
  <label>Group questions<select id="ordering"><option value="ordered">In worksheet order</option><option value="shuffle">Shuffle before splitting</option></select></label>
@@ -23,7 +24,7 @@ function batchBuilder(){
  return html
 }
 function previewPlan(){
- const size=$('scope').value==='filtered'?filtered()[1].length:data.qs.length;
+ const size=$('scope').value==='filtered'?filtered()[1].length:bankKeys().length;
  const input=$('parts'),n=Number(input.value);
  input.max=size;
  const base=Math.floor(size/n),extra=size%n;
@@ -34,11 +35,11 @@ function previewPlan(){
 function makePlan(){
  if(!$('parts').reportValidity())return;
  const subset=$('scope').value==='filtered';
- const keys=subset?filtered()[1]:data.qs.map((_,i)=>i);
+ const keys=subset?filtered()[1]:bankKeys();
  const random=$('ordering').value==='shuffle';
  const groups=splitBatches(random?shuffled(keys):keys,+$('parts').value);
  if(prefs.plan&&!confirm('Replace the batches and their saved scores for this subject? Regular quizzes and study notes will stay intact.'))return;
- prefs.plan={groups,total:keys.length,random,subset,active:0};
+ prefs.plan={kind:selectedKind(),groups,total:keys.length,random,subset,active:0};
  save();go(id+'/batches')
 }
 function batchHead(){
@@ -66,7 +67,8 @@ function batchesPage(edit=false){
   </article>`
  }).join('');
  app.innerHTML=batchHead()+`<section class="hero panel spaced stack">
- <div class="over">${esc(subjects[id][0])} · ${p.total} questions${p.subset?' · Filtered':''}</div>
+ <div class="over">${esc(subjects[id][0])} · ${p.kind||"Earlier worksheet"} · ${p.total} questions${p.subset?' · Filtered':''}</div>
+ ${!p.kind?'<p>These saved batches use the earlier questions. Choose Change batches for the revised quiz and Situational mode.</p>':''}
  <h1>${planProgress(p)}</h1>
  <div class="bar"><i style="width:${complete*100/p.groups.length}%"></i></div>
  <div class="row">${button('jumpGroup','Go to batch '+(p.active+1),'lime',p.active)}
@@ -80,17 +82,17 @@ function openGroup(i,view){
 }
 function deckPage(reveal=false){
  const p=prefs.plan,i=p.active,g=activeGroup(),recall=mode==='recall',busy=g.run&&!g.run.done;
- const [idx,tag,prompt,answer]=data.qs[g.ids[g.card]],t=data.notes[idx];
+ const [idx,tag,prompt,answer,,extra]=data.qs[g.ids[g.card]],t=data.notes[idx];
  if(!g.started){g.started=true;save()}
  app.innerHTML=`<div class="narrow stack">
  <div class="row apart">${button('batches','‹ Batches','',id)}<b>${esc(subjects[id][0])} · Batch ${i+1}</b></div>
  <div class="row">${button('openStudy','Study',recall?'grow':'grow on',i)}${button('openRecall','Recall',recall?'grow on':'grow',i)}${button('takeBatch',busy?'Resume quiz':g.attempts?'Retake quiz':'Start quiz','primary grow',i)}</div>
  <article class="panel stack">
- <div class="row apart"><span class="over">Card ${g.card+1} / ${g.ids.length}</span><span>${line(t)}</span></div>
+ <div class="row apart"><span class="over">Card ${g.card+1} / ${g.ids.length}</span><span>${extra&&recall&&!reveal?extra[0]:line(t)}</span></div>
  <div class="bar"><i style="width:${100*(g.card+1)/g.ids.length}%"></i></div>
- <p class="small">${esc(t.ctx)}</p>${tag?'<span class="tag">'+esc(tag)+'</span>':''}
+ ${recall&&!reveal?'':'<p class="small">'+esc(t.ctx)+'</p>'}${tag?'<span class="tag">'+esc(tag)+'</span>':''}
  <h2 class="prompt">${recall?esc(prompt||t.p[0]):prompt?esc(prompt):rich(t.p)}</h2>
- ${recall&&!reveal?button('revealCard','Show answer','wide lime'):`<div class="answer"><b>Worksheet answer</b>${!prompt&&t.a.length===1?rich(t.a[0][1]):esc(answer)}</div>
+ ${recall&&!reveal?button('revealCard','Show answer','wide lime'):`<div class="answer"><b>${extra?'Answer':'Worksheet answer'}</b>${!prompt&&t.a.length===1?rich(t.a[0][1]):esc(answer)}${extra?'<p>'+esc(extra[1])+'</p>':''}</div>
  ${prompt||t.extra.length||t.a.length>1?'<details><summary>Full study notes</summary>'+noteContent(t)+'</details>':''}
  ${recall?button('hideCard','Hide answer','wide'):''}`}
  </article>
