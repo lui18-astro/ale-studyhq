@@ -3,11 +3,24 @@ const $=id=>document.getElementById(id), app=$('app'), esc=x=>String(x??'').repl
 const button=(act,text,cls='',val='',off=false)=>`<button class="${cls}" data-act="${act}" data-v="${val}" ${off?'disabled':''}>${text}</button>`;
 const key='ale-codes-spp-1:', cache=new Map();
 let subjects,id,data,prefs,mode,loadId=0;
-async function fetchData(name){
- if(cache.has(name))return cache.get(name);
- const res=await fetch('./'+name+'.json?v=case1');
- if(!res.ok)throw Error('Unavailable');
- const d=await res.json();cache.set(name,d);return d;
+function fetchData(name){
+ if(!cache.has(name)){
+  cache.set(name,fetch('./'+name+'.json?v=case1').then(res=>{
+   if(!res.ok)throw Error('Unavailable');
+   return res.json();
+  }).catch(err=>{cache.delete(name);throw err}));
+ }
+ return cache.get(name);
+}
+let choiceRequest;
+function loadChoices(){
+ return choiceRequest??=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='../choice-bank.js?v=c1';
+  script.onload=()=>resolve();
+  script.onerror=()=>{choiceRequest=null;script.remove();reject(Error('Choices unavailable'))};
+  document.head.append(script);
+ });
 }
 function read(i){
  let s;try{s=JSON.parse(localStorage.getItem(key+i))}catch{}
@@ -38,14 +51,17 @@ function landing(){
 async function route(){
  const turn=++loadId;topPage();
  try{
- subjects=await fetchData('list');
- if(turn!==loadId)return;
  const [,idx,view,num]=location.hash.match(/^#(\d+)\/(study|quiz|cases|run|batches|deck|recall|practice)(?:\/(\d+))?$/)||[];
- if(!subjects[idx]){id=null;mode='all';landing();return}
- const [loaded,practice]=await Promise.all([fetchData(idx),fetchData('practice')]);
+ const valid=idx!==undefined&&+idx<=10&&String(+idx)===idx;
+ const [list,loaded,practice]=await Promise.all([
+  fetchData('list'),valid&&fetchData(idx),valid&&fetchData('practice-'+idx),
+  valid&&view!=='study'&&loadChoices()
+ ]);
  if(turn!==loadId)return;
+ subjects=list;
+ if(!valid||!subjects[idx]){id=null;mode='all';landing();return}
  id=+idx;mode=view;
- data={...loaded,first:loaded.qs.length,qs:loaded.qs.concat(practice[id])};
+ data={...loaded,first:loaded.qs.length,qs:loaded.qs.concat(practice)};
  prefs=read(id);
  if(view==='cases'){
   mode='quiz';prefs.kind='Situational';prefs.filters=read('defaults').filters;save();
@@ -63,7 +79,7 @@ async function route(){
   return deckPage()
  }
  if(view==='run'&&prefs.run)quizPage();else{if(view==='run')mode='quiz';subjectPage()}
- }catch(e){console.error(e);app.innerHTML='<div class="panel">Could not open this subject. '+button('reload','Try again')+'</div>'}
+ }catch(e){if(turn!==loadId)return;console.error(e);app.innerHTML='<div class="panel">Could not open this subject. '+button('reload','Try again')+'</div>'}
 }
 function item(t){return t.n!==''?'Item '+esc(t.n):'Row '+t.j}
 function line(t){return `<span class="tag">${item(t)}</span>${t.law?' <span class="tag">'+esc(t.law)+'</span>':''}`}

@@ -4,7 +4,26 @@ const hoaQuizKey = value => String(value||'').normalize('NFD').replace(/[\u0300-
 function hoaWorksheetQuiz(ts, original) {
  const bySource=new Map(ts.map(t=>[t.id,t]));
  const entries=HOA_WORKSHEET_ENTRIES.filter(e=>bySource.has(e.topic));
- const answerKey=e=>hoaQuizKey(e.label);
+ // Normalize each entry once. Preserve source order for tied ranks.
+ const keys=new Map(entries.map(e=>[e,{
+   answer:hoaQuizKey(e.label), details:hoaQuizKey(e.details), chapter:e.era.split(' / ')[0]
+ }]));
+ const answerKey=e=>keys.get(e).answer;
+ const candidates=new Map();
+ for(const e of entries){
+   if(!candidates.has(e.kind))candidates.set(e.kind,[]);
+   candidates.get(e.kind).push(e);
+ }
+ const rankings=new Map();
+ function rankedFor(e){
+   const group=JSON.stringify([e.kind,e.topic,e.era]);
+   if(!rankings.has(group)){
+     rankings.set(group,candidates.get(e.kind).map(x=>({x,rank:
+       (x.topic===e.topic?100:0)+(x.era===e.era?30:0)+(keys.get(x).chapter===keys.get(e).chapter?12:0)
+     })).sort((a,b)=>b.rank-a.rank));
+   }
+   return rankings.get(group);
+ }
  const sourceContext=e=>e.row===786?'SECOND GENERATION (1920s–1930s)':e.row===788?'THIRD GENERATION (1946–1960s)':e.scope.replace(/\s+/g,' ').trim();
  const parentTopic=e=>e.row===786?'hoa-source-row-785':e.row===788?'hoa-source-row-787':e.topic;
  const optionCache=new Map();const option=e=>{if(!optionCache.has(e.id))optionCache.set(e.id,{label:e.label,why:'HOA worksheet row '+e.row+' · '+sourceContext(e)+'\n'+e.details,topic:parentTopic(e),sourceTopic:e.topic});return optionCache.get(e.id);};
@@ -13,11 +32,14 @@ function hoaWorksheetQuiz(ts, original) {
    const key=answerKey(e), clue=hoaQuizKey(detail);
    // Prefer siblings, followed by same historical section, then matching kind elsewhere.
    // Exclude synonymous labels, exact repeated details and answers explicitly mentioned in the clue.
-   const ranked=entries.filter(x=>x.kind===e.kind&&answerKey(x)!==key&&hoaQuizKey(x.details)!==hoaQuizKey(e.details)&&!(' '+clue+' ').includes(' '+answerKey(x)+' '))
-     .map(x=>({x,rank:(x.topic===e.topic?100:0)+(x.era===e.era?30:0)+(x.era.split(' / ')[0]===e.era.split(' / ')[0]?12:0)}))
-     .sort((a,b)=>b.rank-a.rank);
-   const seen=new Set([key]);
-   const out=[];for(const {x,rank} of ranked){const k=answerKey(x);if(!k||seen.has(k))continue;seen.add(k);out.push({...option(x),rank});if(out.length>=36)break;}return out;
+   const seen=new Set([key]),out=[],sentence=' '+clue+' ';
+   for(const {x,rank} of rankedFor(e)){
+     const k=answerKey(x);
+     if(!k||seen.has(k)||keys.get(x).details===keys.get(e).details||sentence.includes(' '+k+' '))continue;
+     seen.add(k);out.push({...option(x),rank});
+     if(out.length>=36)break;
+   }
+   return out;
  };
  const questions=[];
  function add(e,detail,suffix) {
