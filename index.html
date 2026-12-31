@@ -446,7 +446,7 @@ function hydrateToaPictures(host,t){
   });
  }
 }
-function selectSubject(id){subject=catalog.subjects.find(x=>x.id===id)||catalog.subjects[0];topics=subject.topics;byId=Object.fromEntries(topics.map(t=>[t.id,t]));state.subject=subject.id;affinity=new Map();bank=bankCache.get(subject.id)||[];era='All';filter='';let savedPrefs=state.quizPrefs?.[subject.id];if(subject.id==='hoa'&&Array.isArray(savedPrefs?.eras)){const selected=new Set(savedPrefs.eras);savedPrefs={...savedPrefs,eras:unique(topics.filter(t=>selected.has(t.era)||selected.has(t.legacyEra)).map(t=>t.era))};}quizPrefs=normalizePrefs(savedPrefs,topics);flashEra='All';}
+function selectSubject(id){if(id==='hoa')refreshMinosItem(state.session);subject=catalog.subjects.find(x=>x.id===id)||catalog.subjects[0];topics=subject.topics;byId=Object.fromEntries(topics.map(t=>[t.id,t]));state.subject=subject.id;affinity=new Map();bank=bankCache.get(subject.id)||[];era='All';filter='';let savedPrefs=state.quizPrefs?.[subject.id];if(subject.id==='hoa'&&Array.isArray(savedPrefs?.eras)){const selected=new Set(savedPrefs.eras);savedPrefs={...savedPrefs,eras:unique(topics.filter(t=>selected.has(t.era)||selected.has(t.legacyEra)).map(t=>t.era))};}quizPrefs=normalizePrefs(savedPrefs,topics);flashEra='All';}
 const fireReviewNotes={
  'fire-298':'The worksheet calls this distance a maximum; other interpretations are possible. Verify the official provision before using it as a design criterion.',
  'fire-135':'The reviewer wording for curved-stair measurement is abbreviated; verify the official dimensional detail before using it on construction drawings.',
@@ -515,7 +515,30 @@ function fireScenarioVariation(first,t){
 const sourceChoiceCache=new WeakMap();
 function sourceChoices(ts,t){let pool=sourceChoiceCache.get(ts);if(!pool){const seen=new Set();pool=[];for(const o of ts){const key=o.title.trim().toLowerCase();if(seen.has(key))continue;seen.add(key);if(o.sourceAnswer!=='')pool.push({key,label:o.title,why:o.clue,topic:o.id});}sourceChoiceCache.set(ts,pool);}const key=t.title.trim().toLowerCase();return pool.filter(o=>o.topic!==t.id&&o.key!==key);}
 function buildGreenBank(ts){return ts.flatMap(t=>{const id=t.id+'-style-source';const correct={label:t.answer,why:'Worksheet item '+t.number+' · '+t.era+' — '+t.clue+' Answer: '+t.answer+(t.sourceNote?' · '+t.sourceNote:''),topic:t.id};const base={id,family:id,topic:t.id,era:t.era,type:'style',format:'direct',prompt:t.clue,correct,others:t.quizOthers};return [base,{...base,id:id+'-case',format:'situational',prompt:t.scenario}];});}
-function buildBank(ts){if(isComparison())return comparison.build(ts);if(subject.id==='green')return buildGreenBank(ts);if(subject.id==='toa'||subject.id==='hoa'){const original=ts.flatMap(t=>{if(!t.clue||t.sourceAnswer==='')return [];const id=t.id+'-style-source',q={id,family:id,topic:t.id,era:t.era,type:'style',format:'direct',prompt:subject.id==='hoa'?'Identify the worksheet topic described in '+t.era+':\n\n'+t.clue:t.clue,correct:{label:t.title,why:t.clue,topic:t.id},others:sourceChoices(ts,t)};return t.scenario?[q,{...q,id:id+'-case',format:'situational',prompt:t.scenario}]:[q]});return subject.id==='hoa'?hoaEarlyQuiz.build(ts,hoaWorksheetQuiz(ts,original)):original;}const direct=legacyBuildBank(ts).filter(q=>q.format==='direct');if(subject.id==='fire'){
+// Row 171 tests the legend. Row 172 describes the same palace by its site name.
+const minosItem='hoa-source-row-171-style-source';
+const minosPrompt='According to Greek mythology, Daedalus built the Labyrinth to imprison the Minotaur. Which Minoan palace is associated with this legend?';
+const minosChoices=[
+ {label:'Palace of Knossos',why:'Knossos is traditionally identified as the palace of King Minos. The story of Daedalus and the Labyrinth belongs to Greek mythology.',studyRow:171,correct:true,place:'knossos'},
+ {label:'Palace of Phaistos',why:'Phaistos overlooks the Messara Plain in southern Crete. It is known for the Phaistos Disc, a clay object bearing a spiral of stamped signs.',studyRow:170,correct:false,place:'phaistos'},
+ {label:'Palace of Malia',why:'Malia is traditionally associated with Sarpedon, a brother of King Minos. Its palace was one of the largest on Crete.',studyRow:170,correct:false,place:'malia'},
+ {label:'Palace of Zakros',why:'Zakros stood at the mouth of the Gorge of the Dead in eastern Crete. Its palace served administrative, religious and commercial functions.',studyRow:170,correct:false,place:'zakros-palace'}
+];
+function refreshMinosItem(s){
+ if(s?.subject!=='hoa')return;
+ s.questions.forEach((q,raw)=>{
+  if(q.id!==minosItem||q.prompt===minosPrompt)return;
+  const i=s.order?s.order.indexOf(raw):raw;
+  // Preserve any choices already acted on. Untouched items can adopt the new set.
+  if(i>=0&&(Number.isInteger(s.answers[i])||s.eliminations?.[i]?.length)){
+   q.prompt=minosPrompt;return;
+  }
+  q.prompt=minosPrompt;q.type='structure';q.options=shuffle(minosChoices);
+ });
+}
+function buildBank(ts){if(isComparison())return comparison.build(ts);if(subject.id==='green')return buildGreenBank(ts);if(subject.id==='toa'||subject.id==='hoa'){const original=ts.flatMap(t=>{if(!t.clue||t.sourceAnswer==='')return [];const id=t.id+'-style-source';
+ if(subject.id==='hoa'&&id===minosItem)return [{id,family:id,topic:t.id,era:t.era,type:'structure',format:'direct',prompt:minosPrompt,correct:minosChoices[0],others:minosChoices.slice(1)}];
+ const q={id,family:id,topic:t.id,era:t.era,type:'style',format:'direct',prompt:subject.id==='hoa'?'Identify the worksheet topic described in '+t.era+':\n\n'+t.clue:t.clue,correct:{label:t.title,why:t.clue,topic:t.id},others:sourceChoices(ts,t)};return t.scenario?[q,{...q,id:id+'-case',format:'situational',prompt:t.scenario}]:[q]});return subject.id==='hoa'?hoaEarlyQuiz.build(ts,hoaWorksheetQuiz(ts,original)):original;}const direct=legacyBuildBank(ts).filter(q=>q.format==='direct');if(subject.id==='fire'){
  const map=new Map(ts.map(t=>[t.id,t]));
  const main=direct.flatMap(q=>{
  const t=map.get(q.topic),scope=t.era===t.period?'':t.era;
@@ -980,7 +1003,7 @@ const hoaChoiceNotes=(()=>{
   'Lotus and papyrus':168,'Solar disk and wings':168,'Stylus and tablet':55
  }));
  const alias=new Map(Object.entries({
-  'Orthostat':'orthostats','Anatolia':'anatolian','Achaemenid Persian':'achaemenid empire',
+  'Palace of Knossos':'king minos','Orthostat':'orthostats','Anatolia':'anatolian','Achaemenid Persian':'achaemenid empire',
   'Sun-dried mudbrick':'mud bricks','Kiln-fired brick':'kiln fired','Smooth-sided pyramid':'true pyramid',
   'Great Ziggurat of Ur':'ur nammu','Elevated sanctuary':'at the top','Scribe':'scribes',
   'Dressed limestone':'limestone','Limestone, sandstone and alabaster':'soft stones','Granite, basalt and quartzite':'hard stones',
@@ -1068,6 +1091,7 @@ const hoaChoiceNotes=(()=>{
  function body(q,i,t){
   const o=q.options[i],context=!t&&byId[q.topic];
   return '<h2 id="hn-term" tabindex="-1">'+esc(o.label)+'</h2><div class="hn-definition">'+esc(o.why)+'</div>'+
+   (q.id===minosItem&&o.place?'<p><a href="https://www.hh.gr/en/destinations/'+esc(o.place)+'/" target="_blank" rel="noopener">Hellenic Heritage · '+esc(o.label)+' ↗</a></p>':'')+
    (t?lesson(t,o.label):'<p class="hn-era">'+esc(o.ref||'Choice explanation')+'</p>'+(context?lesson(context,'',true):''))+
    (t?'<details class="hn-chapter"><summary>Full chapter · '+esc(t.group)+'</summary><div></div></details>':'');
  }
@@ -1139,6 +1163,7 @@ const hoaChoiceNotes=(()=>{
 })();
 
 function questionOptions(q,difficulty){
+ if(q.id===minosItem)return shuffle(minosChoices);
  const options=makeQuestionOptions(q,difficulty);
  return subject.id==='hoa'?hoaChoiceNotes.bind(q,options):options;
 }
@@ -1182,13 +1207,13 @@ function startQuiz(mistakes=false,topic=null,topicFormat=null){ensureBank();cons
  if(qs.length!==limit||!qs.every(q=>q.options.length===4&&q.options.filter(o=>o.correct).length===1&&unique(q.options.map(o=>o.label)).length===4))return alert('Quiz data needs correction.');
  state.session={subject:subject.id,fireWorksheetRevision:subject.id==='fire'?'20261219':undefined,fireScenarioRevision:subject.id==='fire'?'20261220d':undefined,index:0,questions:qs,answers:{},eliminations:{},phase:'initial',done:false,settings:{...p,eras:[...p.eras],focuses:[...p.focuses],mode:mistakes?'mistakes':topic?'topic':'custom'}};rememberQuiz();go('quizrun')}
 async function resumeQuiz(){const s=state.session;if(!s)return go('quiz');if(s.subject!==subject.id){await loadSubject(s.subject);selectSubject(s.subject);persist()}go(s.done?'result':'quizrun')}
-function fireQuizContext(q){if(q.id.startsWith('hoa-early-'))return '<div class="meta">HOA · Row '+esc(byId[q.topic]?.sourceRow)+' · '+esc(byId[q.topic]?.title)+'</div>';if(isComparison())return comparison.context(byId[q.topic]);if(subject.id==='green'){const t=byId[q.topic];return t?'<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta">GREEN BUILDING CODE · WORKSHEET REFERENCE</div><b>Item '+esc(t.number)+' · '+esc(t.era)+'</b></div>':'';}if(subject.id!=='fire'){const t=topics.find(x=>x.id===q.topic);return t?'<div class="meta">HOA · '+esc(t.era)+'</div>':'';}const t=topics.find(x=>x.id===q.topic);if(!t)return '';const parts=['Worksheet item '+(t.sourceNumber||t.number),t.period,t.sourceDivision,t.era].filter((v,i,a)=>v&&a.indexOf(v)===i);return '<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta" style="margin-bottom:4px">FIRE CODE · WORKSHEET REFERENCE</div>'+parts.map(v=>'<div style="font-weight:600;line-height:1.4">'+esc(v)+'</div>').join('')+(t.sourceNote?'<div class="meta">'+esc(t.sourceNote)+'</div>':'')+'</div>';}
+function fireQuizContext(q){if(q.id===minosItem)return '<div class="meta">HOA · Minoan Architecture</div>'; if(q.id.startsWith('hoa-early-'))return '<div class="meta">HOA · Row '+esc(byId[q.topic]?.sourceRow)+' · '+esc(byId[q.topic]?.title)+'</div>';if(isComparison())return comparison.context(byId[q.topic]);if(subject.id==='green'){const t=byId[q.topic];return t?'<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta">GREEN BUILDING CODE · WORKSHEET REFERENCE</div><b>Item '+esc(t.number)+' · '+esc(t.era)+'</b></div>':'';}if(subject.id!=='fire'){const t=topics.find(x=>x.id===q.topic);return t?'<div class="meta">HOA · '+esc(t.era)+'</div>':'';}const t=topics.find(x=>x.id===q.topic);if(!t)return '';const parts=['Worksheet item '+(t.sourceNumber||t.number),t.period,t.sourceDivision,t.era].filter((v,i,a)=>v&&a.indexOf(v)===i);return '<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta" style="margin-bottom:4px">FIRE CODE · WORKSHEET REFERENCE</div>'+parts.map(v=>'<div style="font-weight:600;line-height:1.4">'+esc(v)+'</div>').join('')+(t.sourceNote?'<div class="meta">'+esc(t.sourceNote)+'</div>':'')+'</div>';}
 
 function quizPage(){
  const s=state.session;if(!s||s.done)return go('quiz');if(s.subject==='fire'&&s.fireWorksheetRevision!=='20261219'){state.session=null;persist();alert('The Fire Code worksheet was corrected. Start a new quiz; answered-question history is retained.');return go('quiz')}const q=activeQuestion(s,s.index);if(!q)return go('quiz');
  const a=s.answers[s.index],answered=Number.isInteger(a),n=roundTotal(s),correct=roundScore(s),removed=eliminated(s,s.index),ok=isCorrect(s,s.index),badElimination=answered&&removed.includes(a)&&q.options[a].correct;
  const phase=s.phase==='review'?'Mistake review · all must be correct':s.phase==='retake'?'Full retake · 70% to pass':'70% to pass';
- root.innerHTML=(s.subject==='fire'&&s.fireScenarioRevision!=='20261220d'?'<div class="card" style="margin-bottom:12px"><b>Saved quiz · earlier question bank</b><p class="note">Your saved questions are preserved. Start a new quiz to use the latest Fire Code scenarios.</p><button class="secondary" data-action="go" data-value="quiz">Choose updated quiz</button></div>':'')+'<div class="quizhead"><div class="between"><span class="count">Question '+(s.index+1)+' of '+n+'</span><b>'+correct+' correct</b></div><div class="quiz-meta"><span>'+phase+'</span>'+(q.format?'<span>'+esc(q.format==='situational'?'Situational':'Non-situational')+'</span><span>'+esc(q.difficulty?.[0]?.toUpperCase()+q.difficulty?.slice(1))+'</span><span>'+esc(FOCUSES.find(x=>x[0]===q.type)?.[1]||q.type)+'</span>':'')+'</div><div class="bar" style="margin-top:10px"><i style="width:'+fmt(Object.keys(s.answers).length,n)+'%"></i></div><button class="back" data-action="go" data-value="quiz">Save &amp; exit</button></div>'+(((isCodeSubject()&&q.format==='situational')||q.id.startsWith('hoa-early-'))&&!answered?'':fireQuizContext(q))+'<p class="question">'+quizText(q.prompt)+'</p>'+
+ root.innerHTML=(s.subject==='fire'&&s.fireScenarioRevision!=='20261220d'?'<div class="card" style="margin-bottom:12px"><b>Saved quiz · earlier question bank</b><p class="note">Your saved questions are preserved. Start a new quiz to use the latest Fire Code scenarios.</p><button class="secondary" data-action="go" data-value="quiz">Choose updated quiz</button></div>':'')+'<div class="quizhead"><div class="between"><span class="count">Question '+(s.index+1)+' of '+n+'</span><b>'+correct+' correct</b></div><div class="quiz-meta"><span>'+phase+'</span>'+(q.format?'<span>'+esc(q.format==='situational'?'Situational':'Non-situational')+'</span><span>'+esc(q.difficulty?.[0]?.toUpperCase()+q.difficulty?.slice(1))+'</span><span>'+esc(FOCUSES.find(x=>x[0]===q.type)?.[1]||q.type)+'</span>':'')+'</div><div class="bar" style="margin-top:10px"><i style="width:'+fmt(Object.keys(s.answers).length,n)+'%"></i></div><button class="back" data-action="go" data-value="quiz">Save &amp; exit</button></div>'+(((isCodeSubject()&&q.format==='situational')||q.id.startsWith('hoa-early-')||q.id===minosItem)&&!answered?'':fireQuizContext(q))+'<p class="question">'+quizText(q.prompt)+'</p>'+
  '<div class="elimination-guide"><strong>Elimination</strong><span>'+removed.length+' / 2 used</span><small>'+(answered?'Question locked.':removed.length===2?'Choose one of the two remaining answers.':'Tap × beside a choice to remove it, or tap an answer to submit. Eliminating the correct answer counts as wrong.')+'</small></div>'+
  '<div class="stack">'+q.options.map((o,i)=>{
   const cut=removed.includes(i),cls=answered?(o.correct?'correct':a===i?'wrong':''):'';
