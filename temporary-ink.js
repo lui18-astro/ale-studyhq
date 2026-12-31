@@ -21,13 +21,14 @@
   const nativeHighlights = window.CSS?.highlights && window.Highlight ? new Highlight() : null;
   if (nativeHighlights) CSS.highlights.set('ale-study-ink',nativeHighlights);
 
-  const HOLD = 430, PALM_DELAY = 450;
+  const HOLD = 430, PALM_DELAY = 450, PEN_TAP_SLOP = 7;
   const stable = 'p.question,.choice-row,.jpt-text,.rq-choice,.pp-case,.prompt,.rq-original';
   const reader = () => app.querySelector('.hn-reader[open]');
   let dialog = reader(), question = '', marks = [], gesture = null, frame = 0;
   let penUntil = 0, penTimer = 0;
   const ignored = new Set();
-  let blockClick = null;
+  const blockedClicks = [];
+  let tap = null;
   const now = () => performance.now();
   const penActive = () => gesture?.kind === 'pen' || now() < penUntil;
   const listen = (name,fn,passive=true) => window.addEventListener(name,fn,{capture:true,passive});
@@ -236,10 +237,44 @@
     e.stopImmediatePropagation();
   }
   function block(e) {
-    blockClick={id:e.pointerId,x:e.clientX,y:e.clientY,until:now()+650};
+    blockedClicks.push({kind:e.pointerType,id:e.pointerId,x:e.clientX,y:e.clientY,until:now()+650});
+  }
+
+  // Two overlapping fingertips, anywhere on the page. Wait for both releases
+  // so a pinch, two-finger scroll, or palm contact cannot spend an undo.
+  function tapStart(e) {
+    if (e.isPrimary) tap=gesture ? null : {start:now(),points:[]};
+    if (!tap) return;
+    if (tap.points.length>=2 || now()-tap.start>160 ||
+        (penActive() && Math.max(e.width,e.height)>36)) {
+      tap=null;
+      return;
+    }
+    tap.points.push({id:e.pointerId,x:e.clientX,y:e.clientY,up:false});
+  }
+  function tapCheck(e) {
+    if (!tap) return;
+    const point=tap.points.find(p=>p.id===e.pointerId);
+    if (!point || now()-tap.start>340 || Math.hypot(e.clientX-point.x,e.clientY-point.y)>10) {
+      tap=null;
+      return;
+    }
+    return point;
+  }
+  function tapEnd(e) {
+    const point=tapCheck(e);
+    if (!point || tap.points.length!==2) { tap=null; return false; }
+    point.up=true;
+    if (tap.points.every(p=>p.up)) {
+      tap=null;
+      if (marks.length) { marks.pop(); sync(); }
+    }
+    return true;
   }
   function down(e) {
-    if (e.pointerType==='pen') notePen();
+    if (e.isPrimary) blockedClicks.length=0;
+    if (e.pointerType==='touch') tapStart(e);
+    if (e.pointerType==='pen') { tap=null; notePen(); }
     if (e.pointerType==='touch' && penActive()) {
       ignored.add(e.pointerId);
       suppress(e);
@@ -249,7 +284,6 @@
       if (gesture?.kind==='touch') finish(true);
       return;
     }
-    blockClick=null;
     if (gesture || e.button!==0) return;
     const margin=!dialog && e.pointerType==='pen' && e.target===document.body;
     if (!margin && !(dialog || app).contains(e.target)) return;
@@ -260,13 +294,15 @@
     gesture={id:e.pointerId,kind:e.pointerType,target:e.target,x:e.clientX,y:e.clientY,timer:setTimeout(hold,HOLD)};
   }
   function move(e) {
+    if (e.pointerType==='touch') tapCheck(e);
     if (e.pointerType==='pen') notePen();
     if (ignored.has(e.pointerId)) return suppress(e);
     const g=gesture;
     if (!g || g.id!==e.pointerId) return;
     if (!g.mark) {
       const distance=Math.hypot(e.clientX-g.x,e.clientY-g.y);
-      if (distance<(g.kind==='pen'?4:9)) return;
+      // Slight nib motion during a tap must not capture the pointer or cancel a control.
+      if (distance<(g.kind==='pen'?PEN_TAP_SLOP:9)) return;
       clearTimeout(g.timer);
       // Quick finger swipes and ordinary mouse drags stay native.
       if (g.kind!=='pen') { finish(); return; }
@@ -277,15 +313,16 @@
   }
   function up(e) {
     if (e.pointerType==='pen') notePen();
-    if (ignored.delete(e.pointerId)) { block(e); suppress(e); return; }
+    const undoTap=e.pointerType==='touch' && tapEnd(e);
+    if (ignored.delete(e.pointerId) || undoTap) { block(e); suppress(e); return; }
     if (gesture?.id!==e.pointerId) return;
-    if (gesture.mark) {
-      if (gesture.first) {
-        if (Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>3) extend(e.clientX,e.clientY);
-      } else draw(e);
-      block(e);
-      suppress(e);
-    }
+    // A short pen contact is a native tap. Never synthesize a second click.
+    if (!gesture.mark) { finish(); return; }
+    if (gesture.first) {
+      if (Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>3) extend(e.clientX,e.clientY);
+    } else draw(e);
+    block(e);
+    suppress(e);
     finish();
   }
   listen('pointerover',e=>{ if(e.pointerType==='pen') notePen(); });
@@ -293,6 +330,7 @@
   listen('pointermove',move,false);
   listen('pointerup',up,false);
   listen('pointercancel',e=>{
+    tap=null;
     ignored.delete(e.pointerId);
     if (gesture?.id===e.pointerId) finish(true);
   });
@@ -310,8 +348,8 @@
   },false);
   listen('click',e=>{
     if (!e.detail) return;
-    const blocked=blockClick && now()<blockClick.until &&
-      (e.pointerId===blockClick.id || Math.hypot(e.clientX-blockClick.x,e.clientY-blockClick.y)<25);
+    const blocked=blockedClicks.some(p=>now()<p.until && (e.pointerType!=='pen' || p.kind==='pen') &&
+      (e.pointerId===p.id || Math.hypot(e.clientX-p.x,e.clientY-p.y)<25));
     if (blocked || (e.pointerType==='touch' && penActive())) suppress(e);
   },false);
 
@@ -320,7 +358,8 @@
     marks=[];
     question='';
     ignored.clear();
-    blockClick=null;
+    tap=null;
+    blockedClicks.length=0;
     penUntil=0;
     clearTimeout(penTimer);
     penTimer=0;
@@ -346,9 +385,8 @@
     schedule();
   }).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
   for (const name of ['pagehide','popstate','hashchange']) listen(name,reset);
-  listen('blur',e=>{ if (e.target===window) { finish(true); ignored.clear(); } });
-  listen('scroll',schedule);
-  listen('resize',schedule);
+  listen('blur',e=>{ if (e.target===window) { tap=null; finish(true); ignored.clear(); } });
+  for (const name of ['scroll','resize']) listen(name,()=>{ tap=null; schedule(); });
   listen('load',schedule);
   reset();
   mount();
