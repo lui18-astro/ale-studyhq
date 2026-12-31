@@ -52,6 +52,34 @@
     o:forms.o+' 9020030619598996938070 502003061939698896938160',
     u:forms.u+' 0006195987/9099 000719598790/9099'
   });
+  // Rounded corners, open bowls, overshooting stems and lifted crossbars.
+  const variants={
+    a:'1900509999/1585 095089/1474 995210021639698595/9099',
+    b:'090060819354149596785909 090060827444145495774919 0009/0423719386572908',
+    c:'725020030619497895 826030120408397987 71200408094987',
+    d:'0009/1040829597793909 9099/9353200317498695 0009195988957120',
+    e:'9011/11273979/2473 9001163988/1574 0593612103174978',
+    f:'0922216090/0584 19026080/1484 901019/0474',
+    g:'82502003174987959555 9360200317397975/90873909',
+    h:'0019/145494/8099 0009/04328299',
+    i:'0019 1009 0029 2009 1049 4149/4040',
+    j:'8086491907 9097490806 8090/90674918',
+    k:'0009/801599 0019/9015/3599',
+    l:'00072998 00184998 0019 1009 0029 2009',
+    m:'1900467099 190046668099 0800458299 090221444243719399',
+    n:'170155788990 1900789990 0801287981 090223608199',
+    o:'71200407194877849170 70602003173968879270 300308297995826030',
+    p:'1901106081733515 09027083846504',
+    q:'71200307194987938161/5699 9299/94812003175987',
+    r:'190160725424749599 190160735423639599 190060835525659699 0902217091',
+    s:'9160301205458496783918 81501002244485977928',
+    t:'0090/3049 0180/5059 20263989/0484',
+    u:'001729688780 001839688780 000619497890/8099',
+    v:'015981 004981',w:'0029456990 0019386991',
+    x:'0089/9019 0189/8009',y:'015681/5549 004681/8119',
+    z:'01801999 10800998/1574'
+  };
+  for(const key in variants) forms[key]+=' '+variants[key];
   function box(stroke) {
     let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
     for(const [x,y] of stroke) {
@@ -116,6 +144,17 @@
     }
     return best;
   }
+  // Try small slant corrections on the actual ink before comparing shapes.
+  function letterCost(entry,key,height) {
+    if(key in entry.costs)return entry.costs[key];
+    let value=cost(entry.glyph,key,height);
+    if (value>.073 && /[a-z]/.test(key) && value<.32) {
+      if(!entry.slants) entry.slants=[-.16,.16].map(slope=>
+        describe(entry.paths.map(p=>p.map(([x,y])=>[x+slope*y,y]))));
+      for(const slant of entry.slants)value=Math.min(value,cost(slant,key,height)+.012);
+    }
+    return entry.costs[key]=value;
+  }
   function normalize(text) {
     return text.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'')
       .replace(/(\d)\.(?=\d)/g,'$1_').replace(/(\d)\s*[-–—]\s*(?=\d)/g,'$1~')
@@ -123,11 +162,44 @@
   }
   // Read strokes in writing order by line, then left to right. A letter can
   // contain several strokes (crossbars and dots may come after its stem).
+  function substantial(s,height) {
+    if(!s || s.h<height*.44 || s.w<height*.23)return false;
+    if(s.travel===undefined){
+      let length=0;
+      for(let i=1;i<s.path.length;i++)length+=Math.hypot(s.path[i][0]-s.path[i-1][0],s.path[i][1]-s.path[i-1][1]);
+      s.travel=length;
+    }
+    return s.travel>s.h*1.62;
+  }
   function layout(strokes) {
-    const list=strokes.map(path=>({...box(path),path}));
+    let list=strokes.map(path=>({...box(path),path}));
     const heights=list.map(s=>s.h).sort((a,b)=>b-a);
-    const height=heights[Math.floor(heights.length*.28)];
-    if(!height || height<9 || heights[0]>height*3.1) return;
+    const height=heights[Math.floor(heights.length*.25)];
+    if(!height || height<7) return;
+    // Exclude long underlines. Keep letter strokes and short crossbars together.
+    list=list.filter(s=>!(s.w>2.1*height && s.w>4*s.h));
+    if(!list.length)return;
+    // An isolated mark off the writing baseline (e.g. an arrow) is separate
+    // from an answer. Do not strip prefixes or suffixes on the same line.
+    if(list.length>=5) {
+      const groups=[];
+      for(const s of [...list].sort((a,b)=>a.left-b.left)){
+        let group=groups[groups.length-1];
+        if(!group || s.left-group.right>1.55*height) {
+          group={left:s.left,right:s.right,items:[]};
+          groups.push(group);
+        }
+        group.right=Math.max(group.right,s.right);
+        group.items.push(s);
+      }
+      const center=group=>group.items.reduce((sum,s)=>sum+(s.top+s.bottom)/2,0)/group.items.length;
+      const main=groups.reduce((a,b)=>a.items.length>=b.items.length?a:b);
+      if(main.items.length>=4) {
+        const drop=new Set(groups.filter(g=>g!==main && g.items.length<=3 && g.right-g.left<height*1.65 &&
+          Math.abs(center(g)-center(main))>height*.63).flatMap(g=>g.items));
+        list=list.filter(s=>!drop.has(s));
+      }
+    }
     const lines=[];
     for(const s of list) {
       const mid=(s.top+s.bottom)/2;
@@ -140,53 +212,111 @@
     const sorted=lines.flatMap(l=>l.strokes.sort((a,b)=>a.left-b.left));
     return {sorted,height};
   }
+  // A pen lift is optional between two letters. Look for a thin bridge
+  // between two full-height lobes, then let the word matcher rejoin the
+  // pieces if the bridge was inside a letter (for example, an M).
+  function bridges({sorted,height}) {
+    const pieces=[];
+    for (const s of sorted) {
+      const path=s.path;
+      if(s.w<height*.78 || s.h<height*.5 || path.length<5) {pieces.push(s);continue;}
+      const right=new Array(path.length);
+      let x=Infinity, top=Infinity,bottom=-Infinity;
+      for(let i=path.length-1;i>=0;i--){
+        x=Math.min(x,path[i][0]);top=Math.min(top,path[i][1]);bottom=Math.max(bottom,path[i][1]);
+        right[i]={x,h:bottom-top};
+      }
+      let edge=-Infinity,y0=Infinity,y1=-Infinity,cut=0,best=-Infinity;
+      for(let i=1;i<path.length-1;i++){
+        const [px,py]=path[i-1], [qx,qy]=path[i];
+        edge=Math.max(edge,px); y0=Math.min(y0,py);y1=Math.max(y1,py);
+        const mid=(px+qx)/2;
+        if(qx<=px || mid<s.left+height*.23 || mid>s.right-height*.09 ||
+           y1-y0<height*.52 || right[i].h<height*.52 || edge>right[i].x+height*.14)continue;
+        const v=right[i].x-edge+.23*Math.abs(qy-py)-.6*Math.abs(mid-(s.left+s.right)/2);
+        if(v>best){cut=i;best=v;}
+      }
+      if(!cut){pieces.push(s);continue;}
+      for(const part of [path.slice(0,cut),path.slice(cut)])pieces.push({...box(part),path:part,line:s.line,origin:s});
+    }
+    if(pieces.length===sorted.length)return null;
+    const order=new Map([...new Set(pieces.map(p=>p.line))].map((l,i)=>[l,i]));
+    pieces.sort((a,b)=>order.get(a.line)-order.get(b.line) || a.left-b.left);
+    return {sorted:pieces,height};
+  }
   function match(strokes,labels) {
     if(!strokes.length || strokes.length>180) return -1;
     const page=layout(strokes);
     if(!page) return -1;
+    const first=read(page,labels,false);
+    if(first!==-1)return first ?? -1;
+    const split=bridges(page);
+    return split ? (read(split,labels,true) ?? -1) : -1;
+  }
+  function read(page,labels,split) {
     const {sorted,height}=page, size=sorted.length;
     if(!templates)build();
     // A single straight line or dot is an annotation, never a submission.
     if(size===1) {
-      const path=strokes[0], [x,y]=path[0], [u,v]=path[path.length-1];
+      const path=sorted[0].path, [x,y]=path[0], [u,v]=path[path.length-1];
       const span=Math.hypot(u-x,v-y);
       if(span>0 && path.every(([a,b])=>Math.abs((u-x)*(b-y)-(v-y)*(a-x))<span*3))return -1;
     }
-    const cache=new Map();
+    const cache=new Map(), partials=[];
     // Compare complete candidate strings, allowing different pen lifts per letter.
     function score(word) {
-      if(!word || /^[a-d]$/.test(word) || word.length>size || word.length*5<size) return Infinity;
+      if(!word || /^[a-d]$/.test(word) || word.length>size+2 || word.length*5<size || (split && word.length<4)) return Infinity;
       let states=new Map([[0,0]]);
       for(let k=0;k<word.length;k++){
         const next=new Map(), remaining=word.length-k-1;
         for(const [i,sum] of states) {
           let right=sorted[i].right;
-          for(let j=i;j<Math.min(size-remaining,i+5);j++){
+          for(let j=i;j<Math.min(size-Math.max(0,remaining-2),i+5);j++){
             const s=sorted[j];
-            if(s.line!==sorted[i].line || s.left-right>height*.105) break;
+            const reunite=j>i && s.origin && sorted[j-1].origin===s.origin;
+            if(s.line!==sorted[i].line || (!reunite && s.left-right>height*.105))break;
+            if(!reunite && j>i && s.left>right-height*.055 && substantial(s,height) &&
+                sorted[i].h>height*.44 && right-sorted[i].left>height*.21)break;
             right=Math.max(s.right,right);
             if(right-sorted[i].left>height*1.85) break;
-            if(size-j-1>remaining*5)continue;
+            const extra=!remaining && j===size-2 && sorted[j+1].left>right-height*.13 && substantial(sorted[j+1],height);
+            if(!extra && size-j-1>remaining*5)continue;
             const id=i*8+j-i;
-            if(!cache.has(id))cache.set(id,{glyph:describe(sorted.slice(i,j+1).map(v=>v.path)),costs:{}});
-            const {glyph,costs}=cache.get(id);
-            const err=costs[word[k]]??(costs[word[k]]=cost(glyph,word[k],height));
+            if(!cache.has(id)){
+              const paths=[];
+              for(let p=i;p<=j;p++) {
+                if(p>i && sorted[p].origin && sorted[p-1].origin===sorted[p].origin)paths[paths.length-1]=sorted[p].origin.path;
+                else paths.push(sorted[p].path);
+              }
+              cache.set(id,{paths,glyph:describe(paths),costs:{}});
+            }
+            const entry=cache.get(id);
+            const err=letterCost(entry,word[k],height);
             if(err>.205)continue;
             // Do not let a strong shared prefix hide a conflicting character,
             // especially the last digit of a date or a dimension.
             const digit=/[0-9]/.test(word[k]);
-            const tolerance=digit ? .012 : .064;
-            if(err>tolerance && /[a-z0-9]/.test(word[k])) {
+            const tolerance=digit ? .012 : .068;
+            if(err>(digit?tolerance:.09) && /[a-z0-9]/.test(word[k])) {
               const set=digit?'0123456789':'abcdefghijklmnopqrstuvwxyz';
-              let conflict=false;
-              for(const c of set) {
-                const alternative=costs[c]??(costs[c]=cost(glyph,c,height));
-                if(alternative+tolerance<err) { conflict=true; break; }
+              const minimum=digit?'minDigit':'minAlpha';
+              if(entry[minimum]===undefined) {
+                let low=1;
+                for(const c of set) low=Math.min(low,cost(entry.glyph,c,height));
+                entry[minimum]=low;
               }
-              if (conflict)continue;
+              if(entry[minimum]+tolerance<err)continue;
             }
             const overlap=sorted[j+1]?.line===s.line?Math.max(0,(right-sorted[j+1].left)/height):0;
-            const total=sum+err**2+.09*overlap**2;
+            const total=sum+err**2+.06*Math.max(0,overlap-.12)**2;
+            if(extra) {
+              partials.push({value:Math.sqrt(total/(k+1))});
+              continue;
+            }
+            if (j+1===size && remaining) {
+              partials.push({word,key:word.slice(0,k+1),value:Math.sqrt(total/(k+1))});
+              continue;
+            }
             if(total<(next.get(j+1)??Infinity))next.set(j+1,total);
           }
         }
@@ -200,10 +330,13 @@
       return {index,key,value:score(key)};
     }).sort((a,b)=>a.value-b.value);
     const best=ranked[0];
+    // Do not invent pen lifts to rescue a prefix or an ambiguous reading.
+    if(partials.some(p=>p.key!==best?.key && p.word!==best?.key && p.value<.087 && p.value<(best?.value??Infinity)+.001))return null;
     if(!best || !Number.isFinite(best.value))return -1;
     const strict=best.key.length<=2 || /^\d/.test(best.key);
     if(best.value>(strict ? .084 : .107))return -1;
-    if(ranked[1] && ranked[1].value-best.value<.024/Math.sqrt(best.key.length))return -1;
+    if(partials.some(p=>p.word!==best.key && p.key!==best.key && p.value<best.value+.024/Math.sqrt(best.key.length)))return null;
+    if(ranked[1] && ranked[1].value-best.value<.024/Math.sqrt(best.key.length))return null;
     return best.index;
   }
 

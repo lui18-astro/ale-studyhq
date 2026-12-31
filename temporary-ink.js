@@ -54,7 +54,11 @@
   }
   function gradeWriting() {
     const buttons=quizButtons();
-    if (gesture || !buttons || buttons[0]!==owner || tap) return;
+    if (gesture || !buttons || buttons[0]!==owner) return;
+    if (tap && now()-tap.start<350) {
+      gradeTimer=setTimeout(gradeWriting,360);
+      return;
+    }
     const labels=buttons.map(b=>(b.querySelector('.option-label') || b.querySelector(':scope > span'))?.textContent.trim() || '');
     const candidate=buttons[window.aleInkMatch(batch.map(entry=>entry.points),labels)];
     if (candidate && candidate.isConnected && available(candidate)) {
@@ -204,22 +208,38 @@
     mark.range.setEnd(b.endContainer,b.endOffset);
     schedule();
   }
+  // Buffer even the first few pixels of a stroke. Keep normal taps native
+  // while retaining tight curves and short joins for handwriting recognition.
+  function collectInk(g,e) {
+    if(!g.points)return;
+    const samples=e.getCoalescedEvents?.();
+    for(const p of samples?.length ? samples : [e]){
+      const prev=g.points[g.points.length-1];
+      if(Math.hypot(p.clientX-prev[0],p.clientY-prev[1])>=.85)g.points.push([p.clientX,p.clientY]);
+    }
+  }
+  function writingNearby(g) {
+    if(!g.owner || g.owner!==owner || !batch.length || now()-lastStroke>1700)return false;
+    return batch.slice(-3).some(({points})=>points.some(([x,y])=>Math.hypot(g.x-x,g.y-y)<40));
+  }
   function draw(e) {
     const g=gesture;
     if (!g.mark) {
       add({path:new Path2D()},g.target);
       const b=g.mark.anchor.getBoundingClientRect();
       g.mark.path.moveTo(g.x-b.left,g.y-b.top);
+      if(g.points) {
+        for(const [x,y] of g.points)g.mark.path.lineTo(x-b.left,y-b.top);
+        capture(g);
+        schedule();
+        return;
+      }
       capture(g);
     }
     const b=g.mark.anchor.getBoundingClientRect();
     const points=e.getCoalescedEvents?.();
     for (const p of points?.length ? points : [e]) {
       g.mark.path.lineTo(p.clientX-b.left,p.clientY-b.top);
-      if (g.points) {
-        const prev=g.points[g.points.length-1];
-        if (Math.hypot(p.clientX-prev[0],p.clientY-prev[1])>=1) g.points.push([p.clientX,p.clientY]);
-      }
     }
     schedule();
   }
@@ -343,7 +363,7 @@
     }
     if (gesture || e.button!==0) return;
     const writing=e.pointerType==='pen' && quizButtons();
-    if (writing) clearTimeout(gradeTimer);
+    if (writing || e.pointerType==='touch') clearTimeout(gradeTimer);
     else forgetWriting();
     const margin=!dialog && e.pointerType==='pen' && e.target===document.body;
     if (!writing && !margin && !(dialog || app).contains(e.target)) return;
@@ -363,10 +383,11 @@
     if (ignored.has(e.pointerId)) return suppress(e);
     const g=gesture;
     if (!g || g.id!==e.pointerId) return;
+    collectInk(g,e);
     if (!g.mark) {
       const distance=Math.hypot(e.clientX-g.x,e.clientY-g.y);
       // Slight nib motion during a tap must not capture the pointer or cancel a control.
-      if (distance<(g.kind==='pen'?PEN_TAP_SLOP:9)) return;
+      if (distance<(g.kind==='pen'?(writingNearby(g)?3.5:PEN_TAP_SLOP):9)) return;
       clearTimeout(g.timer);
       // Quick finger swipes and ordinary mouse drags stay native.
       if (g.kind!=='pen') { finish(); return; }
@@ -380,6 +401,8 @@
     const undoTap=e.pointerType==='touch' && tapEnd(e);
     if (ignored.delete(e.pointerId) || undoTap) { block(e); suppress(e); return; }
     if (gesture?.id!==e.pointerId) return;
+    collectInk(gesture,e);
+    if(!gesture.mark && gesture.points && Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>=(writingNearby(gesture)?3.5:PEN_TAP_SLOP))draw(e);
     // A short pen contact is a native tap. Never synthesize a second click.
     if (!gesture.mark) {
       // A dot over a printed i or j can be a very short contact.
