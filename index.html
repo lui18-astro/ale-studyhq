@@ -23,6 +23,45 @@ try{
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);max-width:100%}.tablewrap table{border-collapse:collapse;min-width:660px;width:100%;table-layout:fixed}.tablewrap th,.tablewrap td{padding:13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}.tablewrap th{background:#1a534a;color:white;font-size:14px}.tablewrap th:first-child{width:25%}.tablewrap td:first-child{background:var(--surface)}.tablewrap h3{font-size:16px}.tablewrap td{font-size:14px}
 .choice:disabled{opacity:1;cursor:default}.choice:disabled:active{transform:none}
 .quiz-builder{display:grid;gap:16px;align-items:start}.quiz-options{padding:0;overflow:hidden}.quiz-section{padding:20px;border-bottom:1px solid var(--line)}.quiz-section:last-child{border-bottom:0}.quiz-section h3{margin:0 0 14px;font-size:17px}.quiz-section .between h3{margin:0}.quiz-section .between{gap:10px;margin-bottom:14px;flex-wrap:wrap}.selection-count{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}.group-tools{display:flex;gap:10px;align-items:center}.text-button{border:0;background:none;color:var(--primary);font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:4px 5px;cursor:pointer}.quiz-checkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quiz-check,.quiz-radio{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;min-height:51px;padding:12px;cursor:pointer;line-height:1.4;color:var(--ink);background:var(--surface);font-size:14px}.quiz-check:has(input:checked),.quiz-radio:has(input:checked){border-color:var(--primary);background:#e4f4e9}.quiz-check input,.quiz-radio input{flex:none;margin:0;width:19px;height:19px;accent-color:#126c62}.quiz-radio-grid{display:grid;gap:8px}.quiz-radio span{display:flex;flex-direction:column}.quiz-radio small{font-size:12px;line-height:1.35;color:var(--muted);font-weight:400}.quiz-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.quiz-presets .chip{padding:10px 15px;min-width:42px;min-height:44px}.custom-length{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:13px;font:inherit;font-weight:700}.custom-length:disabled{opacity:.5}.quiz-summary{padding:20px;display:grid;gap:12px}.quiz-summary .eyebrow{color:var(--muted);font-size:11px}.available{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.available b{font-size:36px;color:var(--primary);letter-spacing:-2px}.available span{color:var(--muted);font-size:14px}.quiz-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quiz-counts>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.quiz-counts b,.quiz-counts span{display:block}.quiz-counts b{font-size:18px}.quiz-counts span{font-size:13px;color:var(--muted);margin-top:3px}.quiz-status{font-size:14px;line-height:1.45;margin:0}.quiz-status.invalid{color:var(--bad)}.quiz-status.valid{color:var(--muted)}.quiz-summary button:disabled{opacity:.48;cursor:not-allowed}.quiz-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.quiz-meta span{border-radius:999px;background:var(--bg);padding:4px 8px;font-size:12px;color:var(--muted)}@media(min-width:800px){.quiz-builder{grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr)}.quiz-summary{position:sticky;top:92px}.quiz-checkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.quiz-checkgrid{grid-template-columns:1fr}}@media(not all){.quiz-check:has(input:checked),.quiz-radio:has(input:checked){background:#2c5147;color:#e6f5e8}.quiz-status.invalid{color:#f4a9a4}.quiz-check input,.quiz-radio input{accent-color:#90d6a8}}
+.hn-link{display:block;text-align:left;border:1px solid #bfded3;border-radius:12px;padding:9px;background:#ebf8f1;color:#086055;font-size:13px;font-weight:750;line-height:1.3;overflow-wrap:anywhere;min-height:44px}
+.hn-link:hover,.hn-link:focus-visible{background:#d9f3e4}
+.hn-link span{display:block;font-size:19px}
+.hn-reader{width:min(780px,96vw);height:min(92dvh,1000px);max-height:96dvh;max-width:100vw;padding:0;background:#f3f7f5;color:#17362e;border:0;border-radius:20px;box-shadow:0 20px 80px #0b23274d;overflow:hidden;margin:auto}
+.hn-reader[open]{display:flex;flex-direction:column}
+.hn-reader::backdrop{background:#081f27a6}
+body:has(.hn-reader[open]){overflow:hidden}
+.hn-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 18px;border-bottom:1px solid #d2e2db;background:#fff}
+.hn-bar span{color:#4b6660;font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-back{border:0;background:none;color:#0b6a5f;font-weight:750;min-height:44px;padding:0;flex-shrink:0}
+.hn-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 20px 38px}
+.hn-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.hn-switch button{padding:10px;border-radius:11px;min-height:44px;text-align:left;line-height:1.4;color:#2b514a;background:white;font-size:14px;font-weight:600;border:1px solid #cbdfd7;overflow-wrap:anywhere}
+.hn-switch b{margin-right:5px}
+.hn-switch [aria-pressed="true"]{color:#fff;background:#10695e;border-color:#10695e}
+.hn-content{overflow-wrap:anywhere}
+.hn-content h2{font-size:23px;color:#17362e;margin:20px 0 8px}
+.hn-definition{line-height:1.55;padding-left:12px;border-left:3px solid #80b9a1;white-space:pre-line}
+.hn-era{font-size:12px;color:#526864;line-height:1.45;font-weight:650;margin:20px 0 8px}
+.hn-sheet,.hn-chapter{border:1px solid #d3e3db;background:white;border-radius:14px;overflow:hidden}
+.hn-sheet header{position:static;display:block;padding:14px 16px;background:#e6f2eb;color:#16483d}
+.hn-sheet h3{margin:4px 0 0;font-size:18px;color:#17362e}
+.hn-sheet .hn-match{background:#fff1ac!important;color:#24362f!important;border-radius:5px;box-shadow:-4px 0 #cb9825;padding:4px 7px}
+.hn-sheet .hn-match mark{background:transparent;color:inherit}
+.hn-row img{max-height:360px;max-width:100%;margin:0 auto 10px;display:block;object-fit:contain}
+.hn-chapter{margin-top:14px}
+.hn-chapter summary{cursor:pointer;padding:14px;font-weight:700;line-height:1.45;color:#105e53}
+.hn-chapter details{border-top:1px solid #dee9e3}
+.hn-chapter details summary{font-size:14px}
+@media(max-width:600px){
+ .hn-reader{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+ .hn-scroll{padding:12px 12px 32px}.hn-bar{padding:6px 12px}
+ .hn-link{padding:7px;font-size:12px}.hn-switch button{font-size:13px;padding:8px}
+}
+.hn-preview{padding:12px 16px;line-height:1.6}
+.hn-preview .hoa-subgroup{margin:0}
+.hn-sheet details>summary{cursor:pointer;padding:13px 16px;color:#10695e;border-top:1px solid #dce6e0;font-weight:650}
+.hn-link span{display:inline}
+
 /* Quiz elimination and mastery workflow */
 .elimination-guide{display:grid;grid-template-columns:1fr auto;gap:5px 10px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:13px;margin-bottom:12px;color:var(--ink);font-size:14px}.elimination-guide>span{color:var(--primary);font-weight:800}.elimination-guide>small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.45}.choice-row{display:grid;grid-template-columns:minmax(0,1fr) 83px;gap:8px;align-items:stretch}.choice-row .choice{min-width:0;min-height:64px;overflow-wrap:anywhere}.choice-content{flex:1;min-width:0}.eliminate-control{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--surface);color:var(--bad);border:1px solid var(--line);border-radius:13px;min-height:48px;padding:6px;line-height:1.1}.eliminate-control span{font-size:26px;font-weight:500}.eliminate-control small{font-size:11px;font-weight:750}.eliminate-control:disabled{opacity:.42}.eliminated .choice{background:var(--bg);border-style:dashed}.eliminated .option-label{text-decoration:line-through;color:var(--muted)}.removed-label{display:block;color:var(--bad);font-size:12px;font-weight:700;margin-top:4px}.eliminated .choice.correct{border-color:var(--bad);background:#fff0ef}.eliminated .eliminate-control{color:var(--muted);opacity:.8}.feedback-explanation{margin:5px 0 0}.recovery-card{margin:14px 0;border-left:4px solid var(--primary)}.result-card{text-align:center;padding:24px}.result-card .score{margin:14px 0 5px}.result-card>p{color:var(--muted);line-height:1.45}.award{display:grid;justify-items:center;margin:18px auto 4px}.award h2{margin:6px 0 0;font-size:22px}.medal-mark{font-size:54px;display:grid;place-items:center;width:90px;height:90px;border-radius:50%;background:var(--bg)}.award.gold .medal-mark{background:#f9edbf}.award.silver .medal-mark{background:#e5eaf1}.award.bronze .medal-mark{background:#f2dfd1}.passed{color:var(--good)}.failed{color:var(--bad)}.recovery-steps{text-align:left;border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:grid;gap:10px}.recovery-steps p{margin:0;color:var(--muted);line-height:1.5}.result-card .row{margin-top:18px}@media(max-width:380px){.choice-row{grid-template-columns:minmax(0,1fr) 69px;gap:5px}.choice-row .choice{padding:11px;gap:8px}.eliminate-control{padding:5px}.eliminate-control small{font-size:10px}}@media(not all){.eliminate-control,.removed-label,.failed{color:#f4a9a4}.eliminated .choice.correct{background:#512d32}.passed{color:#90d6a8}.award.gold .medal-mark{background:#655120}.award.silver .medal-mark{background:#43505e}.award.bronze .medal-mark{background:#624835}}
 
@@ -914,7 +953,196 @@ function greenQuestionOptions(q,difficulty){
  }
  return greenMixOptions(q,[]);
 }
+// Keep the source of each shuffled option. A distractor may belong to a
+// different lesson, or represent a comparison with no standalone worksheet entry.
+const hoaChoiceNotes=(()=>{
+ const redirect=new Map(Object.entries({
+  'Smooth-sided pyramid':129,'Faces toward the cardinal points':120,'Entrance toward midsummer sunrise':26,
+  'Treasury':80,'Glazed brickwork':50,'Androsphinx':161,'Criosphinx':161,'Hieracosphinx':161,'Hieroglyphs':166,
+  'Corners aligned with the cardinal points':51,'Long axis toward midsummer sunrise':26,'Tumulus':27,
+  'Mastaba':124,'Valley temple':130,'Pylon':159,'Courtyard':141,'Portico':52,'Ramesseum':155,
+  'Great Temple of Abu Simbel':142,'Temple of Khnum':146,'Rams and falcons':161,'Vultures and scarabs':168,
+  'Pyramid and valley temple':130,'Mastaba and serdab':125,'Ziggurat and summit shrine':53,
+  'Seasonal food storage':83,'Shelter for hunters':10,'A smooth pyramid on a platform':129,
+  'A mastaba over a shaft':124,'A stepped pyramid above a shaft':131,'Granary':83,'Street drain':85,
+  'Settling basin':85,'Chain pump':73,'100 columns':80,'72 columns':80,'A single causeway to a smooth pyramid':130,
+  'An avenue ending in four seated colossi':142,'Temple of Hatshepsut':145,'Temple of Mentuhotep II':153,
+  'Anu':76,'Nabu':75,'A detached entrance portico':52,'Interment inside a passage grave':27,'Burial in a cliff necropolis':135,
+  'A roofed passage grave':27,'Ashur':60,'Nanna — Ur':56,'Anu — Uruk':76,'Nabu — Borsippa':75,
+  'Nefertari':137,'Hatshepsut':145,'Cleopatra VII':147,'Burial of provincial governors':137,
+  'Defense of a river crossing':163,'A recessed ziggurat platform':53,'A crenellated city parapet':64,
+  'Limestone':118,'Alabaster':118,'Adobe':49,'Tikal':98,'Chichén Itzá':95,'Glazed brick facing':74,
+  'Mudbrick bonded in clay mortar':49,'Low-relief scenes':65,'Polychrome glazing':50,'Plant capitals':164,
+  'Serdab':125,'Sarcophagus':125,'Shaft and burial chamber':125,'Burial chamber and sarcophagus':125,
+  'Offering chapel and coffin chamber':125,'A broad causeway to the portal':130,'A freestanding pyramidion':157,
+  'A taller battered superstructure':124,'Abydos King List':154,'Dream Stele':113,'Rosetta decree':166,
+  'Elephantine Island':146,'Ramses II':113,'Seti I':113,'Amenhotep III':113,'Cavetto':165,
+  'Lotus and papyrus':168,'Solar disk and wings':168,'Stylus and tablet':55
+ }));
+ const alias=new Map(Object.entries({
+  'Orthostat':'orthostats','Anatolia':'anatolian','Achaemenid Persian':'achaemenid empire',
+  'Sun-dried mudbrick':'mud bricks','Kiln-fired brick':'kiln fired','Smooth-sided pyramid':'true pyramid',
+  'Great Ziggurat of Ur':'ur nammu','Elevated sanctuary':'at the top','Scribe':'scribes',
+  'Dressed limestone':'limestone','Limestone, sandstone and alabaster':'soft stones','Granite, basalt and quartzite':'hard stones',
+  'Date palm and palm leaves':'date palm','Sycamore fig':'sycamore','Amun, Mut and Khonsu':'theban triad',
+  'Bulls and dragons':'bull dragon','Pyramid and valley temple':'valley temple','Mastaba and serdab':'serdab',
+  'Ziggurat and summit shrine':'upper temple','A smooth pyramid on a platform':'true pyramid',
+  'Three stairways meeting at one landing':'monumental staircases','Nomarch':'nomarchs',
+  'A single causeway to a smooth pyramid':'causeway','A detached entrance portico':'portico',
+  'Interment inside a passage grave':'passage grave','A roofed passage grave':'passage grave','Parallel avenues of menhirs':'menhir',
+  'Preservation of clan memory':'clan lineages','Burial of provincial governors':'provincial governors',
+  'A recessed ziggurat platform':'archaic ziggurat','Adobe':'mud brick','Glazed brick facing':'glazed brick',
+  'Mudbrick bonded in clay mortar':'mud brick','Shaft and burial chamber':'shaft','Burial chamber and sarcophagus':'burial chamber',
+  'Offering chapel and coffin chamber':'offering chapel','A broad causeway to the portal':'causeway',
+  'A freestanding pyramidion':'small pyramid','A taller battered superstructure':'battered sides',
+  'London and New York':'cleopatras needles','A stepped pyramid above a shaft':'step pyramid of djoser',
+  'Great Temple of Amun at Karnak':'134 giant columns','Luxor Temple':'opet festival',
+  'Tipi or teepee':'teepee','Yurt or ger':'yurts','Nigerian mud hut':'nigerian hut','Tumulus or barrow':'tumulus',
+  'Archaic single platform':'archaic ziggurat','Multistage rectangular tower':'two or more stages',
+  'Seven-stage square tower':'seven stages square','Tigris and Euphrates':'tigris','Belief in an afterlife':'life after death',
+  'Polytheism':'polytheistic','Divine kingship':'pharaoh','Seth':'set','Thoth':'thot','Chancellor':'chancelor',
+  'Senusret I':'senusret','Thutmose I':'thotmes i','Thutmose IV':'thotmes iv','Amenhotep III':'amenophis iii',
+  'Ramses II':'rameses ii','Core fill':'fill','Air shafts':'ventilation shafts','Robbers’ tunnel':'thieves tunnels',
+  'Original entrance':'entrance','Tura limestone casing':'original facing stone','Enclosure wall':'pyramid enclosure wall',
+  'Buried Pyramid of Sekhemkhet':'sekhemkhets','Layer Pyramid of Khaba':'khaba','Red Pyramid':'red north pyramid',
+  'Obelisk of Hatshepsut at Karnak':'obelisks of hatshepsut','Luxor Obelisk in Paris':'luxor obelisks',
+  'Unfinished Obelisk at Aswan':'unfinished obelisk','Tomb of Artaxerxes':'artaxerxes tomb','Gate of All Nations':'gate of xerxes',
+  'Amenemhat, called Ameni':'amenemhet','Horseshoe of trilithons':'horseshoe','A single three-sided cove':'cove',
+  'A columned palace front':'facade','A sign for zero':'zero','Hieroglyphic inscriptions':'hieroglyphics',
+  'Ka':'ka statue','Chapel and serdab':'sacrificial chapel','Pyramidion':'small pyramid','Cavetto':'gorge',
+  'Third Dynasty':'3rd dynasty','Fourth Dynasty':'4th dynasty','Fifth Dynasty':'5th dynasty','Sixth Dynasty':'6th dynasty',
+  'Nanna — Ur':'nanna','Anu — Uruk':'anu','Nabu — Borsippa':'nabu','Nefertari':'qv66','100 columns':'throne hall',
+  '72 columns':'apadana','134 columns':'134 giant columns','Sennefer':'tomb of sennefer','Androsphinx':'androsphinx',
+  'True pyramid':'straight sloped pyramid',
+  'Hypaethral court':'hypaethral court','Bark shrine':'chamber of the bark','Lunar observation':'astronomy',
+  'Sacrificial chapel':'offering chapel','Post and lintel':'post lintel',
+  'Arch and vault':'arch vault','Corbelling':'corbelled','Cantilever construction':'cantilever',
+  'Lamassu':'lamassu','Avenue of Sphinxes':'avenue of sphinxes','Stone socket':'pits','Osiride pillar':'osiris',
+  'Hathor-headed capital':'hathor headed','Papyriform capital':'papyrus','Bell capital':'bud bell','Bud capital':'bud bell',
+  'Palm capital':'palm type','Square pillar':'square pillars','Torus moulding':'torus','Bead moulding':'bead',
+  'Gorge or hollow moulding':'gorge','Hieroglyphic':'hieroglyphic script','Demotic':'demotic script','Ancient Greek':'ancient greek',
+  'Fertility':'lotus','Protection':'solar discs','Eternity':'spiral','Resurrection':'scarab'
+ }));
+ function source(q,o){
+  if(o.ref&&!/^HOA(?: ·|$)/.test(o.ref))return null;
+  const entry=o.correct?q.correct:q.others?.find(x=>x.label===o.label&&x.why===o.why)||q.others?.find(x=>x.label===o.label);
+  if(q.hoaEarly && ['Offering chapel','Ka'].includes(o.label))return byId['hoa-source-row-125'];
+  if(q.hoaEarly && !o.correct){
+   const row=entry?.row;
+   if(!row)return null;
+   const dest=o.label==='Limestone'&&row===41?41:o.label==='Stele'&&row===124?126:o.label==='Timber'&&row===87?49:redirect.get(o.label)||row;
+   return byId['hoa-source-row-'+dest];
+  }
+  return byId[entry?.sourceTopic||entry?.topic||(o.correct?q.topic:null)];
+ }
+ function bind(q,options){
+  for(const o of options){
+   const t=source(q,o);
+   if(t)o.studyRow=t.sourceRow;
+  }
+  return options;
+ }
+ function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+ function focus(t,label){
+  const rows=t.clue.split('\n'), key=norm(label), short=key.match(/^[kq]v\d+\b/)?.[0];
+  const aliases=[short,alias.get(label),key,key+'s',label==='Sun-dried mudbrick'?'sun dried':null].filter(Boolean);
+  for(const term of aliases){
+   const matches=rows.map((v,i)=>({i,x:norm(v).replace(/^\d+ /,'')})).filter(r=>(' '+r.x+' ').includes(' '+term+' '));
+   const hit=matches.find(r=>r.x===term)||matches.find(r=>r.x.startsWith(term+' '))||matches[0];
+   if(hit)return {line:hit.i,term};
+  }
+  return null;
+ }
+ function lesson(t,label,contextOnly=false){
+  const hit=contextOnly?null:focus(t,label),rows=hoaRelatedRows(t),head=hoaParent(t);
+  const title=hoaTitle(head);
+  const related=contextOnly||(!hit&&!norm(head.title).includes(norm(label)));
+  const caption=contextOnly?'HOA question context':related?'Related HOA notes':'HOA';
+  const content=rows.map(row=>{
+    const target=row===t&&hit?hit:null;
+    return '<section class="hn-row">'+hoaStudyText(row,target)+
+     (row.pictures||[]).filter(p=>p.src).map((p,i)=>'<a href="'+esc(p.src)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(p.src)+'" alt="'+esc(head.title)+' · illustration '+(i+1)+'"></a>').join('')+'</section>';
+  }).join('');
+  return '<p class="hn-era">'+esc(t.era)+'</p><article class="hn-sheet"><header><small>'+caption+' · Row '+t.sourceRow+'</small><h3>'+title+'</h3></header>'+content+'</article>';
+ }
+ function body(q,i,t){
+  const o=q.options[i],context=!t&&byId[q.topic];
+  return '<h2 id="hn-term" tabindex="-1">'+esc(o.label)+'</h2><div class="hn-definition">'+esc(o.why)+'</div>'+
+   (t?lesson(t,o.label):'<p class="hn-era">'+esc(o.ref||'Choice explanation')+'</p>'+(context?lesson(context,'',true):''))+
+   (t?'<details class="hn-chapter"><summary>Full chapter · '+esc(t.group)+'</summary><div></div></details>':'');
+ }
+ function link(i,o,index){
+  return '<button type="button" class="hn-link" data-action="hoaChoiceNote" data-value="'+i+'" data-question="'+index+'" aria-label="Go to study notes for '+esc(o.label)+'">Go to study notes <span aria-hidden="true">→</span></button>';
+ }
+ function open(index,choice){
+  const s=state.session;
+  if(subject.id!=='hoa'||s?.subject!=='hoa'||!Number.isInteger(s.answers[index])||(!s.done&&s.index!==index))return;
+  const q=activeQuestion(s,index);
+  if(!q?.options[choice])return;
+  const dialog=document.createElement('dialog');
+  dialog.className='hn-reader';dialog.setAttribute('aria-labelledby','hn-term');
+  dialog.innerHTML='<div class="hn-bar"><button type="button" class="hn-back">‹ Back to question '+(index+1)+'</button><span>Study notes</span></div><div class="hn-scroll"><div class="hn-switch" role="group" aria-label="Study each choice">'+q.options.map((o,j)=>'<button type="button" data-pick="'+j+'"><b>'+String.fromCharCode(65+j)+'</b> '+esc(o.label)+'</button>').join('')+'</div><div class="hn-content"></div></div>';
+  const panel=dialog.querySelector('.hn-content'),scroller=dialog.querySelector('.hn-scroll');
+  let version=0;
+  async function show(i){
+   const token=++version,o=q.options[i];
+   for(const b of dialog.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pick)===i));
+   let t=byId['hoa-source-row-'+o.studyRow];
+   // Older saved sessions kept only label and explanation. Restore the
+   // original option from its question family without reshuffling the quiz.
+   if(!t && (!o.ref||/^HOA(?: ·|$)/.test(o.ref))){
+    panel.textContent='Opening study notes…';
+    try{
+     if(!bank.length)await Promise.all(quizScripts('hoa').map(loadScript));
+     if(!dialog.isConnected||token!==version||subject.id!=='hoa')return;
+     const original=ensureBank().find(x=>x.id===q.id);
+     if(original)t=source(original,o);
+     if(!t)t=o.correct?byId[q.topic]:topics.find(r=>r.title===o.label&&r.clue===o.why);
+    }catch(e){
+     if(!dialog.isConnected||token!==version)return;
+     panel.innerHTML=body(q,i,null)+'<button class="secondary">Retry loading worksheet</button>';
+     panel.querySelector('button').onclick=()=>show(i);return;
+    }
+   }
+   panel.innerHTML=body(q,i,t);
+   const chapter=panel.querySelector('.hn-chapter');
+   if(chapter)chapter.ontoggle=()=>{
+    if(!chapter.open||chapter.dataset.loaded)return;
+    chapter.dataset.loaded='1';
+    chapter.querySelector('div').innerHTML=hoaEntryGroups(topics.filter(x=>x.group===t.group)).map(({head,rows})=>
+      '<details '+(rows.includes(t)?'open':'')+'><summary>'+esc(head.title)+'</summary>'+rows.map(x=>hoaStudyText(x)).join('')+'</details>').join('');
+   };
+   scroller.scrollTop=0;
+   const mark=panel.querySelector('.hn-match');
+   if(mark&&mark.getBoundingClientRect().bottom>scroller.getBoundingClientRect().bottom-48){
+     const sheet=panel.querySelector('.hn-sheet');
+     // Bring the matching passage forward, keeping the full, unmodified row below.
+     const preview=document.createElement('div');
+     preview.className='hn-preview';
+     if(mark.nodeName==='H4')preview.append(mark.parentElement.cloneNode(true));
+     else{
+      preview.append(mark.cloneNode(true));
+      if(mark.textContent.length<48&&mark.nextElementSibling?.classList.contains('hoa-line'))preview.append(mark.nextElementSibling.cloneNode(true));
+     }
+     const full=document.createElement('details');
+     full.innerHTML='<summary>Read full worksheet entry</summary>';
+     const rows=[...sheet.querySelectorAll('.hn-row')];sheet.append(preview,full);full.append(...rows);
+
+   }
+  }
+  dialog.querySelector('.hn-back').onclick=()=>dialog.close();
+  dialog.querySelector('.hn-switch').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)show(Number(b.dataset.pick))};
+  dialog.onclose=()=>dialog.remove();
+  root.append(dialog);dialog.showModal();show(choice);
+ }
+ return {source,bind,focus,body,link,open,norm};
+})();
+
 function questionOptions(q,difficulty){
+ const options=makeQuestionOptions(q,difficulty);
+ return subject.id==='hoa'?hoaChoiceNotes.bind(q,options):options;
+}
+function makeQuestionOptions(q,difficulty){
  if(q.hoaEarly)return hoaEarlyQuiz.options(q,difficulty,shuffle);
  const local=sameSubjectOptions(q,difficulty),right=local.find(o=>o.correct);
  const index={fire:3,green:4,comparative:5,hoa:11,toa:12}[subject.id];
@@ -964,7 +1192,7 @@ function quizPage(){
  '<div class="elimination-guide"><strong>Elimination</strong><span>'+removed.length+' / 2 used</span><small>'+(answered?'Question locked.':removed.length===2?'Choose one of the two remaining answers.':'Tap × beside a choice to remove it, or tap an answer to submit. Eliminating the correct answer counts as wrong.')+'</small></div>'+
  '<div class="stack">'+q.options.map((o,i)=>{
   const cut=removed.includes(i),cls=answered?(o.correct?'correct':a===i?'wrong':''):'';
-  return '<div class="choice-row '+(cut?'eliminated':'')+'"><button class="choice '+cls+'" data-action="answer" data-value="'+i+'" '+(answered||cut?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choice-content"><span class="option-label">'+quizText(o.label)+'</span>'+(cut?'<span class="removed-label">'+(o.correct?'Correct answer eliminated':'Eliminated')+'</span>':'')+((answered||cut)?'<span class="expl"><b class="option-source">'+esc(o.ref||subject.short)+'</b>'+quizText(o.why||byId[q.topic]?.clue||q.prompt)+'</span>':'')+'</div>'+(answered&&o.correct?'<span aria-label="Correct answer">✓</span>':'')+'</button><button class="eliminate-control" data-action="eliminate" data-value="'+i+'" aria-label="Eliminate choice '+String.fromCharCode(65+i)+'" '+(answered||cut||removed.length>=2?'disabled':'')+'><span aria-hidden="true">'+(cut?'✓':'×')+'</span><small>'+(cut?'Removed':'Eliminate')+'</small></button></div>'
+  return '<div class="choice-row '+(cut?'eliminated':'')+'"><button class="choice '+cls+'" data-action="answer" data-value="'+i+'" '+(answered||cut?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><div class="choice-content"><span class="option-label">'+quizText(o.label)+'</span>'+(cut?'<span class="removed-label">'+(o.correct?'Correct answer eliminated':'Eliminated')+'</span>':'')+((answered||cut)?'<span class="expl"><b class="option-source">'+esc(o.ref||subject.short)+'</b>'+quizText(o.why||byId[q.topic]?.clue||q.prompt)+'</span>':'')+'</div>'+(answered&&o.correct?'<span aria-label="Correct answer">✓</span>':'')+'</button>'+(s.subject==='hoa'&&answered?hoaChoiceNotes.link(i,o,s.index):'<button class="eliminate-control" data-action="eliminate" data-value="'+i+'" aria-label="Eliminate choice '+String.fromCharCode(65+i)+'" '+(answered||cut||removed.length>=2?'disabled':'')+'><span aria-hidden="true">'+(cut?'✓':'×')+'</span><small>'+(cut?'Removed':'Eliminate')+'</small></button>')+'</div>'
  }).join('')+'</div>'+
  (answered?'<div class="feedback '+(ok?'':'wrong')+'"><b>'+(badElimination?'Not quite. You eliminated the correct answer.':ok?'Correct!':'Not quite.')+'</b><p class="feedback-explanation">'+quizText(q.options.find(o=>o.correct).why)+'</p>'+(isComparison()?comparison.table(byId[q.topic]):subject.id==='green'&&byId[q.topic]?'<div class="meta">Original worksheet reference</div><p style="white-space:pre-wrap">'+esc(byId[q.topic].sourcePrompt)+'</p><p><b>Answer:</b> '+esc(byId[q.topic].answer)+'</p>':'')+'</div><button class="primary full" data-action="nextQuestion">'+(s.index===n-1?'See results':'Next question')+'</button>':'')
 }
@@ -988,7 +1216,7 @@ function result(){
  let title=review?(ok?'Mistake review complete':'Keep reviewing missed questions'):ok?'Passed!':'Not passed yet';
  let reward=prize?'<div class="award '+prize.toLowerCase()+'"><div class="medal-mark" aria-hidden="true">'+({Gold:'🥇',Silver:'🥈',Bronze:'🥉',Congrats:'🎉'}[prize])+'</div><h2>'+prize+(prize==='Congrats'?'!':' medal')+'</h2></div>':'';
  let action=pending?'<div class="recovery-steps"><b>'+(review&&ok?'Step 2 · Full quiz retake':'Step 1 · Review missed questions')+'</b><p>'+(review&&ok?'All missed questions are corrected. Now retake the original '+s.questions.length+' questions.':review?'Correct the remaining '+misses+' missed '+(misses===1?'question':'questions')+' before the full retake unlocks.':'You need at least 70% to pass this quiz. If you choose to retake it, review the '+misses+' missed '+(misses===1?'question':'questions')+' first, then retake the full quiz.')+'</p><button class="secondary full" data-action="followup">'+(review&&ok?'Start full retake':'Review '+misses+' missed '+(misses===1?'question':'questions'))+'</button><button class="primary full" data-action="go" data-value="quiz">New quiz</button><p class="note">Review is optional. You can start a new quiz anytime.</p></div>':'<div class="row"><button class="primary" data-action="go" data-value="quiz">New quiz</button><button class="secondary" data-action="mistakeQuiz">Retry mistakes</button></div>';
- root.innerHTML='<div class="card result-card"><span class="pill">'+(review?'Review round complete':'Quiz complete')+'</span>'+reward+'<h1 class="score">'+percentage(score,n)+'</h1><h3 class="'+(ok?'passed':'failed')+'">'+title+'</h3><p>'+score+' of '+n+' correct'+(review?' · review target 100%':' · passing score 70%')+'</p>'+action+'</div><h2>Review missed questions</h2>'+activeIndices(s).map((_,i)=>{const q=activeQuestion(s,i),a=q.options[s.answers[i]],c=q.options.find(o=>o.correct);return isCorrect(s,i)?'':'<div class="card" style="margin-bottom:10px">'+fireQuizContext(q)+'<b>'+quizText(q.prompt)+'</b><p class="meta">'+(a?.correct&&eliminated(s,i).includes(s.answers[i])?'Correct choice was eliminated: ':'Your answer: ')+esc(a?.label||'Unanswered')+'</p><div class="clue">Correct: '+quizText(c.label)+'<br>'+quizText(c.why)+'</div></div>'}).join('')+(score===n?'<div class="empty">Perfect score!</div>':'')
+ root.innerHTML='<div class="card result-card"><span class="pill">'+(review?'Review round complete':'Quiz complete')+'</span>'+reward+'<h1 class="score">'+percentage(score,n)+'</h1><h3 class="'+(ok?'passed':'failed')+'">'+title+'</h3><p>'+score+' of '+n+' correct'+(review?' · review target 100%':' · passing score 70%')+'</p>'+action+'</div><h2>Review missed questions</h2>'+activeIndices(s).map((_,i)=>{const q=activeQuestion(s,i),a=q.options[s.answers[i]],c=q.options.find(o=>o.correct);return isCorrect(s,i)?'':'<div class="card" style="margin-bottom:10px">'+fireQuizContext(q)+'<b>'+quizText(q.prompt)+'</b><p class="meta">'+(a?.correct&&eliminated(s,i).includes(s.answers[i])?'Correct choice was eliminated: ':'Your answer: ')+esc(a?.label||'Unanswered')+'</p><div class="clue">Correct: '+quizText(c.label)+'<br>'+quizText(c.why)+'</div>'+(s.subject==='hoa'?hoaChoiceNotes.link(q.options.indexOf(c),c,i):'')+'</div>'}).join('')+(score===n?'<div class="empty">Perfect score!</div>':'')
 }
 function mistakesPage(){const qs=bank.filter(q=>state.history[q.id]?.missed);root.innerHTML='<h1>Retry mistakes</h1><p class="sub">'+qs.length+' saved mistakes · '+esc(subject.short)+'</p><div class="row"><button class="primary" data-action="retrySaved">Retry remaining</button><button class="danger" data-action="deleteAllMistakes">Delete all</button></div><button class="secondary full" data-action="deleteSelected">Delete selected</button>'+qs.map(q=>'<div class="card"><label><input type="checkbox" data-mistake value="'+esc(q.id)+'"> '+quizText(q.prompt)+'</label><p>'+quizText(q.correct.label)+'</p><button class="danger" data-action="deleteMistake" data-value="'+esc(q.id)+'">Delete</button></div>').join('');}
 function progress(){const s=stats();root.innerHTML='<h1 style="margin:0">Your progress</h1><div class="statrow"><div class="stat"><b>'+fmt(s.correct,s.attempts)+'%</b><span>Accuracy</span></div><div class="stat"><b>'+s.studied+'</b><span>Studied</span></div><div class="stat"><b>'+s.mastered+'</b><span>Mastered cards</span></div></div><h2>Study coverage</h2><div class="card stack">'+unique(topics.map(t=>t.era)).map(e=>{const ts=topics.filter(t=>t.era===e),n=ts.filter(t=>state.completed[t.id]).length;return '<div><div class="between"><b>'+esc(e)+'</b><span class="count">'+n+'/'+ts.length+'</span></div><div class="quizhead" style="padding:0;border:0;margin:8px 0"><div class="bar"><i style="width:'+fmt(n,ts.length)+'%"></i></div></div></div>'}).join('')+'</div><h2>Quiz history</h2>'+(state.results.filter(r=>r.subject===subject.id).map(r=>'<div class="card between" style="margin-bottom:9px"><div><b>'+r.correct+' / '+r.total+' correct</b><div class="meta">'+new Date(r.date).toLocaleString()+(r.phase?' · '+(r.phase==='review'?'Mistake review':r.phase==='retake'?'Retake':'Quiz')+' · '+(r.award|| (r.passed?(r.phase==='review'?'Corrected':'Passed'):'Not passed')):'')+'</div></div><span class="pill">'+percentage(r.correct,r.total)+'</span></div>').join('')||'<div class="empty">Your completed quizzes will appear here.</div>')+'<button class="secondary full" data-action="go" data-value="settings">Backup & settings</button>'}
@@ -1014,11 +1242,11 @@ case 'hoaEarlyRange':{
 case 'resetQuizFilters':quizPrefs=defaults(topics);rememberQuiz();quizSetup();break;
 case 'fireEveryRow':if(isCodeSubject()){quizPrefs={...quizPrefs,laws:isComparison()?[...comparison.laws]:[],eras:unique(topics.map(t=>t.era)),format:'situational',length:topics.length,allItems:false};rememberQuiz();quizSetup();}break;
 case 'quizPreset':if(v==='all'){quizPrefs.allItems=true}else{quizPrefs.allItems=false;quizPrefs.length=Number(v)}rememberQuiz();quizSetup();break;
-case 'startQuiz':startQuiz();break;case 'topicQuiz':topicQuiz(b,v);break;case 'mistakeQuiz':go('mistakes');break;case 'retrySaved':startQuiz(true);break;case 'deleteMistake':if(state.history[v])state.history[v].missed=false;persist();render();break;case 'deleteSelected':{const ids=[...root.querySelectorAll('input[data-mistake]:checked')].map(x=>x.value);if(ids.length&&confirm('Delete selected mistakes?')){ids.forEach(id=>{if(state.history[id])state.history[id].missed=false});persist();render()}break;}case 'deleteAllMistakes':if(confirm('Clear all saved mistakes for this subject?')){bank.forEach(q=>{if(state.history[q.id])state.history[q.id].missed=false});persist();render()}break;case 'resume':resumeQuiz();break;case 'answer':answer(Number(v));break;case 'eliminate':eliminate(Number(v));break;case 'nextQuestion':nextQuestion();break;case 'followup':beginFollowup();break;
+case 'startQuiz':startQuiz();break;case 'topicQuiz':topicQuiz(b,v);break;case 'mistakeQuiz':go('mistakes');break;case 'retrySaved':startQuiz(true);break;case 'deleteMistake':if(state.history[v])state.history[v].missed=false;persist();render();break;case 'deleteSelected':{const ids=[...root.querySelectorAll('input[data-mistake]:checked')].map(x=>x.value);if(ids.length&&confirm('Delete selected mistakes?')){ids.forEach(id=>{if(state.history[id])state.history[id].missed=false});persist();render()}break;}case 'deleteAllMistakes':if(confirm('Clear all saved mistakes for this subject?')){bank.forEach(q=>{if(state.history[q.id])state.history[q.id].missed=false});persist();render()}break;case 'resume':resumeQuiz();break;case 'hoaChoiceNote':hoaChoiceNotes.open(Number(b.dataset.question),Number(v));break;case 'answer':answer(Number(v));break;case 'eliminate':eliminate(Number(v));break;case 'nextQuestion':nextQuestion();break;case 'followup':beginFollowup();break;
 case 'retryScreen':render();break;case 'reload':location.reload();break;case 'settings':go('settings');break;case 'export':persist();if(window.HOANative)window.HOANative.backupProgress();else{const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ALE-StudyHQ-Progress.json';a.click();URL.revokeObjectURL(url)}break;
 case 'import':if(window.HOANative)window.HOANative.restoreProgress();else{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>window.importHOAProgress(await i.files[0].text());i.click()}break;case 'reset':if(confirm('Reset all subjects, bookmarks, flashcards and quiz history?')){state=fresh();switchSubject(state.subject)}break;
 }});
-window.hoaBack=()=>{if(view==='home')return false;if(view==='detail')go(origin);else if(view==='quizrun')go('quiz');else go('home');return true};
+window.hoaBack=()=>{const note=root.querySelector('.hn-reader[open]');if(note){note.close();return true}if(view==='home')return false;if(view==='detail')go(origin);else if(view==='quizrun')go('quiz');else go('home');return true};
 
 function hoaColor(value,fallback='e9eef0'){return /^[0-9a-f]{6}$/i.test(value||'')?value:fallback}
 function hoaRich(text,spans,start=0,end=String(text).length){
@@ -1057,17 +1285,22 @@ function hoaBlockParts(text){
  }
  return parts;
 }
-function hoaStudyText(t){
+function hoaStudyText(t,focus=null){
  const text=String(t.clue||''),spans=t.hoaFormatting?.prompt||[];
  let out='',inSection=false;
+ let marked=false;
+ const lineStart=focus?text.split('\n').slice(0,focus.line).reduce((n,line)=>n+line.length+1,0):0;
+ const lineEnd=focus?text.indexOf('\n',lineStart):-1;
  for(const p of hoaBlockParts(text)){
+  const hit=focus&&!marked&&p.a>=lineStart&&(lineEnd<0||p.a<lineEnd)&&(' '+hoaChoiceNotes.norm(text.slice(p.a,p.z))+' ').includes(' '+focus.term+' ');
+  if(hit)marked=true;
   if(p.kind==='space'){out+='<div class="hoa-gap"></div>';continue;}
   if(p.kind==='numbered'){
    if(inSection)out+='</section>';
-   out+='<section class="hoa-subgroup"><h4>'+hoaRich(text,spans,p.a,p.z)+'</h4>';inSection=true;continue;
+   out+='<section class="hoa-subgroup"><h4'+(hit?' class="hn-match"':'')+'>'+hoaRich(text,spans,p.a,p.z)+'</h4>';inSection=true;continue;
   }
   const val=hoaRich(text,spans,p.a,p.z);
-  out+='<div class="hoa-line hoa-'+p.kind+'">'+val+'</div>';
+  out+='<div class="hoa-line hoa-'+p.kind+(hit?' hn-match':'')+'">'+val+'</div>';
  }
  if(inSection)out+='</section>';
  return '<div class="hoa-study-text">'+out+'</div>';
