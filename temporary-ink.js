@@ -38,6 +38,47 @@
     const count = app.querySelector('.quizhead .count,.rq-top b,.panel.stack .row b');
     return (count?.textContent || '')+'|'+(app.querySelector('#rq-num,#pp-num')?.value || '')+'|'+title.textContent;
   }
+  // Resolve the displayed choices when writing finishes. A match uses the
+  // actual answer button, including its original scoring and explanation code.
+  const choices='.choice-row button[data-action="answer"],.optrow button[data-act="answer"],.rq-line > button[data-pick]';
+  const available=b=>!b.disabled && !b.hasAttribute('aria-expanded');
+  function quizButtons() {
+    if (dialog || !window.aleInkMatch || document.hidden || document.querySelector('dialog[open],.toa-lightbox')) return null;
+    const buttons=Array.from(app.querySelectorAll(choices));
+    return buttons.length>=2 && buttons.some(available) ? buttons : null;
+  }
+  let batch=[], owner=null, gradeTimer=0, lastStroke=0;
+  function forgetWriting() {
+    clearTimeout(gradeTimer);
+    batch=[]; owner=null;
+  }
+  function gradeWriting() {
+    const buttons=quizButtons();
+    if (gesture || !buttons || buttons[0]!==owner || tap) return;
+    const labels=buttons.map(b=>(b.querySelector('.option-label') || b.querySelector(':scope > span'))?.textContent.trim() || '');
+    const candidate=buttons[window.aleInkMatch(batch.map(entry=>entry.points),labels)];
+    if (candidate && candidate.isConnected && available(candidate)) {
+      forgetWriting();
+      candidate.click();
+    }
+  }
+  function dotNearStem(g) {
+    return batch.slice(-5).some(({points})=>{
+      const a=points[0], b=points[points.length-1];
+      const h=Math.abs(a[1]-b[1]), top=a[1]<b[1]?a:b;
+      return h>=9 && Math.abs(a[0]-b[0])<h*.42 && Math.abs(top[0]-g.x)<Math.max(6,h*.32)
+        && g.y<top[1] && top[1]-g.y<h*.95;
+    });
+  }
+  function queueWriting(g) {
+    if (g.owner!==quizButtons()?.[0]) return forgetWriting();
+    if (owner!==g.owner || now()-lastStroke>3500) forgetWriting();
+    lastStroke=now();
+    owner=g.owner;
+    batch.push({points:g.points,mark:g.mark});
+    clearTimeout(gradeTimer);
+    gradeTimer=setTimeout(gradeWriting,1250);
+  }
   function bounds() {
     const top = (dialog?.querySelector('.hn-bar') || header)?.getBoundingClientRect().bottom || 0;
     const box = dialog?.getBoundingClientRect();
@@ -57,7 +98,7 @@
     ctx.setTransform(d,0,0,d,0,0);
     ctx.clearRect(0,0,w/d,h/d);
     ctx.save();
-    clip(bounds());
+    if (!marks.some(m=>m.screen)) clip(bounds());
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#ffda00';
@@ -104,6 +145,7 @@
     const fixed=element.closest(stable);
     const anchor=fixed || element.closest('p,li,td,th,h1,h2,h3,h4,.hoa-line,article,button,.card,.panel') || element;
     const mark={...data,index:fixed ? Array.from(app.querySelectorAll(stable)).indexOf(fixed) : -1};
+    if (gesture.owner && mark.path) mark.screen=true;
     bind(mark,anchor);
     gesture.mark=mark;
     marks.push(mark);
@@ -148,6 +190,7 @@
     if (!g || g.mark || !g.target.isConnected) return;
     const word=wordAt(g.x,g.y,true);
     if (!word) return;
+    forgetWriting();
     g.first=word;
     add({range:word.cloneRange()},word.startContainer.parentElement);
     capture(g);
@@ -171,7 +214,13 @@
     }
     const b=g.mark.anchor.getBoundingClientRect();
     const points=e.getCoalescedEvents?.();
-    for (const p of points?.length ? points : [e]) g.mark.path.lineTo(p.clientX-b.left,p.clientY-b.top);
+    for (const p of points?.length ? points : [e]) {
+      g.mark.path.lineTo(p.clientX-b.left,p.clientY-b.top);
+      if (g.points) {
+        const prev=g.points[g.points.length-1];
+        if (Math.hypot(p.clientX-prev[0],p.clientY-prev[1])>=1) g.points.push([p.clientX,p.clientY]);
+      }
+    }
     schedule();
   }
   function capture(g) {
@@ -215,7 +264,10 @@
     gesture=null;
     if (!g.mark) return;
     if (cancel) { marks.pop(); sync(); }
-    else remember(g.mark);
+    else {
+      remember(g.mark);
+      if (g.points && g.mark.path) queueWriting(g);
+    }
   }
   function notePen() {
     if (gesture?.kind==='touch') {
@@ -267,7 +319,12 @@
     point.up=true;
     if (tap.points.every(p=>p.up)) {
       tap=null;
-      if (marks.length) { marks.pop(); sync(); }
+      if (marks.length) {
+        const removed=marks.pop();
+        clearTimeout(gradeTimer);
+        if (batch[batch.length-1]?.mark===removed) batch.pop();
+        sync();
+      }
     }
     return true;
   }
@@ -285,13 +342,20 @@
       return;
     }
     if (gesture || e.button!==0) return;
+    const writing=e.pointerType==='pen' && quizButtons();
+    if (writing) clearTimeout(gradeTimer);
+    else forgetWriting();
     const margin=!dialog && e.pointerType==='pen' && e.target===document.body;
-    if (!margin && !(dialog || app).contains(e.target)) return;
+    if (!writing && !margin && !(dialog || app).contains(e.target)) return;
     if (e.target.closest('input,textarea,select,option,[contenteditable=true],.hn-bar')) return;
     const [l,t,r,b]=bounds();
-    if (e.clientX<l || e.clientX>r || e.clientY<t || e.clientY>b) return;
+    if (!writing && (e.clientX<l || e.clientX>r || e.clientY<t || e.clientY>b)) return;
     if (!marks.length) question=questionKey();
     gesture={id:e.pointerId,kind:e.pointerType,target:e.target,x:e.clientX,y:e.clientY,timer:setTimeout(hold,HOLD)};
+    if (writing) {
+      gesture.owner=writing[0];
+      gesture.points=[[e.clientX,e.clientY]];
+    }
   }
   function move(e) {
     if (e.pointerType==='touch') tapCheck(e);
@@ -317,7 +381,17 @@
     if (ignored.delete(e.pointerId) || undoTap) { block(e); suppress(e); return; }
     if (gesture?.id!==e.pointerId) return;
     // A short pen contact is a native tap. Never synthesize a second click.
-    if (!gesture.mark) { finish(); return; }
+    if (!gesture.mark) {
+      // A dot over a printed i or j can be a very short contact.
+      if (gesture.owner && batch.length && gesture.owner===owner && now()-lastStroke<1800 &&
+          dotNearStem(gesture)) {
+        queueWriting(gesture);
+        block(e);
+        suppress(e);
+      }
+      finish();
+      return;
+    }
     if (gesture.first) {
       if (Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>3) extend(e.clientX,e.clientY);
     } else draw(e);
@@ -354,6 +428,7 @@
   },false);
 
   function reset() {
+    forgetWriting();
     finish(true);
     marks=[];
     question='';
@@ -371,6 +446,7 @@
     (dialog || document.body).append(canvas);
   }
   new MutationObserver(changes=>{
+    if (owner && !owner.isConnected) forgetWriting();
     if (dialog!==reader()) { reset(); mount(); return; }
     if (!gesture && !marks.length) return;
     const replaced=changes.some(m=>m.removedNodes.length &&
@@ -385,8 +461,8 @@
     schedule();
   }).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
   for (const name of ['pagehide','popstate','hashchange']) listen(name,reset);
-  listen('blur',e=>{ if (e.target===window) { tap=null; finish(true); ignored.clear(); } });
-  for (const name of ['scroll','resize']) listen(name,()=>{ tap=null; schedule(); });
+  listen('blur',e=>{ if (e.target===window) { forgetWriting(); tap=null; finish(true); ignored.clear(); } });
+  for (const name of ['scroll','resize']) listen(name,()=>{ forgetWriting(); tap=null; schedule(); });
   listen('load',schedule);
   reset();
   mount();
