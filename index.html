@@ -392,6 +392,33 @@ body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline
 .bt-foot{display:block;width:fit-content;margin:auto;padding:10px 20px;color:var(--primary);font-weight:700;border:1px solid #b9d8cf;border-radius:10px;background:white}
 .bt-sheet:last-child{min-height:calc(100dvh / var(--reading-scale,1) - 180px)}
 .bt-title a{display:inline-block;color:#086958;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+.bt-items{max-width:820px;margin:auto}
+.bt-items .rq-tools select{flex:1 1 200px}
+.bt-items .rq-tools form{flex:1 0 155px;justify-content:flex-end}
+.bt-items #bt-number{flex:auto;max-width:120px}
+.bt-items summary,.bt-scans,.bt-return{display:block;color:#09665a;font-size:14px;font-weight:700;cursor:pointer;padding:10px 0}
+.bt-items summary{display:list-item}
+.bt-items .bt-find{margin:-7px 0 6px}
+.bt-items .bt-find input{width:100%;text-align:left;padding:6px 10px}
+.bt-results{max-height:36vh;overflow:auto}
+.bt-results button{display:block;width:100%;text-align:left;margin:5px 0;font-size:14px;font-weight:500}
+.bt-repeats:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bt-items .bt-repeats button{font-size:13px;flex:auto}
+.bt-items button[aria-pressed=true]{background:#e6f4f1;box-shadow:inset 0 0 0 2px #147465;color:#104f45}
+.bt-items button[aria-pressed=true] b{background:#14665d;color:white}
+.bt-items .jpt-text{white-space:pre-line;outline:none}
+.bt-items .jpt-text,.bt-items .rq-choice button span{-webkit-user-select:text;user-select:text}
+.bt-items .bt-written{display:block;font-weight:650}
+.bt-items textarea{display:block;width:100%;margin-top:8px;line-height:1.45;font-weight:400;font-family:inherit;font-size:16px;color:#153e32;resize:vertical;border-radius:10px;padding:12px;border:1px solid #bbd0ca}
+.bt-items .bt-save{margin:10px 0 14px}
+.bt-items .rq-controls{margin:0 0 10px}
+.bt-items .bt-source{border-top:1px solid #dceae5}
+.bt-items .bt-source img{display:block;width:100%;height:auto;max-height:none}
+.bt-figure{position:relative;overflow:hidden;margin:0 auto 14px}
+.bt-figure img{position:absolute;left:0;width:100%;height:auto;max-height:none;display:block;margin:0}
+.bt-return,.bt-scans{width:fit-content;text-decoration:underline;text-underline-offset:3px}
+.bt-items .bt-note p{margin:0 0 8px;font-size:15px}
+@media(max-width:490px){.bt-items #bt-number{max-width:none}.bt-items .rq-top,.bt-items .rq-inside{padding:12px}.bt-items .rq-choice button{padding:10px}}
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
@@ -705,13 +732,23 @@ function noteLink(num,j){return '<a class="note-jump" href="'+noteHref(num,j)+'"
 function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])(?:~(\d{1,3}-[A-D]))?$/.exec(location.hash)}
 
 function ppRoute(){return /^#(?:refresher-pp|pp-study-\d{1,3}-[A-D])$/.test(location.hash)}
-function btRoute(){return /^#refresher-bt(?:-(\d{1,3}))?$/.exec(location.hash)}
+function btRoute(){return /^#refresher-bt(?:-(\d{1,3}b?))?(-scan)?$/.exec(location.hash)}
 function refresherPage(){
   const bt=btRoute();
   if(bt){
     root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
     const box=root.querySelector('.bt-reader');
-    return import('./building-tech/reader.js?v=1').then(m=>m.mount(box,Number(bt[1]))).catch(error=>{
+    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/items.js?v=1')).then(m=>{
+      if(!box.isConnected)return;
+      if(!bt[2])return m.mount(box,bt[1]);
+      const back=document.createElement('a');
+      back.className='bt-return';
+      back.href='#refresher-bt'+(bt[1]?'-'+bt[1]:'');
+      back.textContent='‹ Back to questions';
+      box.before(back);
+      m.mount(box,parseInt(bt[1],10));
+      if(bt[1]?.endsWith('b'))box.querySelector('.bt-matches button:last-child')?.click();
+    }).catch(error=>{
       console.error(error);
       box.innerHTML='Building Tech could not load. <button type="button">Retry</button>';
       box.querySelector('button').onclick=()=>location.reload();
