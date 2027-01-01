@@ -102,7 +102,7 @@
     ctx.setTransform(d,0,0,d,0,0);
     ctx.clearRect(0,0,w/d,h/d);
     ctx.save();
-    if (!marks.some(m=>m.screen)) clip(bounds());
+    const viewport = bounds();
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#ffda00';
@@ -110,7 +110,16 @@
     for (const mark of marks) {
       if (!mark.anchor.isConnected || !mark.anchor.getClientRects().length) continue;
       if (mark.range && nativeHighlights) continue;
+      // Only an intentional stroke on a toolbar can paint there, and only
+      // while the page is at the scroll position where it was written.
+      if (mark.bar && (mark.scrollY !== window.scrollY || mark.scrollX !== window.scrollX)) continue;
       ctx.save();
+      if (mark.bar) {
+        const b = mark.bar.getBoundingClientRect();
+        clip([b.left,b.top,b.right,b.bottom]);
+      } else {
+        clip(viewport);
+      }
       for (const p of mark.clips) {
         const b = p.getBoundingClientRect();
         clip([b.left,b.top,b.right,b.bottom]);
@@ -149,7 +158,10 @@
     const fixed=element.closest(stable);
     const anchor=fixed || element.closest('p,li,td,th,h1,h2,h3,h4,.hoa-line,article,button,.card,.panel') || element;
     const mark={...data,index:fixed ? Array.from(app.querySelectorAll(stable)).indexOf(fixed) : -1};
-    if (gesture.owner && mark.path) mark.screen=true;
+    if (gesture.owner && mark.path) {
+      const bar = [header,nav].find(el => el?.contains(element));
+      if (bar) Object.assign(mark,{bar,scrollX:window.scrollX,scrollY:window.scrollY});
+    }
     bind(mark,anchor);
     gesture.mark=mark;
     marks.push(mark);
