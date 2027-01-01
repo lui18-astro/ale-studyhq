@@ -191,8 +191,7 @@
   }
 
   // Use the glyph nearest the contact, including a small margin above/below the text.
-  function wordAt(x,y,initial) {
-    const scope=dialog || app;
+  function wordAt(x,y,initial,scope=dialog || app) {
     const probes=initial ? [[0,0],[0,-9],[0,9],[8,0],[-8,0]] : [[0,0]];
     for (const [dx,dy] of probes) {
       const pos=document.caretPositionFromPoint?.(x+dx,y+dy);
@@ -223,6 +222,8 @@
     }
     return null;
   }
+  // The dictionary uses the same glyph hit test, including text outside the study pane.
+  window.aleWordAt=(x,y)=>wordAt(x,y,true,document.body);
   function hold() {
     const g=gesture;
     if (!g || g.mark || !g.target.isConnected) return;
@@ -390,6 +391,7 @@
   }
   function down(e) {
     if (e.isPrimary) blockedClicks.length=0;
+    if (e.target.closest('#ale-meaning')?.id==='ale-meaning') return;
     if (e.pointerType==='touch') {
       multiTouch=!e.isPrimary;
       tapStart(e);
