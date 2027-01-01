@@ -99,6 +99,7 @@ export async function mount(host,esc){
      else{a[n]=+pick;open=+pick}
     }else return
     save();draw()
+    if(pick!=null&&!done&&graded&&!removed.includes(+pick)&&+pick===k)window.aleCelebrate?.()
    }
  }
  save();draw()

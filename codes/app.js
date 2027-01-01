@@ -278,7 +278,8 @@ function respond(x,cut){
  if(x===k&&!cut){r.right++;delete prefs.miss[k]}
  else{r.errors.push(k);prefs.miss[k]=true}
  save();quizPage(false);
- $('verdict').scrollIntoView({block:'start'})
+ $('verdict').scrollIntoView({block:'start'});
+ if(x===k&&!cut)window.aleCelebrate?.();
 }
 function advance(){
  const r=currentRun();if(r.done||r.pick===null)return;

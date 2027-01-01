@@ -777,6 +777,7 @@ const showRefresherQuiz=(()=>{
           }else if(!done&&!removed.includes(index)){answers[n]=index;persist()}
           expanded=expanded===index?-1:index;
           draw();
+          if(!cutting&&!done&&graded&&!showBoth&&!discussion&&!removed.includes(index)&&index===right)window.aleCelebrate?.();
           const btn=host.querySelector('[data-pick="'+index+'"]');
           btn.focus({preventScroll:true});
           const card=btn.closest('.rq-choice'),box=card.getBoundingClientRect();

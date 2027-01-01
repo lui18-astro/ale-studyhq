@@ -384,7 +384,7 @@ function quizScripts(id){
 }
 function viewScripts(id,page){
  if(page==='quiz'||page==='mistakes')return quizScripts(id);
- if(page==='refresher'&&!ppRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=1':'refresher-notes.js?v=1'];
+ if(page==='refresher'&&!ppRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=2':'refresher-notes.js?v=1'];
  return [];
 }
 let renderId=0, switchId=0;
@@ -624,7 +624,7 @@ function refresherPage(){
   if(ppRoute()){
     root.innerHTML='<section class="rq-wrap" aria-labelledby="ref-title">'+refresherHeader(2)+'<div class="rq pp-quiz">Loading questions…</div></section>';
     const box=root.querySelector('.pp-quiz');
-    return import('./prof-prac.js?v=1').then(m=>m.mount(box,esc)).catch(err=>{
+    return import('./prof-prac.js?v=2').then(m=>m.mount(box,esc)).catch(err=>{
       console.error(err);
       box.innerHTML='Could not load the refresher. <button>Try again</button>';
       box.querySelector('button').onclick=()=>location.reload();
@@ -1244,7 +1244,7 @@ function quizPage(){
  }).join('')+'</div>'+
  (answered?'<div class="feedback '+(ok?'':'wrong')+'"><b>'+(badElimination?'Not quite. You eliminated the correct answer.':ok?'Correct!':'Not quite.')+'</b><p class="feedback-explanation">'+quizText(q.options.find(o=>o.correct).why)+'</p>'+(isComparison()?comparison.table(byId[q.topic]):subject.id==='green'&&byId[q.topic]?'<div class="meta">Original worksheet reference</div><p style="white-space:pre-wrap">'+esc(byId[q.topic].sourcePrompt)+'</p><p><b>Answer:</b> '+esc(byId[q.topic].answer)+'</p>':'')+'</div><button class="primary full" data-action="nextQuestion">'+(s.index===n-1?'See results':'Next question')+'</button>':'')
 }
-function recordAnswer(s,i,ok){const q=activeQuestion(s,s.index);s.answers[s.index]=i;const h=state.history[q.id]||{total:0,correct:0,missed:false,topic:q.topic};h.total++;h.lastAnsweredAt=Date.now();if(ok)h.correct++;h.missed=!ok;state.history[q.id]=h;persist();quizPage()}
+function recordAnswer(s,i,ok){const q=activeQuestion(s,s.index);s.answers[s.index]=i;const h=state.history[q.id]||{total:0,correct:0,missed:false,topic:q.topic};h.total++;h.lastAnsweredAt=Date.now();if(ok)h.correct++;h.missed=!ok;state.history[q.id]=h;persist();quizPage();if(ok)window.aleCelebrate?.()}
 function answer(i){const s=state.session,q=s&&!s.done&&activeQuestion(s,s.index);if(!q||Number.isInteger(s.answers[s.index])||!q.options[i]||eliminated(s,s.index).includes(i))return;recordAnswer(s,i,q.options[i].correct)}
 function eliminate(i){const s=state.session,q=s&&!s.done&&activeQuestion(s,s.index);if(!q||Number.isInteger(s.answers[s.index])||!q.options[i])return;const list=eliminated(s,s.index);if(list.includes(i)||list.length>=2)return;s.eliminations||={};s.eliminations[s.index]=[...list,i];if(q.options[i].correct)recordAnswer(s,i,false);else{persist();quizPage()}}
 function nextQuestion(){const s=state.session;if(!s||s.done||!Number.isInteger(s.answers[s.index]))return;if(s.index+1>=roundTotal(s))finish();else{s.index++;persist();go('quizrun')}}
@@ -1444,6 +1444,7 @@ body:has(> #app > .fire-layout)>#app{display:flex;flex-direction:column;flex:1 1
 .hoa-continuation{border-top:1px solid #dce5df}
 @media(max-width:600px){.hoa-subgroup{padding:10px 9px}.hoa-subgroup h4{font-size:15px}.hoa-study-text{line-height:1.65}}
 </style>
+<script src="answer-celebration.js?v=1"></script>
 <script src="quiz-writing.js?v=2"></script>
 <script src="temporary-ink.js?v=5"></script>
 </body></html>
