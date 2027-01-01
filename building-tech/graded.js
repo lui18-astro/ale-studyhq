@@ -104,7 +104,7 @@ export async function mount(host,id){
     const section=sections[r.section]
     const title=number(r)+' · JPT p. '+r.p
     const goNotes=j=>`<button class="bt-to-notes" data-notes="${j}">Go to Study Notes${j<0?'':' · '+letter(j)} ↗</button>`
-    const caption=j=>[j===r.a?'✓ Correct':'',j===pick?'Yours':'',cuts.includes(j)?'Eliminated':''].filter(Boolean).join(' · ')
+    const caption=j=>[done&&j===r.a?'✓ Correct':'',j===pick?'Yours':'',cuts.includes(j)?'Eliminated':''].filter(Boolean).join(' · ')
     function describe(j){
       const detail=definitions[r.why[j]]
       if(detail)return esc(detail)

@@ -766,7 +766,7 @@ function refresherPage(){
   if(bt){
     root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
     const box=root.querySelector('.bt-reader');
-    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/graded.js?v=1')).then(m=>{
+    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/graded.js?v=2')).then(m=>{
       if(!box.isConnected)return;
       if(!bt[2])return m.mount(box,bt[1]);
       const back=document.createElement('a');
