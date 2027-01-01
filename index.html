@@ -447,6 +447,49 @@ body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline
 .bt-items .rq-controls:empty{display:none}
 @media(max-width:460px){.bt-items .rq-line>button[data-pick]{flex-wrap:wrap}.bt-items .rq-line>button[data-pick] span{min-width:66px}.bt-items .rq-line button small{max-width:100%}}
 
+
+/* Pritzker archive and refresher */
+.rq-head .rq-tabs{flex-wrap:wrap;max-width:100%}
+.rq-head .rq-tabs a{flex:1 1 auto}
+@container(max-width:760px){.rq-head .rq-tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rq-head .rq-tabs a:last-child{grid-column:1/-1}}
+.prize .pz-heading,.pz-intro,.pz-bottom,.pz-resume{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.prize .pz-heading h2{font-size:clamp(20px,3vw,25px);line-height:1.2;margin:0;letter-spacing:-.6px}
+.prize a{font-weight:650;color:#09665b;text-underline-offset:3px}
+.prize .pz-switch{display:flex;border:1px solid #accbc4;border-radius:10px;background:#fff;overflow:hidden}
+.prize .pz-switch a{padding:10px 18px;text-decoration:none;text-align:center;flex:1}
+.pz-switch [aria-current]{background:#0e6056;color:white!important}
+.pz-intro{font-size:14px;color:#30514d}
+.pz-filter,.pz-fields{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.prize .pz-filter input{flex:2 1 260px;text-align:left;padding:8px 12px;font-weight:450}
+.pz-filter select,.pz-filter button{flex:1 1 124px!important}
+.prize .pz-hint,.pz-bottom small{font-size:13px;color:#49625e;line-height:1.5;margin:10px 0}
+.pz-count{font-size:13px;color:#31534f;font-weight:700;margin:8px 0}
+.pz-list{border:1px solid #d1dfdb;overflow:hidden;border-radius:14px;background:white}
+.pz-list>p,.pz-list>button{margin:14px}
+.pz-row{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;padding:16px 14px;border-bottom:1px solid #d6e4df;gap:10px}
+.pz-list .pz-row:nth-child(even){background:#f7fbfa}
+.pz-list .pz-row:last-child{border-bottom:none}
+.pz-year{font-size:20px;font-weight:750;font-variant-numeric:tabular-nums;color:#07544b;background:#e3f2ec;padding:6px;text-align:center;border-radius:8px}
+.pz-architect h3{font-size:18px;margin:0 0 3px;line-height:1.25;color:#142f34}
+.pz-architect+.pz-architect{margin-top:12px}
+.pz-architect span{color:#475f60}
+.pz-day{margin-top:5px;font-weight:650;color:#365c52;font-size:13px}
+.pz-detail summary{font-size:13px;padding:9px 0 3px}
+.pz-detail p{margin:8px 0}
+.pz-detail a{display:block;padding:4px 0;font-size:14px}
+.pz-fields label{flex:1 1 145px;min-width:0;font-size:14px;font-weight:650;color:#30514d}
+.pz-fields select{display:block;margin-top:5px;width:100%;font-size:15px}
+.pz-answer,.pz-resume{padding:12px;border-radius:10px;background:#e6f5ef;color:#104b41}
+.pz-answer.pz-miss{background:#fff1ec;color:#62281e}
+.pz-answer p{font-size:16px;font-weight:700;margin:5px 0}
+.prize .pz-note{display:block;width:fit-content;margin-top:9px;border:1px solid #bad1cb;background:white;color:#0d6258;border-radius:8px;padding:6px 10px;font-size:14px;min-height:38px}
+.prize .rq-copy{max-height:none}
+.pz-bottom{margin:12px 0 0}
+.pz-review{padding:6px 0 10px;border-bottom:1px solid #cadad6}
+.prize .rq-inside .pz-row{margin:10px 0;padding-left:0;padding-right:0}
+@media(max-width:540px){.pz-switch{width:100%}.pz-row{padding:13px 10px;grid-template-columns:56px minmax(0,1fr)}.pz-year{font-size:17px;padding:5px 2px}.pz-architect h3{font-size:16px}.pz-architect{font-size:14px}.prize .rq-line>button[data-pick]{flex-wrap:wrap}.prize .rq-line button span{min-width:80px}.prize .rq-line button small{max-width:100%}.prize .pz-fields label:first-child{flex-basis:100%}}
+
+
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
@@ -524,7 +567,7 @@ function quizScripts(id){
 }
 function viewScripts(id,page){
  if(page==='quiz'||page==='mistakes')return quizScripts(id);
- if(page==='refresher'&&!ppRoute()&&!btRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=2':'refresher-notes.js?v=1'];
+ if(page==='refresher'&&!ppRoute()&&!btRoute()&&!prizeRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=2':'refresher-notes.js?v=1'];
  return [];
 }
 let renderId=0, switchId=0;
@@ -746,7 +789,7 @@ function legacyBuildBank(ts){if(subject.id==='egy')return ts.map(t=>({id:t.id+'-
 const stats=()=>{const history=Object.entries(state.history).filter(([id])=>(bank.length?bank.some(q=>q.id===id):topics.some(t=>id.startsWith(t.id+'-')))).map(([,x])=>x);return {studied:topics.filter(t=>state.completed[t.id]).length,seen:history.length,attempts:history.reduce((s,h)=>s+h.total,0),correct:history.reduce((s,h)=>s+h.correct,0),mistakes:history.filter(h=>h.missed).length,bookmarks:topics.filter(t=>state.bookmarks[t.id]).length,mastered:topics.filter(t=>state.flash[t.id]?.known).length}};
 function refresherHeader(quiz){
   return '<div class="rq-head"><h1 id="ref-title">Refresher</h1><div class="rq-tabs" role="group" aria-label="Refresher sections">'+
-    [['#refresher-hoa-5','HOA Notes'],['#refresher-625','HOA + TOA Quiz · 1–625'],['#refresher-pp','Prof Prac + Bldg Laws · 1–428'],['#refresher-bt','Building Tech · 1–620']].map(([url,title],i)=>'<a href="'+url+'"'+(i===Number(quiz)?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</div></div>';
+    [['#refresher-hoa-5','HOA Notes'],['#refresher-625','HOA + TOA Quiz · 1–625'],['#refresher-pp','Prof Prac + Bldg Laws · 1–428'],['#refresher-bt','Building Tech · 1–620'],['#refresher-pritzker','Pritzker Prize']].map(([url,title],i)=>'<a href="'+url+'"'+(i===Number(quiz)?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</div></div>';
 }
 function noteTabs(active){
  return '<nav class="study-links" aria-label="HOA notes"><a href="#refresher-hoa-5" '+(!active?'aria-current="page"':'')+'>Photo notes</a><a href="#hoa-study-1-A" '+(active?'aria-current="page"':'')+'>Study Notes</a></nav>';
@@ -761,7 +804,19 @@ function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])(?:~(\d{
 
 function ppRoute(){return /^#(?:refresher-pp|pp-study-\d{1,3}-[A-D])$/.test(location.hash)}
 function btRoute(){return /^#refresher-bt(?:-(\d{1,3}b?))?(-scan)?$/.exec(location.hash)}
+function prizeRoute(){return /^#refresher-pritzker(?:-quiz)?$/.test(location.hash)}
 function refresherPage(){
+  if(prizeRoute()){
+    root.innerHTML='<section class="rq-wrap" aria-labelledby="ref-title">'+refresherHeader(4)+'<div class="rq prize">Opening the Pritzker Prize archive…</div></section>'
+    const slot=root.querySelector('.prize')
+    return import('./pritzker.js?v=1').then(m=>{
+      if(slot.isConnected)m.mount(slot,location.hash.endsWith('-quiz'))
+    }).catch(e=>{
+      console.error(e)
+      slot.innerHTML='Could not open the prize archive. <button>Retry</button>'
+      slot.querySelector('button').onclick=()=>location.reload()
+    })
+  }
   const bt=btRoute();
   if(bt){
     root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
@@ -799,11 +854,11 @@ function navRender(){nav.innerHTML=[['home','⌂','Home'],['timeline','▤','Stu
 const LOCATION_KEY=KEY+'-location';
 let locationTimer;
 function saveLocation(){if(!subject||root.querySelector('.loading'))return;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({subject:subject.id,view,detailId,origin,era,filter,flashEra,scroll:window.scrollY,pane:root.querySelector('.fire-content')?.scrollTop||0,side:root.querySelector('.fire-topic-tabs')?.scrollTop||0,expanded:[...root.querySelectorAll('.toa-expand[open]')].map(x=>x.dataset.topic)}))}catch(e){}}
-function restoreLocation(){if((btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
-window.addEventListener('hashchange',()=>{if(subject&&(btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
+function restoreLocation(){if((prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
+window.addEventListener('hashchange',()=>{if(subject&&(prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
 window.addEventListener('pagehide',saveLocation);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocation()});root.addEventListener('toggle',()=>{if(subject)saveLocation()},true);document.addEventListener('scroll',()=>{clearTimeout(locationTimer);locationTimer=setTimeout(saveLocation,250)},true);
 window.addEventListener('hashchange',()=>{if(location.hash==='#comparative-quiz'){history.replaceState(history.state,'',location.pathname+location.search);switchSubject('comparative','quiz')}});
-function go(v){++switchId;if((btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
+function go(v){++switchId;if((prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
 function render(){
  navRender();
  if(waitForScreen(viewScripts(subject.id,view)))return;
@@ -822,7 +877,7 @@ function batchShortcut(){
 function codeSubjectCards(){
  return extraCodeSubjects.map(([i,t,n,q])=>'<a class="card between subject-link" href="codes/?v=case1#'+i+'/study"><div><h3>'+esc(t)+'</h3><div class="meta">'+esc(n)+' · '+q+' questions</div></div><span class="pill">Study</span></a>').join('')
 }
-function home(){const s=stats();root.innerHTML='<div class="chips all-subjects" aria-label="Study subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="subject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('study')+'</div>'+batchShortcut()+'<div class="hero"><span class="eyebrow">ALE Review · '+esc(subject.short)+'</span><h1>'+esc(subject.name)+'</h1><p>'+(isComparison()?'Compare the requirements in five building laws. Review worksheet entries and practice direct and situational questions.':subject.id==='green'?'Study all 107 Green Building Code worksheet entries, with practical questions and source notes.':subject.id==='fire'?'Study the uploaded Fire Code requirements and definitions.':'Connect the style, period, architect and structure. Learn first, then recall without clues.')+'</p><div class="between"><b>'+s.studied+' / '+topics.length+' items studied</b><b>'+fmt(s.studied,topics.length)+'%</b></div><div class="bar"><i style="width:'+fmt(s.studied,topics.length)+'%"></i></div><button class="primary lime full" style="margin-top:18px" data-action="continue">Continue studying</button></div><div class="statrow"><div class="stat"><b>'+topics.length+'</b><span>Study topics</span></div><div class="stat"><b>'+(bankCache.has(subject.id)?bank.length:'Ready')+'</b><span>Quiz questions</span></div><div class="stat"><b>'+fmt(s.correct,s.attempts)+'%</b><span>Quiz accuracy</span></div></div><h2>Study tools</h2><div class="grid">'+tile('▤','Study lessons','Browse subject topics','go','timeline')+tile('◫','Flashcards','Active recall and mastery tracking','go','flash')+tile('✓','Practice quizzes','Shuffled questions with explanations','go','quiz')+tile('↻','Retry mistakes',''+s.mistakes+' questions need review','mistakeQuiz')+tile('☆','Saved topics',''+s.bookmarks+' bookmarked topics','go','bookmarks')+tile('▥','Study progress','Review accuracy and quiz history','go','progress')+'</div><h2>Subjects</h2><div class="stack">'+catalog.subjects.map(x=>'<button class="card between" data-action="subject" data-value="'+esc(x.id)+'"><div><h3>'+esc(x.name)+'</h3><div class="meta">'+x.topics.length+' topics</div></div><span class="pill">'+(x.id===subject.id?'Active':'Study')+'</span></button>').join('')+codeSubjectCards()+'</div>'}
+function home(){const s=stats();root.innerHTML='<div class="chips all-subjects" aria-label="Study subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="subject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('study')+'<a class="chip" style="text-decoration:none" href="#refresher-pritzker">Pritzker Prize</a></div>'+batchShortcut()+'<div class="hero"><span class="eyebrow">ALE Review · '+esc(subject.short)+'</span><h1>'+esc(subject.name)+'</h1><p>'+(isComparison()?'Compare the requirements in five building laws. Review worksheet entries and practice direct and situational questions.':subject.id==='green'?'Study all 107 Green Building Code worksheet entries, with practical questions and source notes.':subject.id==='fire'?'Study the uploaded Fire Code requirements and definitions.':'Connect the style, period, architect and structure. Learn first, then recall without clues.')+'</p><div class="between"><b>'+s.studied+' / '+topics.length+' items studied</b><b>'+fmt(s.studied,topics.length)+'%</b></div><div class="bar"><i style="width:'+fmt(s.studied,topics.length)+'%"></i></div><button class="primary lime full" style="margin-top:18px" data-action="continue">Continue studying</button></div><div class="statrow"><div class="stat"><b>'+topics.length+'</b><span>Study topics</span></div><div class="stat"><b>'+(bankCache.has(subject.id)?bank.length:'Ready')+'</b><span>Quiz questions</span></div><div class="stat"><b>'+fmt(s.correct,s.attempts)+'%</b><span>Quiz accuracy</span></div></div><h2>Study tools</h2><div class="grid">'+tile('▤','Study lessons','Browse subject topics','go','timeline')+tile('◫','Flashcards','Active recall and mastery tracking','go','flash')+tile('✓','Practice quizzes','Shuffled questions with explanations','go','quiz')+tile('↻','Retry mistakes',''+s.mistakes+' questions need review','mistakeQuiz')+tile('☆','Saved topics',''+s.bookmarks+' bookmarked topics','go','bookmarks')+tile('▥','Study progress','Review accuracy and quiz history','go','progress')+'</div><h2>Subjects</h2><div class="stack">'+catalog.subjects.map(x=>'<button class="card between" data-action="subject" data-value="'+esc(x.id)+'"><div><h3>'+esc(x.name)+'</h3><div class="meta">'+x.topics.length+' topics</div></div><span class="pill">'+(x.id===subject.id?'Active':'Study')+'</span></button>').join('')+codeSubjectCards()+'</div>'}
 function eraOptions(selected){return unique(['All',...topics.map(t=>t.era)]).map(x=>'<option '+(x===selected?'selected':'')+' value="'+esc(x)+'">'+esc(x==='All'?(isCodeSubject()?'All sections':'All periods'):x)+'</option>').join('')}
 function toaEmphasis(value){
  const str=String(value).trim();
@@ -955,7 +1010,7 @@ function filterSummary(){const c=countStatus();const count=$('quizAvailable'),st
 function quizText(value){return isComparison()?comparison.highlight(value):esc(value)}
 function checkGroup(title,key,options){const picked=quizPrefs[key];return '<section class="quiz-section"><div class="between"><h3>'+esc(title)+' <span class="selection-count">'+picked.length+'/'+options.length+'</span></h3><div class="group-tools"><button class="text-button" data-action="selectAllQuiz" data-value="'+key+'">Select all</button><button class="text-button" data-action="clearQuiz" data-value="'+key+'">Clear</button></div></div><div class="quiz-checkgrid">'+options.map(([v,n])=>'<label class="quiz-check"><input type="checkbox" data-quiz-group="'+key+'" value="'+esc(v)+'" '+(picked.includes(v)?'checked':'')+'><span>'+quizText(n)+'</span></label>').join('')+'</div></section>'}
 function radioOptions(title,key,options){return '<section class="quiz-section"><h3>'+esc(title)+'</h3><div class="quiz-radio-grid">'+options.map(([v,n,info])=>'<label class="quiz-radio"><input type="radio" name="'+key+'" data-quiz-group="'+key+'" value="'+v+'" '+(quizPrefs[key]===v?'checked':'')+'><span><b>'+esc(n)+'</b><small>'+esc(info)+'</small></span></label>').join('')+'</div></section>'}
-function quizSetup(){const s=state.session,eras=unique(topics.map(t=>t.era));root.innerHTML='<div class="chips all-subjects" aria-label="Quiz subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="quizSubject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('quiz')+'</div>'+batchShortcut()+'<div class="between"><h1 style="margin:0">Build your quiz</h1><button class="text-button" data-action="resetQuizFilters">Reset filters</button></div>'+(isComparison()?comparison.controls():'<p class="sub">Select the periods and question types you want to practice. Your preferences are saved for this subject.</p>')+
+function quizSetup(){const s=state.session,eras=unique(topics.map(t=>t.era));root.innerHTML='<div class="chips all-subjects" aria-label="Quiz subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="quizSubject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('quiz')+'<a class="chip" style="text-decoration:none" href="#refresher-pritzker-quiz">Pritzker Prize</a></div>'+batchShortcut()+'<div class="between"><h1 style="margin:0">Build your quiz</h1><button class="text-button" data-action="resetQuizFilters">Reset filters</button></div>'+(isComparison()?comparison.controls():'<p class="sub">Select the periods and question types you want to practice. Your preferences are saved for this subject.</p>')+
  (hasFollowup(s)?'<div class="card recovery-card"><h3>Optional mistake review and retake</h3><p class="sub">Continue reviewing this quiz, or start a new one below. Starting a new quiz replaces this session; completed scores and mistake history remain saved.</p><button class="primary full" data-action="resume">'+(s.done?"Continue review or retake":"Resume "+(s.phase==="review"?"mistake review":"retake"))+'</button></div>':s&&!s.done?'<div class="card between" style="margin:14px 0"><div><h3>Unfinished quiz</h3><div class="meta">'+(s.index+1)+' / '+roundTotal(s)+' questions</div></div><button class="primary" data-action="resume">Resume</button></div>':'')+
  '<div class="quiz-builder">'+
  '<div class="card quiz-options">'+(subject.id==='hoa'?'<button class="secondary full" style="margin-bottom:12px" data-action="hoaEarlyRange">Full quiz · General through Egyptian Architecture</button>':'')+(isComparison()?checkGroup('Laws','laws',comparison.laws.map(x=>[x,x])):'')+checkGroup(isCodeSubject()?'Sections':'Historical periods','eras',eras.map(e=>[e,e]))+(isCodeSubject()?'<p class="note">Every worksheet row has an applied-context question. Choose one situation per row for full coverage, or select all available questions.</p>':checkGroup('Question focus','focuses',FOCUSES))+radioOptions('Difficulty','difficulty',DIFFICULTIES)+radioOptions('Question type','format',FORMATS)+
@@ -1571,7 +1626,7 @@ function hoaPageMarkup(batch){
 }
 function hoaMigrateEra(e){if(e==='All'||String(e).startsWith('hoa-group:')||topics.some(t=>t.era===e))return e;return topics.find(t=>t.legacyEra===e)?.era||'All'}
 
-async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openComparison=location.hash==='#comparative-quiz';const id=openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openComparison?'quiz':(btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
+async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openComparison=location.hash==='#comparative-quiz';const id=openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openComparison?'quiz':(prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
  for(const file of viewScripts(id,initialView))loadScript(file).catch(()=>{});
  await loadSubject(id);selectSubject(id);if(openComparison){history.replaceState(history.state,'',location.pathname+location.search);go('quiz')}else restoreLocation()}catch(e){root.innerHTML='<div class="card"><h2>Could not load study content</h2><p>'+esc(e.name==='AbortError'?'Download timed out. Check your connection and retry.':e.message)+'</p><button class="primary" data-action="reload">Try again</button></div>'}}
 if(typeof module!=='undefined')module.exports={buildBank,unique,works,valid,fresh,defaults,normalizePrefs,takeBalanced};else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
