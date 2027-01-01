@@ -419,6 +419,34 @@ body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline
 .bt-return,.bt-scans{width:fit-content;text-decoration:underline;text-underline-offset:3px}
 .bt-items .bt-note p{margin:0 0 8px;font-size:15px}
 @media(max-width:490px){.bt-items #bt-number{max-width:none}.bt-items .rq-top,.bt-items .rq-inside{padding:12px}.bt-items .rq-choice button{padding:10px}}
+.bt-items .bt-info{margin:-5px 0 10px;font-size:14px}
+.bt-items .bt-info summary{font-size:13px;padding:6px 0}
+.bt-info p,.bt-result p{margin:6px 0;line-height:1.55}
+.bt-items .bt-result{background:#fff7de;border-left:4px solid #b88723;padding:12px;border-radius:9px;overflow-wrap:anywhere}
+.bt-items .bt-correct{background:#e8f7ef;border-color:#137356}
+.bt-items .bt-incorrect{background:#fff2f1;border-color:#b74c47}
+.bt-items .bt-incorrect>b{color:#9a302d}
+.bt-items .bt-key,.bt-items .bt-correct>b{color:#085c42;font-weight:750;font-size:16px}
+.bt-items .rq-feedback{outline:none;font-size:15px}
+.bt-items .rq-feedback small{display:block;margin-top:6px}
+.bt-items .bt-to-notes{font-size:14px;min-height:38px;padding:7px 10px;background:white;border:1px solid #9cc5b9;color:#085c51;width:fit-content;border-radius:8px}
+.bt-items .rq-choice .rq-copy{max-height:none}
+.bt-items .rq-choice small{overflow-wrap:anywhere}
+.bt-items [hidden]{display:none!important}
+.bt-study{line-height:1.55;overflow-wrap:anywhere}
+.bt-study .rq-top h2{margin:8px 0 0}
+.bt-study .rq-inside p{margin:4px 0 12px;white-space:pre-line}
+.bt-study .rq-inside h3{font-size:17px;color:#104b43;margin:18px 0 5px}
+.bt-study .bt-focus{padding:12px;margin-top:14px;background:#eaf5f1;border-radius:10px}
+.bt-study .bt-focus p{margin-bottom:0}
+.bt-study li{margin-bottom:6px}
+.bt-study ul{padding-left:20px;font-size:14px}
+.bt-study details{border-top:1px solid #d1ded9}
+.bt-study [data-back]:last-child,.bt-items [data-review]{margin-top:12px}
+.bt-items .bt-figure{margin-top:10px}
+.bt-items .rq-controls:empty{display:none}
+@media(max-width:460px){.bt-items .rq-line>button[data-pick]{flex-wrap:wrap}.bt-items .rq-line>button[data-pick] span{min-width:66px}.bt-items .rq-line button small{max-width:100%}}
+
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
@@ -738,7 +766,7 @@ function refresherPage(){
   if(bt){
     root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
     const box=root.querySelector('.bt-reader');
-    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/items.js?v=1')).then(m=>{
+    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/graded.js?v=1')).then(m=>{
       if(!box.isConnected)return;
       if(!bt[2])return m.mount(box,bt[1]);
       const back=document.createElement('a');
