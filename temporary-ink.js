@@ -15,7 +15,7 @@
     '::highlight(ale-study-ink){background-color:rgba(255,230,0,.50);color:inherit}',
     '#app{-webkit-touch-callout:none}',
     '#app :is(input,textarea,[contenteditable=true]){-webkit-touch-callout:default}',
-    'html.ale-pen-near #app,html.ale-pen-near #app *{touch-action:pinch-zoom!important}'
+    'html.ale-pen-near #app,html.ale-pen-near #app *{touch-action:none!important}'
   ].join('\n');
   document.head.append(style);
   const nativeHighlights = window.CSS?.highlights && window.Highlight ? new Highlight() : null;
@@ -395,6 +395,12 @@
       tapStart(e);
     }
     if (e.pointerType==='pen') { tap=null; notePen(); }
+    if (e.pointerType==='touch') {
+      if (e.isPrimary) contacts.clear();
+      contacts.set(e.pointerId,e);
+      if (contacts.size>2) endPinch();
+      else if (contacts.size===2) startPinch([...contacts.values()]);
+    }
     if (e.pointerType==='touch' && penActive()) {
       if (gesture?.kind==='pen' || Math.max(e.width,e.height)>36) palms.add(e.pointerId);
       ignored.add(e.pointerId);
@@ -422,7 +428,11 @@
     }
   }
   function move(e) {
-    if (e.pointerType==='touch') tapCheck(e);
+    if (e.pointerType==='touch') {
+      tapCheck(e);
+      if (contacts.has(e.pointerId)) contacts.set(e.pointerId,e);
+      if (contacts.size===2 && pinch && !pinch.movedByTouch) zoomMove([...contacts.values()]);
+    }
     if (e.pointerType==='pen') notePen();
     if (ignored.has(e.pointerId)) return suppress(e);
     const g=gesture;
@@ -443,6 +453,7 @@
   function up(e) {
     if (e.pointerType==='pen') notePen();
     palms.delete(e.pointerId);
+    if (contacts.delete(e.pointerId) && pinch) endPinch();
     const undoTap=e.pointerType==='touch' && tapEnd(e);
     if (ignored.delete(e.pointerId) || undoTap || (multiTouch && e.pointerType==='touch')) { block(e); suppress(e); return; }
     if (gesture?.id!==e.pointerId) return;
@@ -475,28 +486,42 @@
     tap=null;
     palms.delete(e.pointerId);
     ignored.delete(e.pointerId);
+    if (contacts.delete(e.pointerId) && !pinch?.touch) endPinch();
     if (gesture?.id===e.pointerId) finish(true);
   });
-  // Native page zoom stops at the fit-to-width view on mobile. Below it,
-  // use layout zoom on the reading area, keeping the bars and canvas full size.
+  // Scale the reading area independently of the browser zoom and navigation.
   let readingScale=1, pinch=null, zoomFrame=0;
   function contentScale(element) {
     return app.contains(element) && (!dialog || element.closest('.hn-content')) ? readingScale : 1;
   }
   function span(touches) {
-    const [a,b]=touches;
+    const a=touches[0], b=touches[1];
     return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
   }
-  function startPinch(e) {
-    pinch=null;
-    if (e.touches.length!==2 || magnification()>1.001 || !window.CSS?.supports?.('zoom','0.5')) return;
-    const [a,b]=e.touches, distance=span(e.touches);
+  // Track both touch and pointer input. On some Android devices the
+  // browser stops sending cancelable moves once the first pinch begins.
+  const zoomControls=header?.querySelector('.reading-zoom');
+  const contacts=new Map();
+  function showScale(value) {
+    readingScale=Math.max(.5,Math.min(2,Math.round(value*100)/100));
+    app.style.setProperty('--reading-scale',String(readingScale));
+    app.style.zoom=String(readingScale);
+    if (zoomControls) {
+      zoomControls.querySelector('[data-step="0"]').textContent=Math.round(readingScale*100)+'%';
+      zoomControls.querySelector('[data-step="-1"]').disabled=readingScale<=.5;
+      zoomControls.querySelector('[data-step="1"]').disabled=readingScale>=2;
+    }
+  }
+  function startPinch(points) {
+    if (points.length!==2 || gesture?.kind==='pen' || palms.size) return;
+    const a=points[0], b=points[1], distance=span(points);
     if (!(distance>0)) return;
+    if (gesture?.kind==='touch') finish(true);
     const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
     pinch={distance,x,y,initial:readingScale,next:readingScale};
   }
   function readingFocus(x,y) {
-    const hit=document.elementFromPoint(x,y);
+    const hit=document.elementFromPoint?.(x,y);
     if (!hit || !app.contains(hit)) return null;
     const pane=hit.closest('.hn-scroll,.fire-content,.fire-topic-tabs,.rq-copy,.jpt-viewport');
     const anchor=wordAt(x,y,true) || hit;
@@ -506,9 +531,7 @@
   function applyZoom() {
     zoomFrame=0;
     if (!pinch || readingScale===pinch.next) return;
-    readingScale=pinch.next;
-    if (readingScale===1) app.style.removeProperty('--reading-scale');
-    else app.style.setProperty('--reading-scale',String(readingScale));
+    showScale(pinch.next);
     const focus=pinch.focus;
     if (focus) {
       const {anchor,pane,y,offset}=focus;
@@ -520,31 +543,19 @@
     }
     if (!canvas.hidden && !frame) paint();
   }
-  function zoomMove(e) {
-    if (tap?.points.length===2 && e.touches.length===2) {
-      const [a,b]=tap.points;
-      if (Math.abs(span(e.touches)-Math.hypot(a.x-b.x,a.y-b.y))*magnification()>=5) tap=null;
-    }
-    if (!pinch || e.touches.length!==2 || !e.cancelable || magnification()>1.001) {
-      pinch=null;
-      return;
-    }
-    const distance=span(e.touches);
+  function zoomMove(points) {
+    if (!pinch || points.length!==2 || gesture?.kind==='pen' || palms.size) return;
+    const distance=span(points);
+    if (!Number.isFinite(distance)) return;
     if (!pinch.active) {
-      // An outward pinch from 100% stays entirely native.
-      if (pinch.initial===1 && distance>=pinch.distance) {
-        if (distance-pinch.distance>=5) pinch=null;
-        return;
-      }
-      e.preventDefault();
       if (Math.abs(distance-pinch.distance)<5) return;
       pinch.active=true;
       tap=null;
       forgetWriting();
       pinch.focus=readingFocus(pinch.x,pinch.y);
-    } else e.preventDefault();
+    }
     const scale=pinch.initial*distance/pinch.distance;
-    pinch.next=scale>=.99 ? 1 : Math.max(.5,Math.round(scale*100)/100);
+    pinch.next=Math.abs(scale-1)<.015 ? 1 : Math.max(.5,Math.min(2,Math.round(scale*100)/100));
     if (!zoomFrame) zoomFrame=requestAnimationFrame(applyZoom);
   }
   function endPinch() {
@@ -554,26 +565,45 @@
     }
     pinch=null;
   }
-  listen('touchend',endPinch);
-  listen('touchcancel',endPinch);
-  // Allow a pinch even during the brief hover
-  // guard after pen-up. Never cancel the first fingertip's touchstart just
-  // because a pen is nearby, or the browser cannot start a pinch later.
-  function twoFingers(e) {
-    return e.touches?.length>=2 && gesture?.kind!=='pen' && !palms.size;
+  if (zoomControls) {
+    document.documentElement.classList.add('ale-zoom');
+    zoomControls.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-step]');
+      if (!button) return;
+      endPinch();
+      forgetWriting();
+      const step=Number(button.dataset.step);
+      const focus=readingFocus(innerWidth/2,Math.min(innerHeight/2,bounds()[1]+65));
+      pinch={next:step ? readingScale+step*.1 : 1,focus};
+      applyZoom();
+      pinch=null;
+    });
+    const initial=Number(new URLSearchParams(window.location.search).get('zoom'));
+    showScale(initial>=50 && initial<=200 ? initial/100 : 1);
   }
+  // Reserve two contacts at touchstart, before the browser claims the
+  // gesture. A single fingertip still scrolls, a stationary pair still undoes.
   listen('touchstart',e=>{
-    if (twoFingers(e)) {
-      startPinch(e);
-      if (gesture?.kind==='touch') finish(true);
+    if (e.touches.length===2 && gesture?.kind!=='pen' && !palms.size) {
+      startPinch(e.touches);
+      if (pinch) { pinch.touch=true; if (e.cancelable) e.preventDefault(); }
       return;
     }
+    if (e.touches.length>2) endPinch();
     if (palms.size || (gesture?.kind==='pen' && e.touches.length>1)) suppress(e);
   },false);
   listen('touchmove',e=>{
-    if (twoFingers(e)) return zoomMove(e);
+    if (e.touches?.length===2 && !pinch && !palms.size && gesture?.kind!=='pen') return;
+    if (pinch && e.touches?.length===2 && gesture?.kind!=='pen' && !palms.size) {
+      if (e.cancelable) e.preventDefault();
+      pinch.movedByTouch=true;
+      zoomMove(e.touches);
+      return;
+    }
     if (penActive() || ignored.size || (gesture?.kind==='touch' && gesture.mark)) suppress(e);
   },false);
+  listen('touchend',endPinch);
+  listen('touchcancel',endPinch);
   for (const name of ['selectstart','contextmenu','dragstart']) listen(name,e=>{
     if (ignored.size || (gesture && (gesture.kind!=='mouse' || gesture.mark))) suppress(e);
   },false);
@@ -586,6 +616,7 @@
 
   function reset() {
     endPinch();
+    contacts.clear();
     forgetWriting();
     finish(true);
     marks=[];
@@ -620,7 +651,7 @@
     schedule();
   }).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
   for (const name of ['pagehide','popstate','hashchange']) listen(name,reset);
-  listen('blur',e=>{ if (e.target===window) { forgetWriting(); tap=null; finish(true); ignored.clear(); palms.clear(); } });
+  listen('blur',e=>{ if (e.target===window) { forgetWriting(); tap=null; finish(true); endPinch(); contacts.clear(); ignored.clear(); palms.clear(); } });
   for (const name of ['scroll','resize']) listen(name,()=>{ forgetWriting(); tap=null; schedule(); });
   // Avoid resizing a large canvas on each frame of a compositor pinch.
   viewport?.addEventListener('scroll',()=>{ tap=null; },{passive:true});

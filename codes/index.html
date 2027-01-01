@@ -48,18 +48,31 @@ summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--green)}details 
 #verdict{scroll-margin-top:80px;padding:13px}.review-option{margin-top:12px;border:1px solid var(--edge);border-radius:13px;overflow:hidden}.review-option.right{border-color:#8cc8b0}.review-option.wrong{border-color:#e39f97}.review-option .opt{padding:12px 14px;font-weight:650}.review-status{padding:0 14px 8px;font-size:13px;font-weight:750}.choice-note{background:#f5f8f7;color:#253e41;border-top:1px solid var(--edge);padding:11px 14px;font-size:15px;line-height:1.52;overflow-wrap:anywhere}.choice-note b{display:block;font-size:13px;color:#14685e;margin-bottom:4px}.optrow+.choice-note{border-radius:10px}
 .types{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:5px;background:#eef4f2;border-radius:13px;padding:4px}.types button{padding:10px 3px;font-size:clamp(13px,3.6vw,16px)}.types .on,.cases{color:white;background:#126c62;border-color:#126c62}.cases{margin-top:3px}.answer p{margin-top:8px;font-weight:450}
 </style><style>
-/* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
-html{touch-action:pan-x pan-y pinch-zoom}
+/* Keep the reading controls at a stable size as the content reflows. */
+html.ale-zoom{touch-action:pan-x pan-y}
+body>header .reading-zoom{display:flex;flex:none;align-items:center;gap:0;margin:0 8px 0 0;border:1px solid #ffffff55;border-radius:12px;background:#ffffff09;overflow:hidden}
+body>header .reading-zoom button{background:transparent;color:white;display:grid;place-items:center;line-height:1;font:bold 23px/1 system-ui;border:none;min-height:40px;min-width:38px;padding:0;cursor:pointer;border-radius:0;margin:0;touch-action:manipulation}
+body>header .reading-zoom button[data-step="0"]{font:700 14px/1 system-ui;font-variant-numeric:tabular-nums;min-width:48px;color:#c7ef71}
+body>header .reading-zoom button:disabled{opacity:.4}
+body>header .reading-zoom button:active{background:#ffffff26}
+body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline-offset:-3px}
+@media(max-width:600px){
+  body>header .reading-zoom{margin:0}
+  body>header .reading-zoom button{min-width:32px;min-height:36px}
+  body>header .reading-zoom button[data-step="0"]{min-width:43px;font-size:13px}
+}
+@media(max-width:460px){body>header .wrap{gap:4px}body>header a{font-size:15px}body>header button[data-act]{font-size:12px;padding:7px}}
+@media(max-width:375px){body>header a span{display:none}}
 #app.wrap{zoom:var(--reading-scale,1);width:min(calc(1080px / var(--reading-scale,1)),94%)}
 #app .opt span,.wrap .row>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.panel,.subject{padding:12px}.opt{gap:7px;padding:10px}}
 </style></head>
-<body><header><div class="wrap row apart"><a href="../">‹ ALE <span>StudyHQ</span></a><button data-act="all">All 11 subjects</button></div></header>
+<body><header><div class="wrap row apart"><a href="../">‹ ALE <span>StudyHQ</span></a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button data-act="all">All 11 subjects</button></div></header>
 <div class="wrap" id="status" role="status"></div>
 <main id="app" class="wrap"><p>Opening Codes &amp; SPP…</p></main>
 <footer class="wrap">Based on Ar. Luna’s ALE Building Codes / SPP · Batch 4<br>Answers follow the reviewer. Check current official texts for practice.</footer>
 <script src="batches.js?v=case1"></script><script src="../answer-celebration.js?v=2"></script>
 <script src="app.js?v=fast2"></script>
 <script src="../quiz-writing.js?v=2"></script>
-<script src="../temporary-ink.js?v=8"></script>
+<script src="../temporary-ink.js?v=9"></script>
 </body></html>

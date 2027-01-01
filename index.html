@@ -308,8 +308,30 @@ nav.study-links{position:static;box-shadow:none}
 .subject-link{color:inherit;text-decoration:none}.batch-shortcut{display:block;padding:12px 14px;margin:0 0 16px;background:#dff0e9;color:#095f56;font-weight:750;border-radius:12px;text-decoration:none}
 @media(max-width:540px){#app .chips.all-subjects .chip{padding:8px;font-size:13px}}
 </style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style><style>#app .choice .expl{display:block;line-height:1.52;font-size:15px;text-decoration:none;margin-top:8px;color:#27474a;white-space:pre-line}#app .option-source{display:block;font-size:13px;color:#11665d;margin-bottom:4px}#app .choice-row.eliminated .choice:has(.expl){opacity:1;text-decoration:none}#app .choice-row.eliminated .expl{opacity:1;text-decoration:none}</style><style>
-/* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
-html{touch-action:pan-x pan-y pinch-zoom}
+/* Keep the reading controls at a stable size as the content reflows. */
+html.ale-zoom{touch-action:pan-x pan-y}
+body>header .reading-zoom{display:flex;flex:none;align-items:center;gap:0;margin:0 8px 0 0;border:1px solid #ffffff55;border-radius:12px;background:#ffffff09;overflow:hidden}
+body>header .reading-zoom button{background:transparent;color:white;display:grid;place-items:center;line-height:1;font:bold 23px/1 system-ui;border:none;min-height:40px;min-width:38px;padding:0;cursor:pointer;border-radius:0;margin:0;touch-action:manipulation}
+body>header .reading-zoom button[data-step="0"]{font:700 14px/1 system-ui;font-variant-numeric:tabular-nums;min-width:48px;color:#c7ef71}
+body>header .reading-zoom button:disabled{opacity:.4}
+body>header .reading-zoom button:active{background:#ffffff26}
+body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline-offset:-3px}
+@media(max-width:600px){
+  body>header .reading-zoom{margin:0}
+  body>header .reading-zoom button{min-width:32px;min-height:36px}
+  body>header .reading-zoom button[data-step="0"]{min-width:43px;font-size:13px}
+}
+@media(max-width:600px){
+  body>header{padding-inline:8px;gap:5px}
+  body>header>.brand{gap:5px}
+  body>header>.brand small{display:none}
+  body>header>.brand strong{font-size:16px}
+  body>header>.brand .logo{width:32px;height:32px;font-size:19px}
+  body>header>a{margin-right:0!important}
+}
+@media(max-width:445px){body>header>.brand .logo{display:none}}
+@media(max-width:387px){body>header>.brand .logo{display:grid}body>header>.brand>div+div{display:none}}
+@media(max-width:316px){body>header{flex-wrap:wrap}}
 #app{zoom:var(--reading-scale,1);max-width:calc(1450px / var(--reading-scale,1));padding-bottom:calc(112px / var(--reading-scale,1))}
 #app dialog,#app .study-return-fab,#app .pp-back{zoom:calc(1 / var(--reading-scale,1))}
 #app .hn-content{zoom:var(--reading-scale,1)}
@@ -322,7 +344,7 @@ html{touch-action:pan-x pan-y pinch-zoom}
   #app .rq-line>button[data-pick] span{flex:1 1 6em}
 }
 @media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
+</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
 .cmp-table>div:nth-child(odd){background:#f0f8f5}
@@ -1461,5 +1483,5 @@ body:has(> #app > .fire-layout)>#app{display:flex;flex-direction:column;flex:1 1
 </style>
 <script src="answer-celebration.js?v=2"></script>
 <script src="quiz-writing.js?v=2"></script>
-<script src="temporary-ink.js?v=8"></script>
+<script src="temporary-ink.js?v=9"></script>
 </body></html>
