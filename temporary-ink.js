@@ -134,7 +134,12 @@
       }
       if (mark.path) {
         const r = mark.anchor.getBoundingClientRect();
-        ctx.translate(r.left,r.top);
+        const scale=contentScale(mark.anchor)/mark.scale;
+        if (scale!==1 && mark.pin && !mark.pin.word.collapsed) {
+          const {word,x,y}=mark.pin, rect=word.getBoundingClientRect();
+          ctx.translate(rect.left-x*scale,rect.top-y*scale);
+        } else ctx.translate(r.left,r.top);
+        if (scale!==1) ctx.scale(scale,scale);
         ctx.stroke(mark.path);
       } else {
         // Fallback for browsers without CSS custom highlights.
@@ -166,6 +171,15 @@
     const fixed=element.closest(stable);
     const anchor=fixed || element.closest('p,li,td,th,h1,h2,h3,h4,.hoa-line,article,button,.card,.panel') || element;
     const mark={...data,index:fixed ? Array.from(app.querySelectorAll(stable)).indexOf(fixed) : -1};
+    if (mark.path) {
+      mark.scale=contentScale(anchor);
+      // Use the nearest word as an extra reference if a line rewraps.
+      const word=wordAt(gesture.x,gesture.y,true);
+      if (word && anchor.contains(word.startContainer)) {
+        const w=word.getBoundingClientRect(), r=anchor.getBoundingClientRect();
+        mark.pin={word,x:w.left-r.left,y:w.top-r.top};
+      }
+    }
     if (gesture.owner && mark.path) {
       const bar = [header,nav].find(el => el?.contains(element));
       if (bar) Object.assign(mark,{bar,scrollX:window.scrollX,scrollY:window.scrollY});
@@ -463,21 +477,101 @@
     ignored.delete(e.pointerId);
     if (gesture?.id===e.pointerId) finish(true);
   });
-  // Leave a two-finger pinch to the browser, even during the brief hover
+  // Native page zoom stops at the fit-to-width view on mobile. Below it,
+  // use layout zoom on the reading area, keeping the bars and canvas full size.
+  let readingScale=1, pinch=null, zoomFrame=0;
+  function contentScale(element) {
+    return app.contains(element) && (!dialog || element.closest('.hn-content')) ? readingScale : 1;
+  }
+  function span(touches) {
+    const [a,b]=touches;
+    return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  }
+  function startPinch(e) {
+    pinch=null;
+    if (e.touches.length!==2 || magnification()>1.001 || !window.CSS?.supports?.('zoom','0.5')) return;
+    const [a,b]=e.touches, distance=span(e.touches);
+    if (!(distance>0)) return;
+    const x=(a.clientX+b.clientX)/2, y=(a.clientY+b.clientY)/2;
+    pinch={distance,x,y,initial:readingScale,next:readingScale};
+  }
+  function readingFocus(x,y) {
+    const hit=document.elementFromPoint(x,y);
+    if (!hit || !app.contains(hit)) return null;
+    const pane=hit.closest('.hn-scroll,.fire-content,.fire-topic-tabs,.rq-copy,.jpt-viewport');
+    const anchor=wordAt(x,y,true) || hit;
+    const rect=anchor.getBoundingClientRect();
+    return {anchor,pane,y,offset:(y-rect.top)/readingScale};
+  }
+  function applyZoom() {
+    zoomFrame=0;
+    if (!pinch || readingScale===pinch.next) return;
+    readingScale=pinch.next;
+    if (readingScale===1) app.style.removeProperty('--reading-scale');
+    else app.style.setProperty('--reading-scale',String(readingScale));
+    const focus=pinch.focus;
+    if (focus) {
+      const {anchor,pane,y,offset}=focus;
+      const delta=anchor.getBoundingClientRect().top+offset*readingScale-y;
+      if (Math.abs(delta)>0.5) {
+        if (pane) pane.scrollTop+=delta/contentScale(pane);
+        else window.scrollBy(0,delta);
+      }
+    }
+    if (!canvas.hidden && !frame) paint();
+  }
+  function zoomMove(e) {
+    if (tap?.points.length===2 && e.touches.length===2) {
+      const [a,b]=tap.points;
+      if (Math.abs(span(e.touches)-Math.hypot(a.x-b.x,a.y-b.y))*magnification()>=5) tap=null;
+    }
+    if (!pinch || e.touches.length!==2 || !e.cancelable || magnification()>1.001) {
+      pinch=null;
+      return;
+    }
+    const distance=span(e.touches);
+    if (!pinch.active) {
+      // An outward pinch from 100% stays entirely native.
+      if (pinch.initial===1 && distance>=pinch.distance) {
+        if (distance-pinch.distance>=5) pinch=null;
+        return;
+      }
+      e.preventDefault();
+      if (Math.abs(distance-pinch.distance)<5) return;
+      pinch.active=true;
+      tap=null;
+      forgetWriting();
+      pinch.focus=readingFocus(pinch.x,pinch.y);
+    } else e.preventDefault();
+    const scale=pinch.initial*distance/pinch.distance;
+    pinch.next=scale>=.99 ? 1 : Math.max(.5,Math.round(scale*100)/100);
+    if (!zoomFrame) zoomFrame=requestAnimationFrame(applyZoom);
+  }
+  function endPinch() {
+    if (zoomFrame) {
+      cancelAnimationFrame(zoomFrame);
+      applyZoom();
+    }
+    pinch=null;
+  }
+  listen('touchend',endPinch);
+  listen('touchcancel',endPinch);
+  // Allow a pinch even during the brief hover
   // guard after pen-up. Never cancel the first fingertip's touchstart just
   // because a pen is nearby, or the browser cannot start a pinch later.
-  function nativePinch(e) {
+  function twoFingers(e) {
     return e.touches?.length>=2 && gesture?.kind!=='pen' && !palms.size;
   }
   listen('touchstart',e=>{
-    if (nativePinch(e)) {
+    if (twoFingers(e)) {
+      startPinch(e);
       if (gesture?.kind==='touch') finish(true);
       return;
     }
     if (palms.size || (gesture?.kind==='pen' && e.touches.length>1)) suppress(e);
   },false);
   listen('touchmove',e=>{
-    if (nativePinch(e)) return;
+    if (twoFingers(e)) return zoomMove(e);
     if (penActive() || ignored.size || (gesture?.kind==='touch' && gesture.mark)) suppress(e);
   },false);
   for (const name of ['selectstart','contextmenu','dragstart']) listen(name,e=>{
@@ -491,6 +585,7 @@
   },false);
 
   function reset() {
+    endPinch();
     forgetWriting();
     finish(true);
     marks=[];

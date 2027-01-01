@@ -50,6 +50,7 @@ summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--green)}details 
 </style><style>
 /* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
 html{touch-action:pan-x pan-y pinch-zoom}
+#app.wrap{zoom:var(--reading-scale,1);width:min(calc(1080px / var(--reading-scale,1)),94%)}
 #app .opt span,.wrap .row>*{min-width:0;overflow-wrap:anywhere}
 @media(max-width:360px){.panel,.subject{padding:12px}.opt{gap:7px;padding:10px}}
 </style></head>
@@ -60,5 +61,5 @@ html{touch-action:pan-x pan-y pinch-zoom}
 <script src="batches.js?v=case1"></script><script src="../answer-celebration.js?v=2"></script>
 <script src="app.js?v=fast2"></script>
 <script src="../quiz-writing.js?v=2"></script>
-<script src="../temporary-ink.js?v=7"></script>
+<script src="../temporary-ink.js?v=8"></script>
 </body></html>

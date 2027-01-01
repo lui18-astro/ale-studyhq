@@ -310,6 +310,9 @@ nav.study-links{position:static;box-shadow:none}
 </style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style><style>#app .choice .expl{display:block;line-height:1.52;font-size:15px;text-decoration:none;margin-top:8px;color:#27474a;white-space:pre-line}#app .option-source{display:block;font-size:13px;color:#11665d;margin-bottom:4px}#app .choice-row.eliminated .choice:has(.expl){opacity:1;text-decoration:none}#app .choice-row.eliminated .expl{opacity:1;text-decoration:none}</style><style>
 /* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
 html{touch-action:pan-x pan-y pinch-zoom}
+#app{zoom:var(--reading-scale,1);max-width:calc(1450px / var(--reading-scale,1));padding-bottom:calc(112px / var(--reading-scale,1))}
+#app dialog,#app .study-return-fab,#app .pp-back{zoom:calc(1 / var(--reading-scale,1))}
+#app .hn-content{zoom:var(--reading-scale,1)}
 #app :is(.question,.quizhead,.choice-content,.rq-top,.rq-choice,.hoa-line,.hn-row,.pp-case){overflow-wrap:anywhere}
 #app :is(.rq-line,.rq-row,.quizhead,.choice-content)>*{min-width:0}
 @media(max-width:420px){
@@ -1458,5 +1461,5 @@ body:has(> #app > .fire-layout)>#app{display:flex;flex-direction:column;flex:1 1
 </style>
 <script src="answer-celebration.js?v=2"></script>
 <script src="quiz-writing.js?v=2"></script>
-<script src="temporary-ink.js?v=7"></script>
+<script src="temporary-ink.js?v=8"></script>
 </body></html>
