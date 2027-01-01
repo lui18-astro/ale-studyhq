@@ -344,6 +344,54 @@ body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline
   #app .rq-line>button[data-pick] span{flex:1 1 6em}
 }
 @media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* Building Tech source reader */
+.rq-head{container-type:inline-size}
+@container (max-width:665px){
+ .rq-head .rq-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .rq-head .rq-tabs a{min-width:0;overflow-wrap:anywhere;font-size:13px;padding:5px}
+}
+.bt-wrap{max-width:1030px;margin:auto;min-width:0}
+.bt-reader{font-size:15px;line-height:1.4}
+.bt-title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px;margin:0 0 12px}
+.bt-title h2{font-size:21px;margin:0;color:#123a38}
+.bt-title span{font-size:14px;color:#45625d}
+.bt-bar{position:sticky;top:var(--bt-offset,71px);z-index:6;background:#133a39;color:white;border-radius:14px;box-shadow:0 3px 12px #1438311f;zoom:calc(1 / var(--reading-scale,1));padding:9px;container-type:inline-size}
+.bt-controls,.bt-bar form,.bt-matches:not(:empty){display:flex;align-items:center;gap:7px;margin:0}
+.bt-bar :is(button,input,select){box-sizing:border-box;margin:0;min-width:0;min-height:42px;font:inherit;font-weight:650;border:1px solid #ffffff52;border-radius:9px;padding:6px 9px;background:#fff;color:#133a39}
+.bt-bar select{flex:1;width:0;text-overflow:ellipsis;cursor:pointer;font-size:15px}
+.bt-bar button{background:#ffffff12;color:#fff;min-width:42px}
+.bt-bar button:disabled{opacity:.4;cursor:default}
+.bt-bar button:active{background:#25655b}
+.bt-bar button.bt-step{padding:0;font-size:25px;line-height:1}
+.bt-bar form label{margin-left:6px;font-weight:600}
+.bt-bar input{width:68px;font-size:16px;text-align:center;appearance:textfield}
+.bt-bar input::-webkit-inner-spin-button{appearance:none}
+.bt-bar button[type=submit]{background:#c7ef71;color:#133a39}
+.bt-matches:not(:empty){margin-top:8px;flex-wrap:wrap;font-size:14px}
+.bt-matches button{min-height:35px;padding:4px 10px}
+.bt-matches button[aria-pressed=true]{background:white;color:#133a39}
+@container (max-width:550px){
+ .bt-controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px}
+ .bt-controls select{width:100%;padding:4px}
+ .bt-controls form{grid-column:1/-1;justify-content:center}
+ .bt-controls form>*{min-height:36px}
+ .bt-controls form input{flex:1}
+}
+.bt-sheet{margin:0 0 16px}
+.bt-caption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;padding:12px 2px 7px;font-size:14px;color:#486963}
+.bt-caption b{color:#15584f}
+.bt-window{overflow:auto;border-radius:9px;box-shadow:0 1px 5px #102c2c20;background:#fff}
+.bt-paper{width:max(100%,calc(100% * var(--reading-scale,1)));position:relative;aspect-ratio:3/4;container-type:inline-size;overflow:hidden}
+.bt-paper>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;margin:0;user-select:none;-webkit-user-drag:none}
+.bt-words span{position:absolute;white-space:pre;transform-origin:top left;color:transparent;font:100px/1 Arial,sans-serif}
+.bt-words span::selection{background:#ffe24a70;color:transparent}
+.bt-marker{pointer-events:none;position:absolute;left:0;right:0;border-left:6px solid #087767;background:#ffdf282e;box-shadow:inset 0 0 0 1px #d5aa3840;transform:translateY(-12%);height:max(2.15%,12px)}
+.bt-marker::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left-color:#087767}
+.bt-error{position:absolute;inset:8% 10% auto;text-align:center;background:#fff;padding:14px;color:#132830}
+.bt-error button{display:block;margin:10px auto}
+.bt-foot{display:block;width:fit-content;margin:auto;padding:10px 20px;color:var(--primary);font-weight:700;border:1px solid #b9d8cf;border-radius:10px;background:white}
+.bt-sheet:last-child{min-height:calc(100dvh / var(--reading-scale,1) - 180px)}
+.bt-title a{display:inline-block;color:#086958;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
 </style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><div class="reading-zoom" role="group" aria-label="Page zoom"><button type="button" data-step="-1" aria-label="Zoom out">−</button><button type="button" data-step="0" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button><button type="button" data-step="1" aria-label="Zoom in">+</button></div><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
@@ -421,7 +469,7 @@ function quizScripts(id){
 }
 function viewScripts(id,page){
  if(page==='quiz'||page==='mistakes')return quizScripts(id);
- if(page==='refresher'&&!ppRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=2':'refresher-notes.js?v=1'];
+ if(page==='refresher'&&!ppRoute()&&!btRoute())return [noteRoute()||location.hash==='#refresher-625'?'refresher-quiz.js?v=2':'refresher-notes.js?v=1'];
  return [];
 }
 let renderId=0, switchId=0;
@@ -643,7 +691,7 @@ function legacyBuildBank(ts){if(subject.id==='egy')return ts.map(t=>({id:t.id+'-
 const stats=()=>{const history=Object.entries(state.history).filter(([id])=>(bank.length?bank.some(q=>q.id===id):topics.some(t=>id.startsWith(t.id+'-')))).map(([,x])=>x);return {studied:topics.filter(t=>state.completed[t.id]).length,seen:history.length,attempts:history.reduce((s,h)=>s+h.total,0),correct:history.reduce((s,h)=>s+h.correct,0),mistakes:history.filter(h=>h.missed).length,bookmarks:topics.filter(t=>state.bookmarks[t.id]).length,mastered:topics.filter(t=>state.flash[t.id]?.known).length}};
 function refresherHeader(quiz){
   return '<div class="rq-head"><h1 id="ref-title">Refresher</h1><div class="rq-tabs" role="group" aria-label="Refresher sections">'+
-    [['#refresher-hoa-5','HOA Notes'],['#refresher-625','HOA + TOA Quiz · 1–625'],['#refresher-pp','Prof Prac + Bldg Laws · 1–428']].map(([url,title],i)=>'<a href="'+url+'"'+(i===Number(quiz)?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</div></div>';
+    [['#refresher-hoa-5','HOA Notes'],['#refresher-625','HOA + TOA Quiz · 1–625'],['#refresher-pp','Prof Prac + Bldg Laws · 1–428'],['#refresher-bt','Building Tech · 1–620']].map(([url,title],i)=>'<a href="'+url+'"'+(i===Number(quiz)?' aria-current="page"':'')+'>'+title+'</a>').join('')+'</div></div>';
 }
 function noteTabs(active){
  return '<nav class="study-links" aria-label="HOA notes"><a href="#refresher-hoa-5" '+(!active?'aria-current="page"':'')+'>Photo notes</a><a href="#hoa-study-1-A" '+(active?'aria-current="page"':'')+'>Study Notes</a></nav>';
@@ -657,7 +705,18 @@ function noteLink(num,j){return '<a class="note-jump" href="'+noteHref(num,j)+'"
 function noteRoute(){return /^#(hoa-study|quiz-return)-(\d{1,3})-([A-D])(?:~(\d{1,3}-[A-D]))?$/.exec(location.hash)}
 
 function ppRoute(){return /^#(?:refresher-pp|pp-study-\d{1,3}-[A-D])$/.test(location.hash)}
+function btRoute(){return /^#refresher-bt(?:-(\d{1,3}))?$/.exec(location.hash)}
 function refresherPage(){
+  const bt=btRoute();
+  if(bt){
+    root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
+    const box=root.querySelector('.bt-reader');
+    return import('./building-tech/reader.js?v=1').then(m=>m.mount(box,Number(bt[1]))).catch(error=>{
+      console.error(error);
+      box.innerHTML='Building Tech could not load. <button type="button">Retry</button>';
+      box.querySelector('button').onclick=()=>location.reload();
+    });
+  }
   if(ppRoute()){
     root.innerHTML='<section class="rq-wrap" aria-labelledby="ref-title">'+refresherHeader(2)+'<div class="rq pp-quiz">Loading questions…</div></section>';
     const box=root.querySelector('.pp-quiz');
@@ -675,11 +734,11 @@ function navRender(){nav.innerHTML=[['home','⌂','Home'],['timeline','▤','Stu
 const LOCATION_KEY=KEY+'-location';
 let locationTimer;
 function saveLocation(){if(!subject||root.querySelector('.loading'))return;try{localStorage.setItem(LOCATION_KEY,JSON.stringify({subject:subject.id,view,detailId,origin,era,filter,flashEra,scroll:window.scrollY,pane:root.querySelector('.fire-content')?.scrollTop||0,side:root.querySelector('.fire-topic-tabs')?.scrollTop||0,expanded:[...root.querySelectorAll('.toa-expand[open]')].map(x=>x.dataset.topic)}))}catch(e){}}
-function restoreLocation(){if((ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
-window.addEventListener('hashchange',()=>{if(subject&&(ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
+function restoreLocation(){if((btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
+window.addEventListener('hashchange',()=>{if(subject&&(btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
 window.addEventListener('pagehide',saveLocation);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocation()});root.addEventListener('toggle',()=>{if(subject)saveLocation()},true);document.addEventListener('scroll',()=>{clearTimeout(locationTimer);locationTimer=setTimeout(saveLocation,250)},true);
 window.addEventListener('hashchange',()=>{if(location.hash==='#comparative-quiz'){history.replaceState(history.state,'',location.pathname+location.search);switchSubject('comparative','quiz')}});
-function go(v){++switchId;if((ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
+function go(v){++switchId;if((btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
 function render(){
  navRender();
  if(waitForScreen(viewScripts(subject.id,view)))return;
@@ -1447,7 +1506,7 @@ function hoaPageMarkup(batch){
 }
 function hoaMigrateEra(e){if(e==='All'||String(e).startsWith('hoa-group:')||topics.some(t=>t.era===e))return e;return topics.find(t=>t.legacyEra===e)?.era||'All'}
 
-async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openComparison=location.hash==='#comparative-quiz';const id=openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openComparison?'quiz':(ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
+async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openComparison=location.hash==='#comparative-quiz';const id=openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openComparison?'quiz':(btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
  for(const file of viewScripts(id,initialView))loadScript(file).catch(()=>{});
  await loadSubject(id);selectSubject(id);if(openComparison){history.replaceState(history.state,'',location.pathname+location.search);go('quiz')}else restoreLocation()}catch(e){root.innerHTML='<div class="card"><h2>Could not load study content</h2><p>'+esc(e.name==='AbortError'?'Download timed out. Check your connection and retry.':e.message)+'</p><button class="primary" data-action="reload">Try again</button></div>'}}
 if(typeof module!=='undefined')module.exports={buildBank,unique,works,valid,fresh,defaults,normalizePrefs,takeBalanced};else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
@@ -1483,6 +1542,6 @@ body:has(> #app > .fire-layout)>#app{display:flex;flex-direction:column;flex:1 1
 </style>
 <script src="answer-celebration.js?v=2"></script>
 <script src="quiz-writing.js?v=2"></script>
-<script src="temporary-ink.js?v=10"></script>
+<script src="temporary-ink.js?v=11"></script>
 <script src="word-bubble.js?v=1"></script>
 </body></html>

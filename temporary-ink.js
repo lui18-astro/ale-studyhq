@@ -90,7 +90,8 @@
   function bounds() {
     const top = (dialog?.querySelector('.hn-bar') || header)?.getBoundingClientRect().bottom || 0;
     const box = dialog?.getBoundingClientRect();
-    return [box?.left || 0,top,box?.right ?? innerWidth,box?.bottom ?? nav?.getBoundingClientRect().top ?? innerHeight];
+    const readerBottom=dialog ? 0 : app.querySelector('.bt-bar')?.getBoundingClientRect().bottom || 0;
+    return [box?.left || 0,Math.max(top,readerBottom),box?.right ?? innerWidth,box?.bottom ?? nav?.getBoundingClientRect().top ?? innerHeight];
   }
   function clip([left,top,right,bottom]) {
     ctx.beginPath();
