@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#132830"><title>ALE StudyHQ</title><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, viewport-fit=cover"><meta name="theme-color" content="#132830"><title>ALE StudyHQ</title><script>
 'use strict';
 // Begin the selected worksheet request while the rest of the HTML arrives.
 const subjectFiles=new Map([
@@ -307,7 +307,19 @@ nav.study-links{position:static;box-shadow:none}
 #app .chips.all-subjects .chip{display:inline-flex;align-items:center;justify-content:center;white-space:normal;min-height:40px;line-height:1.2;padding:9px 12px;font-size:14px}
 .subject-link{color:inherit;text-decoration:none}.batch-shortcut{display:block;padding:12px 14px;margin:0 0 16px;background:#dff0e9;color:#095f56;font-weight:750;border-radius:12px;text-decoration:none}
 @media(max-width:540px){#app .chips.all-subjects .chip{padding:8px;font-size:13px}}
-</style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style><style>#app .choice .expl{display:block;line-height:1.52;font-size:15px;text-decoration:none;margin-top:8px;color:#27474a;white-space:pre-line}#app .option-source{display:block;font-size:13px;color:#11665d;margin-bottom:4px}#app .choice-row.eliminated .choice:has(.expl){opacity:1;text-decoration:none}#app .choice-row.eliminated .expl{opacity:1;text-decoration:none}</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
+</style><style>.switch-study{margin:2px 4px 3px 9px;vertical-align:middle;appearance:none;width:105px;max-width:100%;padding:8px 9px;border:1px solid #b6d7cc;background:#e6f4ed;color:#095f56;font:650 14px system-ui;border-radius:9px;cursor:pointer;text-align:center}</style><style>#app .choice .expl{display:block;line-height:1.52;font-size:15px;text-decoration:none;margin-top:8px;color:#27474a;white-space:pre-line}#app .option-source{display:block;font-size:13px;color:#11665d;margin-bottom:4px}#app .choice-row.eliminated .choice:has(.expl){opacity:1;text-decoration:none}#app .choice-row.eliminated .expl{opacity:1;text-decoration:none}</style><style>
+/* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
+html{touch-action:pan-x pan-y pinch-zoom}
+#app :is(.question,.quizhead,.choice-content,.rq-top,.rq-choice,.hoa-line,.hn-row,.pp-case){overflow-wrap:anywhere}
+#app :is(.rq-line,.rq-row,.quizhead,.choice-content)>*{min-width:0}
+@media(max-width:420px){
+  body>header .brand{min-width:0}
+  body>header .icon{flex:none;width:40px;height:40px}
+  #app .rq-line>button[data-pick]{flex-wrap:wrap}
+  #app .rq-line>button[data-pick] span{flex:1 1 6em}
+}
+@media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div class="brand"><div class="logo">A</div><div><strong>ALE<span>StudyHQ</span></strong><small>Architecture licensure review</small></div></div><a style="margin-left:auto;margin-right:8px;background:#c7ef71;color:#132830;border-radius:9px;text-decoration:none;padding:10px 8px;font-size:clamp(11px,3vw,14px);font-weight:750;white-space:nowrap" href="codes/" aria-label="Codes and SPP notes and quizzes">Codes &amp; SPP</a><button class="icon" data-action="settings" aria-label="Settings">⚙</button></header><div id="app" aria-live="polite"><p class="loading">Preparing your study desk…</p></div><nav id="nav"></nav><script type="application/json" id="embedded-data"></script><script>window.__studyParts=[];</script><style>
 .quiz-check span,.choice-content{min-width:0;overflow-wrap:anywhere}\n.cmp-table{margin:10px 0;line-height:1.45;font-size:14px;color:#193c37}
 .cmp-table>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 6px;border-bottom:1px solid #dbe7e3}
 .cmp-table>div:nth-child(odd){background:#f0f8f5}
@@ -1444,7 +1456,7 @@ body:has(> #app > .fire-layout)>#app{display:flex;flex-direction:column;flex:1 1
 .hoa-continuation{border-top:1px solid #dce5df}
 @media(max-width:600px){.hoa-subgroup{padding:10px 9px}.hoa-subgroup h4{font-size:15px}.hoa-study-text{line-height:1.65}}
 </style>
-<script src="answer-celebration.js?v=1"></script>
+<script src="answer-celebration.js?v=2"></script>
 <script src="quiz-writing.js?v=2"></script>
-<script src="temporary-ink.js?v=6"></script>
+<script src="temporary-ink.js?v=7"></script>
 </body></html>

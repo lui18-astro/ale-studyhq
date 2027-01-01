@@ -2,10 +2,23 @@
 (() => {
   'use strict';
   let active;
+  // Keep feedback centered in the part of the quiz visible after a pinch.
+  const viewport = window.visualViewport;
+  function alignFeedback() {
+    if (!active || !viewport) return;
+    const {offsetLeft,offsetTop,scale,width,height} = viewport;
+    const style = active.layer.style;
+    style.transformOrigin = '0 0';
+    style.width = width*scale+'px';
+    style.height = height*scale+'px';
+    style.transform = 'translate('+offsetLeft+'px,'+offsetTop+'px) scale('+(1/scale)+')';
+  }
   function dismiss() {
     if (!active) return;
     if (active.frame != null) cancelAnimationFrame(active.frame);
     clearTimeout(active.timer);
+    viewport?.removeEventListener('resize',alignFeedback);
+    viewport?.removeEventListener('scroll',alignFeedback);
     active.layer.remove();
     active = null;
   }
@@ -25,8 +38,7 @@
     canvas.width = Math.round(w*scale);
     canvas.height = Math.round(h*scale);
     ctx.scale(scale,scale);
-    const center = badge.getBoundingClientRect();
-    const x = w/2, y = center.top + center.height/2;
+    const x = w/2, y = badge.offsetTop + badge.offsetHeight/2;
     const side = Math.min(w*.32, 305), radius = Math.min(w*.26, 160);
     const colors = ['#ffaf00','#ff6351','#008d7a','#9b64e8','#13bccc','#ffcb29'];
     const sparks = [];
@@ -96,6 +108,9 @@
     document.body.append(layer);
     badge.append(check,'Correct!');
     active={layer,timer:setTimeout(dismiss,1500)};
+    alignFeedback();
+    viewport?.addEventListener('resize',alignFeedback,{passive:true});
+    viewport?.addEventListener('scroll',alignFeedback,{passive:true});
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     badge.animate?.([
       {opacity:0,transform:'scale(.78)'},

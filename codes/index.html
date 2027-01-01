@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=yes, viewport-fit=cover">
 <meta name="theme-color" content="#132830"><title>Codes &amp; SPP · ALE StudyHQ</title>
 <style>
 *{box-sizing:border-box}
@@ -47,13 +47,18 @@ summary{cursor:pointer;padding:9px 0;font-weight:700;color:var(--green)}details 
 @media(max-width:380px){.row button{padding:9px 8px;font-size:14px}}
 #verdict{scroll-margin-top:80px;padding:13px}.review-option{margin-top:12px;border:1px solid var(--edge);border-radius:13px;overflow:hidden}.review-option.right{border-color:#8cc8b0}.review-option.wrong{border-color:#e39f97}.review-option .opt{padding:12px 14px;font-weight:650}.review-status{padding:0 14px 8px;font-size:13px;font-weight:750}.choice-note{background:#f5f8f7;color:#253e41;border-top:1px solid var(--edge);padding:11px 14px;font-size:15px;line-height:1.52;overflow-wrap:anywhere}.choice-note b{display:block;font-size:13px;color:#14685e;margin-bottom:4px}.optrow+.choice-note{border-radius:10px}
 .types{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:5px;background:#eef4f2;border-radius:13px;padding:4px}.types button{padding:10px 3px;font-size:clamp(13px,3.6vw,16px)}.types .on,.cases{color:white;background:#126c62;border-color:#126c62}.cases{margin-top:3px}.answer p{margin-top:8px;font-weight:450}
+</style><style>
+/* Keep native pinch zoom and allow long labels to wrap in narrow layouts. */
+html{touch-action:pan-x pan-y pinch-zoom}
+#app .opt span,.wrap .row>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.panel,.subject{padding:12px}.opt{gap:7px;padding:10px}}
 </style></head>
 <body><header><div class="wrap row apart"><a href="../">‹ ALE <span>StudyHQ</span></a><button data-act="all">All 11 subjects</button></div></header>
 <div class="wrap" id="status" role="status"></div>
 <main id="app" class="wrap"><p>Opening Codes &amp; SPP…</p></main>
 <footer class="wrap">Based on Ar. Luna’s ALE Building Codes / SPP · Batch 4<br>Answers follow the reviewer. Check current official texts for practice.</footer>
-<script src="batches.js?v=case1"></script><script src="../answer-celebration.js?v=1"></script>
+<script src="batches.js?v=case1"></script><script src="../answer-celebration.js?v=2"></script>
 <script src="app.js?v=fast2"></script>
 <script src="../quiz-writing.js?v=2"></script>
-<script src="../temporary-ink.js?v=6"></script>
+<script src="../temporary-ink.js?v=7"></script>
 </body></html>

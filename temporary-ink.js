@@ -15,7 +15,7 @@
     '::highlight(ale-study-ink){background-color:rgba(255,230,0,.50);color:inherit}',
     '#app{-webkit-touch-callout:none}',
     '#app :is(input,textarea,[contenteditable=true]){-webkit-touch-callout:default}',
-    'html.ale-pen-near #app,html.ale-pen-near #app *{touch-action:none!important}'
+    'html.ale-pen-near #app,html.ale-pen-near #app *{touch-action:pinch-zoom!important}'
   ].join('\n');
   document.head.append(style);
   const nativeHighlights = window.CSS?.highlights && window.Highlight ? new Highlight() : null;
@@ -27,8 +27,12 @@
   let dialog = reader(), question = '', marks = [], gesture = null, frame = 0;
   let penUntil = 0, penTimer = 0;
   const ignored = new Set();
+  const palms = new Set();
+  const viewport = window.visualViewport;
+  const magnification = () => viewport?.scale || 1;
+  let inkScale = magnification(), zoomTimer;
   const blockedClicks = [];
-  let tap = null;
+  let tap = null, multiTouch = false;
   const now = () => performance.now();
   const penActive = () => gesture?.kind === 'pen' || now() < penUntil;
   const listen = (name,fn,passive=true) => window.addEventListener(name,fn,{capture:true,passive});
@@ -96,13 +100,17 @@
   function paint() {
     frame = 0;
     if (canvas.hidden) return;
-    const d = Math.min(2,window.devicePixelRatio || 1);
+    // Keep coordinates in layout pixels. The browser moves and zooms the
+    // overlay with the document. Only the backing bitmap needs extra detail.
+    const area = Math.max(1,canvas.clientWidth*canvas.clientHeight);
+    const d = Math.min(3,(window.devicePixelRatio || 1)*inkScale,
+      Math.max(1,Math.sqrt(5000000/area)));
     const w = Math.round(canvas.clientWidth*d), h = Math.round(canvas.clientHeight*d);
     if (canvas.width !== w || canvas.height !== h) { canvas.width=w; canvas.height=h; }
     ctx.setTransform(d,0,0,d,0,0);
     ctx.clearRect(0,0,w/d,h/d);
     ctx.save();
-    const viewport = bounds();
+    const visible = bounds();
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#ffda00';
@@ -118,7 +126,7 @@
         const b = mark.bar.getBoundingClientRect();
         clip([b.left,b.top,b.right,b.bottom]);
       } else {
-        clip(viewport);
+        clip(visible);
       }
       for (const p of mark.clips) {
         const b = p.getBoundingClientRect();
@@ -334,12 +342,18 @@
       tap=null;
       return;
     }
-    tap.points.push({id:e.pointerId,x:e.clientX,y:e.clientY,up:false});
+    tap.points.push({id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,up:false});
   }
   function tapCheck(e) {
     if (!tap) return;
     const point=tap.points.find(p=>p.id===e.pointerId);
-    if (!point || now()-tap.start>340 || Math.hypot(e.clientX-point.x,e.clientY-point.y)>10) {
+    if (!point || now()-tap.start>340) { tap=null; return; }
+    point.dx=e.clientX-point.x;
+    point.dy=e.clientY-point.y;
+    const [a,b]=tap.points;
+    // Two fingers moving in opposite directions can each stay inside tap slop.
+    if (Math.hypot(point.dx,point.dy)*magnification()>10 ||
+        (b && Math.hypot(a.dx-b.dx,a.dy-b.dy)*magnification()>6)) {
       tap=null;
       return;
     }
@@ -362,9 +376,13 @@
   }
   function down(e) {
     if (e.isPrimary) blockedClicks.length=0;
-    if (e.pointerType==='touch') tapStart(e);
+    if (e.pointerType==='touch') {
+      multiTouch=!e.isPrimary;
+      tapStart(e);
+    }
     if (e.pointerType==='pen') { tap=null; notePen(); }
     if (e.pointerType==='touch' && penActive()) {
+      if (gesture?.kind==='pen' || Math.max(e.width,e.height)>36) palms.add(e.pointerId);
       ignored.add(e.pointerId);
       suppress(e);
       return;
@@ -410,8 +428,9 @@
   }
   function up(e) {
     if (e.pointerType==='pen') notePen();
+    palms.delete(e.pointerId);
     const undoTap=e.pointerType==='touch' && tapEnd(e);
-    if (ignored.delete(e.pointerId) || undoTap) { block(e); suppress(e); return; }
+    if (ignored.delete(e.pointerId) || undoTap || (multiTouch && e.pointerType==='touch')) { block(e); suppress(e); return; }
     if (gesture?.id!==e.pointerId) return;
     collectInk(gesture,e);
     if(!gesture.mark && gesture.points && Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>=(writingNearby(gesture)?3.5:PEN_TAP_SLOP))draw(e);
@@ -440,17 +459,26 @@
   listen('pointerup',up,false);
   listen('pointercancel',e=>{
     tap=null;
+    palms.delete(e.pointerId);
     ignored.delete(e.pointerId);
     if (gesture?.id===e.pointerId) finish(true);
   });
-  // Keep native scrolling until a hold actually selects text. Some mobile browsers
-  // start panning before pointermove unless the matching touchmove is cancelled.
-  listen('touchmove',e=>{
-    if (penActive() || ignored.size || (gesture?.kind==='touch' && gesture.mark)) suppress(e);
-  },false);
+  // Leave a two-finger pinch to the browser, even during the brief hover
+  // guard after pen-up. Never cancel the first fingertip's touchstart just
+  // because a pen is nearby, or the browser cannot start a pinch later.
+  function nativePinch(e) {
+    return e.touches?.length>=2 && gesture?.kind!=='pen' && !palms.size;
+  }
   listen('touchstart',e=>{
-    if (ignored.size && gesture?.kind!=='pen') suppress(e);
-    else if (penActive() && e.touches.length>1) suppress(e);
+    if (nativePinch(e)) {
+      if (gesture?.kind==='touch') finish(true);
+      return;
+    }
+    if (palms.size || (gesture?.kind==='pen' && e.touches.length>1)) suppress(e);
+  },false);
+  listen('touchmove',e=>{
+    if (nativePinch(e)) return;
+    if (penActive() || ignored.size || (gesture?.kind==='touch' && gesture.mark)) suppress(e);
   },false);
   for (const name of ['selectstart','contextmenu','dragstart']) listen(name,e=>{
     if (ignored.size || (gesture && (gesture.kind!=='mouse' || gesture.mark))) suppress(e);
@@ -468,6 +496,7 @@
     marks=[];
     question='';
     ignored.clear();
+    palms.clear();
     tap=null;
     blockedClicks.length=0;
     penUntil=0;
@@ -496,8 +525,17 @@
     schedule();
   }).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
   for (const name of ['pagehide','popstate','hashchange']) listen(name,reset);
-  listen('blur',e=>{ if (e.target===window) { forgetWriting(); tap=null; finish(true); ignored.clear(); } });
+  listen('blur',e=>{ if (e.target===window) { forgetWriting(); tap=null; finish(true); ignored.clear(); palms.clear(); } });
   for (const name of ['scroll','resize']) listen(name,()=>{ forgetWriting(); tap=null; schedule(); });
+  // Avoid resizing a large canvas on each frame of a compositor pinch.
+  viewport?.addEventListener('scroll',()=>{ tap=null; },{passive:true});
+  viewport?.addEventListener('resize',()=>{
+    tap=null;
+    clearTimeout(zoomTimer);
+    if (inkScale===magnification()) return;
+    forgetWriting();
+    zoomTimer=setTimeout(()=>{ inkScale=magnification(); schedule(); },140);
+  },{passive:true});
   listen('load',schedule);
   reset();
   mount();
