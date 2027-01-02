@@ -410,6 +410,19 @@ body>header .reading-zoom button:focus-visible{outline:2px solid #c7ef71;outline
 .bt-items .jpt-text,.bt-items .rq-choice button span{-webkit-user-select:text;user-select:text}
 .bt-items .bt-written{display:block;font-weight:650}
 .bt-items textarea{display:block;width:100%;margin-top:8px;line-height:1.45;font-weight:400;font-family:inherit;font-size:16px;color:#153e32;resize:vertical;border-radius:10px;padding:12px;border:1px solid #bbd0ca}
+.bt-book{margin:6px 0 10px;border:1px solid #c9dfd9;border-radius:10px;background:#f4faf8;font-size:14px}
+.bt-items .bt-book summary{padding:11px 12px}
+.bt-items .bt-book form{display:block;padding:0 12px 12px}
+.bt-book fieldset{border:0;padding:0;min-width:0;margin:0}
+.bt-book legend{font-weight:700;padding:0 0 4px;color:#123b36}
+.bt-book fieldset label{display:flex;align-items:center;gap:10px;border:1px solid #d3e2df;border-radius:9px;background:#fff;padding:8px 10px;margin:5px 0;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.bt-book label:has(:checked){border-color:#0b7968;color:#095e51;background:#e4f5ec}
+.bt-book input[type=radio]{appearance:auto;accent-color:#09665a;flex:none;width:19px;height:19px;min-height:0;padding:0}
+.bt-book small{display:block;color:#425e5b;margin:7px 0;font-size:13px}
+.bt-actions{display:flex;gap:6px;flex-wrap:wrap}
+.bt-actions button{flex:auto}
+.bt-items .bt-original summary{padding:6px 0;overflow-wrap:anywhere}
+.bt-items .bt-key{white-space:pre-line}
 .bt-items .bt-save{margin:10px 0 14px}
 .bt-items .rq-controls{margin:0 0 10px}
 .bt-items .bt-source{border-top:1px solid #dceae5}
@@ -821,7 +834,7 @@ function refresherPage(){
   if(bt){
     root.innerHTML='<section class="bt-wrap" aria-labelledby="ref-title">'+refresherHeader(3)+'<div class="bt-reader">Opening Building Tech…</div></section>';
     const box=root.querySelector('.bt-reader');
-    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/graded.js?v=2')).then(m=>{
+    return (bt[2]?import('./building-tech/reader.js?v=1'):import('./building-tech/graded.js?v=3')).then(m=>{
       if(!box.isConnected)return;
       if(!bt[2])return m.mount(box,bt[1]);
       const back=document.createElement('a');

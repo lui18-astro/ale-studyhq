@@ -22,12 +22,35 @@ function align(node){
 function review(r) {
   const response=read('answer.'+r.id)||''
   const pick=r.o.length && /^\d$/.test(response) && +response<r.o.length ? +response : -1
-  const graded=r.a>=0
+  // Store the book key separately from attempts so retries never erase it.
+  const stored=read('book.'+r.id)||''
+  const book=r.o.length ? (/^[0-9]$/.test(stored)&& +stored<r.o.length ? stored : '') : stored
+  const keyIndex=book!=='' && r.o.length ? Number(book) : r.a
+  const graded=keyIndex>=0
   const cuts=graded?(read('cuts.'+r.id)||'').split('').map(Number).filter(n=>n<r.o.length):[]
-  const lost=cuts.includes(r.a)
+  const lost=cuts.includes(keyIndex)
   const done=pick>=0 || lost || (!r.o.length && read('seen.'+r.id)==='1')
-  return {response,pick,graded,cuts,lost,done,correct:graded && !lost && pick===r.a}
+  return {response,pick,graded,cuts,lost,done,book,keyIndex,correct:graded && !lost && pick===keyIndex}
 }
+function bookEditor(r,book){
+  const choices=r.o.length>0
+  const label=book?'Edit book answer':'Set book answer'
+  return `<details class="bt-book">
+    <summary>${label}${book?' · Saved':''}</summary>
+    <form>
+      ${choices?`<fieldset><legend>Mark the correct choice from your book</legend>
+        ${r.o.map((v,j)=>`<label><input type="radio" name="book" value="${j}" required ${book===String(j)?'checked':''}><b>${letter(j)}</b><span>${esc(v)}</span></label>`).join('')}
+        </fieldset>`:`<label>Answer from your book<textarea name="book" rows="3" required>${esc(book)}</textarea></label>`}
+      <small>${choices?'Updates this item’s score and future attempts. Your own choice stays separate.':'For comparison only. Written items stay unscored.'} Saved in this browser.</small>
+      <div class="bt-actions">
+        <button type="submit" class="rq-primary">Save answer</button>
+        <button type="button" data-cancel>Cancel</button>
+        ${book?`<button type="button" data-reset>${choices?'Restore original key':'Remove book answer'}</button>`:''}
+      </div>
+    </form>
+  </details>`
+}
+
 function totals(states){
   let right=0,count=0,done=0,miss=[],gap=[]
   states.forEach((s,i)=>{
@@ -64,7 +87,7 @@ export async function mount(host,id){
 
   host.classList.add('rq','bt-items')
   host.innerHTML=`<div class="bt-title"><h2>Building Tech</h2><span>Study key · <a href="building-tech/Building-Tech.pdf" download>PDF</a></span></div>
-    <details class="bt-info"><summary>About scoring · ${items.filter(r=>r.a>=0).length} graded · ${items.filter(r=>r.a<0).length} study only</summary><p>Independent study key, not an official JPT answer key. Your last attempt on each graded question counts. Trying it again clears that result. Written prompts, study plates and ambiguous questions have study notes only. Handwritten ticks on the scans are personal answers.</p></details>
+    <details class="bt-info"><summary>About scoring</summary><p>Independent study key, not an official JPT answer key. Your last attempt on each graded question counts. Trying it again clears that result. Use “Set book answer” on any item. It changes grading in this browser only. Written prompts and study plates stay unscored. Handwritten ticks on the scans are personal answers.</p></details>
     <div class="rq-tools">
       <select aria-label="Page and topic">${Array.from(pages,([p,i])=>'<option value="'+i+'">'+esc(label(p))+'</option>').join('')}</select>
       <form><label for="bt-number">Item</label><input type="number" id="bt-number" min="1" max="620" inputmode="numeric" required><button class="rq-primary">Go</button></form>
@@ -93,20 +116,32 @@ export async function mount(host,id){
     if(r.continues)sources.add(r.p+1)
     if(r.fig)sources.add(r.fig[0])
     const field='answer.'+r.id
-    const {response,pick,graded,cuts,lost,done,correct}=states[i]
+    const {response,pick,graded,cuts,lost,done,correct,book,keyIndex}=states[i]
+    const gradedCount=states.filter(s=>s.graded).length
+    el('.bt-info summary').textContent='About scoring · '+gradedCount+' graded · '+(items.length-gradedCount)+' study only'
     const score=totals(states)
     const {right,count,miss,gap}=score
     const remaining=Math.min(2,r.o.length-1)
     const figure=r.fig?illustration(r.fig):''
     const study=[443,444,446,447,448].includes(r.n)
-    const chosen=lost?r.a:pick
-    const answer=graded?letter(r.a)+' · '+esc(r.o[r.a]):''
+    const chosen=lost?keyIndex:pick
+    const answer=graded?letter(keyIndex)+' · '+esc(r.o[keyIndex]):''
+    const conflict=book!=='' && keyIndex!==r.a
+    const keyLabel=book?'Book answer':'Correct answer'
+    const bookText=graded?answer:esc(book)
+    const guide=conflict||(!graded&&book)
+      ? `<details class="bt-original"><summary>Original study guide</summary><p>${r.a>=0?'Original key · '+letter(r.a)+' · '+esc(r.o[r.a])+'<br>':''}${esc(r.h)}</p></details>`
+      : `<p>${esc(r.h)}</p>`
     const section=sections[r.section]
     const title=number(r)+' · JPT p. '+r.p
     const goNotes=j=>`<button class="bt-to-notes" data-notes="${j}">Go to Study Notes${j<0?'':' · '+letter(j)} ↗</button>`
-    const caption=j=>[done&&j===r.a?'✓ Correct':'',j===pick?'Yours':'',cuts.includes(j)?'Eliminated':''].filter(Boolean).join(' · ')
+    const caption=j=>[done&&j===keyIndex?(book?'✓ Book answer':'✓ Correct'):'',j===pick?'Yours':'',cuts.includes(j)?'Eliminated':''].filter(Boolean).join(' · ')
     function describe(j){
       const detail=definitions[r.why[j]]
+      if(conflict){
+        const marked=j===keyIndex?'Marked correct in your book.':'Your book marks '+answer+'.'
+        return marked+(detail?'<br>Study reference · '+esc(detail):'')
+      }
       if(detail)return esc(detail)
       if(j===r.a)return esc(r.h)
       if(graded)return `The deciding clue points to <strong>${answer}</strong>. ${esc(r.h)}`
@@ -116,12 +151,12 @@ export async function mount(host,id){
       `Choose an answer or eliminate up to ${remaining}. <small>Eliminating the correct answer counts as a mistake.</small>`:
       `<b>Study only · unscored</b> · ${r.o.length?'Pick a choice to compare it with the study guide.':study?'Review the drawing.':'Write your answer and compare it with the guide.'}`):
       `<div class="bt-result ${graded?correct?'bt-correct':'bt-incorrect':''}"><b>${graded?correct?'✓ Correct!':lost?'✕ You eliminated the correct answer.':'✕ Incorrect · You chose '+letter(pick):'Study only · unscored'+(pick>=0?' · You chose '+letter(pick):'')}</b>
-        ${graded?'<div class="bt-key">Correct answer · '+answer+'</div>':''}
-        <p>${esc(r.h)}</p>${goNotes(chosen)}</div>
+        ${graded||book?'<div class="bt-key">'+keyLabel+' · '+bookText+'</div>':''}
+        ${guide}${goNotes(chosen)}</div>
         ${r.o.length?'<small>Tap a choice to see its explanation.</small>':''}`
     const options=r.o.map((v,j)=>{
       const cut=cuts.includes(j),visible=done||cut,tag=caption(j)
-      const style=done&&j===r.a?'yes':done&&j===pick?(graded?'no':'maybe'):cut?'out':''
+      const style=done&&j===keyIndex?'yes':done&&j===pick?(graded?'no':'maybe'):cut?'out':''
       const expanded=j===open&&visible
       return `<div class="rq-choice ${style}"><div class="rq-line">
         <button data-pick="${j}" ${visible?'aria-expanded="'+expanded+'"':''}><b>${letter(j)}</b><span>${esc(v)}</span>${tag?'<small>'+tag+'</small>':''}${visible?'<i>'+(expanded?'−':'+')+'</i>':''}</button>
@@ -141,6 +176,7 @@ export async function mount(host,id){
         ${figure}
         ${r.note?`<details class="bt-note" ${r.n===495?'open':''}><summary>Handbook note</summary><p>${esc(r.note)}</p></details>`:''}
         <div class="rq-feedback" tabindex="-1" role="status">${feedback}</div>
+        ${bookEditor(r,book)}
         ${options || (study?'':`<label class="bt-written">Your answer<textarea rows="3" placeholder="Write your answer here">${esc(response)}</textarea></label>`)}
         ${check}
         ${r.blankD?'<p class="rq-stats">Choice D is blank in the handbook.</p>':''}
@@ -153,6 +189,11 @@ export async function mount(host,id){
         <a class="bt-scans" href="#refresher-bt-${r.id}-scan">Browse all scans</a>
       </div>
     </article>`
+    function relatedGuide(x){
+      const {book,keyIndex}=review(x)
+      if(!book)return x.h
+      return 'Book answer · '+(x.o.length?letter(keyIndex)+' · '+x.o[keyIndex]:book)
+    }
     function showNotes(j){
       const y=window.scrollY
       const [topic,lesson,refs]=section
@@ -164,13 +205,13 @@ export async function mount(host,id){
       panel.innerHTML=`<div class="rq-top"><div class="rq-row"><b>${title}</b><span>Study Notes</span></div><h2 tabindex="-1">${esc(topic)}</h2></div>
         <div class="rq-inside">${back}
         ${j>=0?'<div class="bt-focus"><strong>'+letter(j)+' · '+esc(r.o[j])+'</strong> '+caption(j)+(r.why[j]>=0?'<p>'+describe(j)+'</p>':'')+'</div>':''}
-        <h3>${graded?'Correct answer · '+answer:'Study guide'}</h3><p>${esc(r.h)}</p>
+        <h3>${graded||book?keyLabel+' · '+bookText:'Study guide'}</h3>${guide}
         ${figure}
         <h3>What to remember</h3><p>${esc(lesson)}</p>
         ${r.o.length?'<h3>Compare choices</h3>'+r.o.map((v,k)=>'<details '+(k===j?'open':'')+'><summary>'+letter(k)+' · '+esc(v)+' '+caption(k)+'</summary><p>'+describe(k)+'</p></details>').join(''):response?'<h3>Your answer</h3><p>'+esc(response)+'</p>':''}
         <h3>Further reading</h3><ul>${refs.map(code=>'<li>'+esc(books[code[0]])+' · PDF p. '+esc(code.slice(1))+'</li>').join('')}
         ${link?'<li><a href="'+esc(link[1])+'" target="_blank" rel="noopener">'+esc(link[0])+' ↗</a></li>':''}</ul>
-        ${related.length?'<h3>Related recall</h3>'+related.map(x=>'<details><summary>'+number(x)+' · '+esc(x.t.slice(0,80))+(x.t.length>80?'…':'')+'</summary>'+(x.t.length>80?'<p>'+esc(x.t)+'</p>':'')+'<p>'+esc(x.h)+'</p></details>').join(''):''}
+        ${related.length?'<h3>Related recall</h3>'+related.map(x=>'<details><summary>'+number(x)+' · '+esc(x.t.slice(0,80))+(x.t.length>80?'…':'')+'</summary>'+(x.t.length>80?'<p>'+esc(x.t)+'</p>':'')+'<p>'+esc(relatedGuide(x))+'</p></details>').join(''):''}
         ${back}</div>`
       const article=slot.firstElementChild
       article.hidden=true
@@ -199,10 +240,37 @@ export async function mount(host,id){
     }
     const status=el('.bt-save')
     function report(){
-      status.textContent=volatile?'Changes kept for this session only.':done||cuts.length||response?'Saved on this device.':''
+      status.textContent=volatile?'Changes kept for this session only.':done||cuts.length||response||book?'Saved on this device.':''
     }
     report()
-    const area=el('textarea')
+    const editor=el('.bt-book'), form=editor.querySelector('form')
+    editor.ontoggle=()=>{if(!editor.open)form.reset()}
+    function saveBook(value){
+      write('book.'+r.id,value)
+      states[i]=review(r)
+      display(i,false)
+      const result=el('.rq-feedback')
+      result.focus({preventScroll:true})
+      align(result)
+      el('.bt-save').textContent=(value?'Book answer saved. ':'Original study guide restored. ')+(volatile?'Changes kept for this session only.':'')
+    }
+    form.onsubmit=e=>{
+      e.preventDefault()
+      const value=String(new FormData(form).get('book')??'').trim()
+      if(value)saveBook(value)
+      else {
+        const note=form.querySelector('textarea')
+        if(note){note.value='';note.reportValidity()}
+      }
+    }
+    form.querySelector('[data-cancel]').onclick=()=>{
+      form.reset()
+      editor.open=false
+      editor.querySelector('summary').focus({preventScroll:true})
+    }
+    const reset=form.querySelector('[data-reset]')
+    if(reset)reset.onclick=()=>saveBook('')
+    const area=el('.bt-written textarea')
     if(area)area.oninput=()=>{write(field,area.value);states[i]=review(r);report()}
     const next=list=>list.find(x=>x>i)??list[0]
     slot.onclick=e=>{
@@ -216,7 +284,7 @@ export async function mount(host,id){
       let celebrate=false
       if(raw!=null){
         write(field,raw)
-        celebrate=graded&&+raw===r.a
+        celebrate=graded&&+raw===keyIndex
       }else if(cut!=null && graded && !done && cuts.length<remaining){
         write('cuts.'+r.id,cuts.join('')+cut)
       }else if(retry!=null){
