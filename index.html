@@ -10,7 +10,7 @@ const subjectFiles=new Map([
 ]);
 try{
  const saved=JSON.parse(localStorage.getItem('ale-studyhq-v1-location')||'null');
- const first=location.hash==='#comparative-quiz'?'comparative':
+ const first=location.hash==='#hoa-classical-quiz'?'hoa':location.hash==='#comparative-quiz'?'comparative':
   saved?.subject||(!window.HOANative&&!localStorage.getItem('ale-studyhq-v1')?'hoa':null);
  if(subjectFiles.has(first)){
   const link=document.createElement('link');
@@ -574,7 +574,7 @@ function loadScript(src){
 const comparisonScript='comparative-quiz.js?v=2';
 function quizScripts(id){
  const src=['choice-bank.js?v=c1'];
- if(id==='hoa')src.push('hoa-worksheet-quiz.js?v=fast1','hoa-early-quiz.js?v=1');
+ if(id==='hoa')src.push('hoa-worksheet-quiz.js?v=fast1','hoa-early-quiz.js?v=1','hoa-classical-quiz.js?v=1');
  if(id==='fire')src.push('fire-questions.js?v=1','fire-scenarios-set3.js?v=20261220d');
  return src;
 }
@@ -756,7 +756,7 @@ function refreshMinoanItems(s){
 function buildBank(ts){if(isComparison())return comparison.build(ts);if(subject.id==='green')return buildGreenBank(ts);if(subject.id==='toa'||subject.id==='hoa'){const original=ts.flatMap(t=>{if(!t.clue||t.sourceAnswer==='')return [];const id=t.id+'-style-source';
  const item=subject.id==='hoa'&&minoanItems.get(id);
  if(item)return [{id,family:id,topic:t.id,era:t.era,type:item.type,format:'direct',prompt:item.prompt,correct:item.choices[0],others:item.choices.slice(1)}];
- const q={id,family:id,topic:t.id,era:t.era,type:'style',format:'direct',prompt:subject.id==='hoa'?'Identify the worksheet topic described in '+t.era+':\n\n'+t.clue:t.clue,correct:{label:t.title,why:t.clue,topic:t.id},others:sourceChoices(ts,t)};return t.scenario?[q,{...q,id:id+'-case',format:'situational',prompt:t.scenario}]:[q]});return subject.id==='hoa'?hoaEarlyQuiz.build(ts,hoaWorksheetQuiz(ts,original)):original;}const direct=legacyBuildBank(ts).filter(q=>q.format==='direct');if(subject.id==='fire'){
+ const q={id,family:id,topic:t.id,era:t.era,type:'style',format:'direct',prompt:subject.id==='hoa'?'Identify the worksheet topic described in '+t.era+':\n\n'+t.clue:t.clue,correct:{label:t.title,why:t.clue,topic:t.id},others:sourceChoices(ts,t)};return t.scenario?[q,{...q,id:id+'-case',format:'situational',prompt:t.scenario}]:[q]});return subject.id==='hoa'?hoaClassicalQuiz.build(ts,hoaEarlyQuiz.build(ts,hoaWorksheetQuiz(ts,original))):original;}const direct=legacyBuildBank(ts).filter(q=>q.format==='direct');if(subject.id==='fire'){
  const map=new Map(ts.map(t=>[t.id,t]));
  const main=direct.flatMap(q=>{
  const t=map.get(q.topic),scope=t.era===t.period?'':t.era;
@@ -870,7 +870,7 @@ function saveLocation(){if(!subject||root.querySelector('.loading'))return;try{l
 function restoreLocation(){if((prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))){go('refresher');return}let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}if(!loc){view='timeline';render();return}if(loc.subject!==subject.id&&catalog.subjects.some(x=>x.id===loc.subject))selectSubject(loc.subject);const allowed=['home','timeline','refresher','detail','flash','quiz','quizrun','result','progress','bookmarks','settings','mistakes'];view=allowed.includes(loc.view)?loc.view:'home';detailId=loc.detailId;origin=loc.origin||'timeline';era=loc.era||'All';filter=loc.filter||'';flashEra=loc.flashEra||'All';if(subject.id==='hoa'){era=hoaMigrateEra(era);flashEra=hoaMigrateEra(flashEra);if(flashEra.startsWith('hoa-group:'))flashEra='All';}if(view==='detail'&&!byId[detailId])view='timeline';if(['quizrun','result'].includes(view)&&!state.session)view='quiz';render();for(const d of root.querySelectorAll('.toa-expand'))if((loc.expanded||[]).includes(d.dataset.topic))d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,loc.scroll||0);const p=root.querySelector('.fire-content'),side=root.querySelector('.fire-topic-tabs');if(p)p.scrollTop=loc.pane||0;if(side)side.scrollTop=loc.side||0;}));}
 window.addEventListener('hashchange',()=>{if(subject&&(prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash)))go('refresher')});
 window.addEventListener('pagehide',saveLocation);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveLocation()});root.addEventListener('toggle',()=>{if(subject)saveLocation()},true);document.addEventListener('scroll',()=>{clearTimeout(locationTimer);locationTimer=setTimeout(saveLocation,250)},true);
-window.addEventListener('hashchange',()=>{if(location.hash==='#comparative-quiz'){history.replaceState(history.state,'',location.pathname+location.search);switchSubject('comparative','quiz')}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#hoa-classical-quiz')switchSubject('hoa','quiz');else if(location.hash==='#comparative-quiz'){history.replaceState(history.state,'',location.pathname+location.search);switchSubject('comparative','quiz')}});
 function go(v){++switchId;if((prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))&&v!=='refresher')history.replaceState(history.state,'',location.pathname+location.search);view=v;render();window.scrollTo(0,0);saveLocation()}
 function render(){
  navRender();
@@ -1023,10 +1023,21 @@ function filterSummary(){const c=countStatus();const count=$('quizAvailable'),st
 function quizText(value){return isComparison()?comparison.highlight(value):esc(value)}
 function checkGroup(title,key,options){const picked=quizPrefs[key];return '<section class="quiz-section"><div class="between"><h3>'+esc(title)+' <span class="selection-count">'+picked.length+'/'+options.length+'</span></h3><div class="group-tools"><button class="text-button" data-action="selectAllQuiz" data-value="'+key+'">Select all</button><button class="text-button" data-action="clearQuiz" data-value="'+key+'">Clear</button></div></div><div class="quiz-checkgrid">'+options.map(([v,n])=>'<label class="quiz-check"><input type="checkbox" data-quiz-group="'+key+'" value="'+esc(v)+'" '+(picked.includes(v)?'checked':'')+'><span>'+quizText(n)+'</span></label>').join('')+'</div></section>'}
 function radioOptions(title,key,options){return '<section class="quiz-section"><h3>'+esc(title)+'</h3><div class="quiz-radio-grid">'+options.map(([v,n,info])=>'<label class="quiz-radio"><input type="radio" name="'+key+'" data-quiz-group="'+key+'" value="'+v+'" '+(quizPrefs[key]===v?'checked':'')+'><span><b>'+esc(n)+'</b><small>'+esc(info)+'</small></span></label>').join('')+'</div></section>'}
-function quizSetup(){const s=state.session,eras=unique(topics.map(t=>t.era));root.innerHTML='<div class="chips all-subjects" aria-label="Quiz subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="quizSubject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('quiz')+'<a class="chip" style="text-decoration:none" href="#refresher-pritzker-quiz">Pritzker Prize</a></div>'+batchShortcut()+'<div class="between"><h1 style="margin:0">Build your quiz</h1><button class="text-button" data-action="resetQuizFilters">Reset filters</button></div>'+(isComparison()?comparison.controls():'<p class="sub">Select the periods and question types you want to practice. Your preferences are saved for this subject.</p>')+
+function setHoaRange(classical){
+ const eras=unique(bank.filter(q=>classical?q.hoaClassical:q.hoaEarly).map(q=>q.era));
+ quizPrefs={...quizPrefs,eras,focuses:FOCUSES.map(x=>x[0]),format:'mixed',allItems:true};
+ rememberQuiz();
+}
+function quizSetup(){
+ if(subject.id==='hoa'&&location.hash==='#hoa-classical-quiz'){
+   history.replaceState(history.state,'',location.pathname+location.search);
+   setHoaRange(true);
+   requestAnimationFrame(()=>$('quizStart')?.scrollIntoView({block:'center'}));
+ }
+ const s=state.session,eras=unique(topics.map(t=>t.era));root.innerHTML='<div class="chips all-subjects" aria-label="Quiz subjects">'+catalog.subjects.map(x=>'<button class="chip '+(x.id===subject.id?'active':'')+'" data-action="quizSubject" data-value="'+esc(x.id)+'">'+esc(x.short)+'</button>').join('')+codeSubjects('quiz')+'<a class="chip" style="text-decoration:none" href="#refresher-pritzker-quiz">Pritzker Prize</a></div>'+batchShortcut()+'<div class="between"><h1 style="margin:0">Build your quiz</h1><button class="text-button" data-action="resetQuizFilters">Reset filters</button></div>'+(isComparison()?comparison.controls():'<p class="sub">Select the periods and question types you want to practice. Your preferences are saved for this subject.</p>')+
  (hasFollowup(s)?'<div class="card recovery-card"><h3>Optional mistake review and retake</h3><p class="sub">Continue reviewing this quiz, or start a new one below. Starting a new quiz replaces this session; completed scores and mistake history remain saved.</p><button class="primary full" data-action="resume">'+(s.done?"Continue review or retake":"Resume "+(s.phase==="review"?"mistake review":"retake"))+'</button></div>':s&&!s.done?'<div class="card between" style="margin:14px 0"><div><h3>Unfinished quiz</h3><div class="meta">'+(s.index+1)+' / '+roundTotal(s)+' questions</div></div><button class="primary" data-action="resume">Resume</button></div>':'')+
  '<div class="quiz-builder">'+
- '<div class="card quiz-options">'+(subject.id==='hoa'?'<button class="secondary full" style="margin-bottom:12px" data-action="hoaEarlyRange">Full quiz · General through Egyptian Architecture</button>':'')+(isComparison()?checkGroup('Laws','laws',comparison.laws.map(x=>[x,x])):'')+checkGroup(isCodeSubject()?'Sections':'Historical periods','eras',eras.map(e=>[e,e]))+(isCodeSubject()?'<p class="note">Every worksheet row has an applied-context question. Choose one situation per row for full coverage, or select all available questions.</p>':checkGroup('Question focus','focuses',FOCUSES))+radioOptions('Difficulty','difficulty',DIFFICULTIES)+radioOptions('Question type','format',FORMATS)+
+ '<div class="card quiz-options">'+(subject.id==='hoa'?'<button class="secondary full" style="margin-bottom:12px" data-action="hoaEarlyRange">Full quiz · General through Egyptian Architecture</button><button class="secondary full" style="margin-bottom:12px" data-action="hoaClassicalRange">Full quiz · Greek through Roman Architecture</button>':'')+(isComparison()?checkGroup('Laws','laws',comparison.laws.map(x=>[x,x])):'')+checkGroup(isCodeSubject()?'Sections':'Historical periods','eras',eras.map(e=>[e,e]))+(isCodeSubject()?'<p class="note">Every worksheet row has an applied-context question. Choose one situation per row for full coverage, or select all available questions.</p>':checkGroup('Question focus','focuses',FOCUSES))+radioOptions('Difficulty','difficulty',DIFFICULTIES)+radioOptions('Question type','format',FORMATS)+
  '<section class="quiz-section"><h3>Number of items</h3>'+(isCodeSubject()?'<button class="secondary full" data-action="fireEveryRow" style="margin-bottom:12px">'+(isComparison()?'All laws · ':'')+'One situation per worksheet row ('+topics.length+')</button><p class="note" style="margin-top:0">Covers every worksheet row once. Select Situational + All available for all variants.</p>':'')+'<div class="quiz-presets">'+[10,20,40,50,100].map(n=>'<button class="chip '+(!quizPrefs.allItems&&quizPrefs.length===n?'active':'')+'" data-action="quizPreset" data-value="'+n+'">'+n+'</button>').join('')+'<button class="chip '+(quizPrefs.allItems?'active':'')+'" data-action="quizPreset" data-value="all">All available</button></div><label class="label" for="quizLength">Custom item count</label><input class="custom-length" id="quizLength" type="number" inputmode="numeric" min="1" step="1" value="'+(Number.isSafeInteger(quizPrefs.length)?quizPrefs.length:'')+'" '+(quizPrefs.allItems?'disabled':'')+'><p class="note">Enter any whole number up to the matching question count. New quizzes prioritize unanswered items. Previously answered questions are used only when needed for the requested count or row coverage.</p></section></div>'+
  '<aside class="card quiz-summary"><span class="eyebrow">YOUR SELECTION</span><div class="available"><b id="quizAvailable">0</b><span>matching questions</span></div><div class="quiz-counts"><div><b id="directCount">0</b><span>Direct</span></div><div><b id="situCount">0</b><span>Situational</span></div></div>'+(isCodeSubject()?'<p id="fireCoverage" class="note" style="font-weight:600"></p>':'')+'<p id="quizStatus" class="quiz-status"></p><button class="primary full" id="quizStart" data-action="startQuiz">Start quiz</button><button class="secondary full" data-action="mistakeQuiz">Retry mistakes ('+stats().mistakes+')</button><p class="note">Difficulty changes how closely alternatives resemble the correct answer; question type changes the prompt.</p><div class="grading-guide"><b>Passing score: 70%</b><span>🥇 Gold: 95–100%</span><span>🥈 Silver: 89–under 95%</span><span>🥉 Bronze: 84–under 89%</span><span>🎉 Congrats: 70–under 84% or any passing retake</span></div></aside></div>';filterSummary()}
 
@@ -1317,9 +1328,124 @@ const hoaChoiceNotes=(()=>{
   return options;
  }
  function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+ const classicalTerms={
+  "175 Mountain barriers": "mountains",
+  "175 Maritime trade": "sea",
+  "176 Clear, intense light": "intense light",
+  "176 Mild outdoor conditions": "open air",
+  "177 Artemis": "artermis",
+  "177 Dionysus": "dionyssus",
+  "178 Athletic and religious festivals": "wrestling",
+  "179 Fresco": "frescoes",
+  "179 Minoan and Mycenaean": "minoan",
+  "182 Democracy": "democratic",
+  "182 Tyranny": "tyrannic",
+  "182 Oligarchy": "oligarchic",
+  "185 Optical refinement": "optical corrections",
+  "186 Timber": "wooden",
+  "186 Trabeation": "trabeated",
+  "186 Cyclopean masonry": "cyclopean",
+  "186 Polygonal masonry": "polygonal",
+  "186 Rectangular masonry": "rectangular",
+  "186 Inclined blockwork": "inclined blocks",
+  "186 Marble skylight": "skylight",
+  "187 Terracotta": "terra cotta",
+  "192 Palace of Tiryns": "the palace tiryns",
+  "192 Palace of Mycenae": "the palace mycenae",
+  "192 Minos and Daedalus": "daedalus",
+  "193 Tholos tomb": "tholos",
+  "193 Rock-cut chamber tomb": "rock cut",
+  "193 Rock-cut tomb": "rock cut",
+  "193 Corbelling": "beehive",
+  "197 Sanctuary of Artemis Brauronia": "sanctuary of artemis",
+  "200 Hypaethral opening": "hypaethral",
+  "201 Ictinus": "ictinos",
+  "201 Ictinus and Callicrates": "ictinos",
+  "201 Parthenon at Athens": "parthenon",
+  "202 Temple of Olympian Zeus at Agrigentum": "agrigentum",
+  "202 Telamon": "telamones",
+  "204 Temple of Athena Nike": "nike apteros",
+  "205 Canephora": "canephorae",
+  "205 Erechtheion at Athens": "erechtheion",
+  "206 Artemision at Ephesus": "ephesus",
+  "208 Olympieion at Athens": "olympion",
+  "208 Antiochus IV": "antiochus",
+  "210 Propylaea": "propylae of athens",
+  "212 Kerkis": "cercis",
+  "216 Bouleuterion of Miletus": "miletus",
+  "217 Ekklesiasterion": "ecclesiasterion",
+  "217 Thersilion at Megalopolis": "thersilion",
+  "217 Assembly hall at Priene": "priene",
+  "221 Palaestra of Delphi": "delphi",
+  "222 Gymnasium of Pergamon": "pergamon gymnasium",
+  "222 Gymnasium of Olympia": "olympia gymnasium",
+  "223 Shipshed": "ship sheds",
+  "224 Scopas and Bryaxis": "scopas",
+  "225 Courtyard house": "internal court",
+  "228 Antefix": "antefixae",
+  "228 Bed moulding": "bed molding",
+  "228 Acroterial figure": "acroterion",
+  "249 Emperor worship": "emperors",
+  "249 Imperial cult": "emperors",
+  "250 Provincial governors": "governors",
+  "250 27 BCE": "27 bc",
+  "251 True arch": "true and radiating arch",
+  "251 Cardo and decumanus": "cardo",
+  "251 Greek and Etruscan": "greeks",
+  "253 Economy of materials": "economic use",
+  "253 Monumentality": "vastness",
+  "254 Arcuation": "arcuated",
+  "254 Post and lintel": "trabeated",
+  "255 Wattle and daub": "wattle",
+  "256 Forum-facing façade": "facade",
+  "258 Opus caementicium": "caementicium",
+  "258 Opus vittatum": "vittatum",
+  "259 Opus Alexandrinum": "alexandrium",
+  "259 Opus tessellatum": "tesselatum",
+  "266 Temple of Diana at Nîmes": "temple of diana",
+  "266 Temple of Jupiter at Split": "temple of jupiter",
+  "266 Vespasian and Titus": "temple of vespasian",
+  "267 Temple of Venus at Baalbek": "temple of venus",
+  "267 Marcus Agrippa": "agrippa",
+  "269 Basilica of Pompeii": "pompeii",
+  "269 Severan Basilica at Leptis Magna": "lepcis magna",
+  "271 Apodyterium": "apodyteria",
+  "271 Unctuarium": "unctuaria",
+  "271 Sphaeristerium": "spaeristerium",
+  "272 Baths of Caracalla": "caracalla",
+  "272 Baths of Diocletian": "diocletian",
+  "272 Baths of Titus": "titus",
+  "272 Baths of Agrippa": "agrippa",
+  "274 Baths at Hadrian’s Villa": "hadrians villa",
+  "276 Orchestra of a Roman theater": "orchestra",
+  "278 Amphitheater": "amphitheatre",
+  "278 Naumachia": "naumachiae",
+  "280 Arch of Orange": "orange",
+  "282 Porte Saint-André and Porte d’Arroux": "autun",
+  "282 City gate": "fortification walls",
+  "284 Column of Gaius Duilius": "gaius duilius",
+  "284 Spiral narrative frieze": "spiral relief",
+  "290 Gymnasium of Hadrian at Ephesus": "gymnasium of hadrian",
+  "298 Bridge of Augustus and Tiberius": "rimini",
+  "302 Vestibulum of a domus": "vestibulum",
+  "302 Exedra of a domus": "exedra",
+  "302 Latrina": "latrinae",
+  "302 Impluvium and compluvium": "impluvium",
+  "302 Atrium and peristyle": "peristylium",
+  "303 Villa of the Mysteries": "villa dei misteri",
+  "303 Pars urbana and pars rustica": "pars urbana",
+  "305 House of Trebius Valens": "trebius valens",
+  "191 Lion Gate": "primary entrance",
+  "229 Greek Doric": "triglyphs",
+  "247 Central Mediterranean position": "central",
+  "248 Regional variation in climate": "temperate",
+  "282 Monumental portico": "portico of octavia",
+  "278 Vespasian and Titus": "vespasian",
+  "183 Hellenistic": "civic"
+};
  function focus(t,label){
   const rows=t.clue.split('\n'), key=norm(label), short=key.match(/^[kq]v\d+\b/)?.[0];
-  const aliases=[t.sourceRow===172&&label==='Palace of Knossos'?'arthur evans':null,short,alias.get(label),key,key+'s',label==='Sun-dried mudbrick'?'sun dried':null].filter(Boolean);
+  const aliases=[classicalTerms[t.sourceRow+' '+label],t.sourceRow===172&&label==='Palace of Knossos'?'arthur evans':null,short,alias.get(label),key,key+'s',label==='Sun-dried mudbrick'?'sun dried':null].filter(Boolean);
   for(const term of aliases){
    const matches=rows.map((v,i)=>({i,x:norm(v).replace(/^\d+ /,'')})).filter(r=>(' '+r.x+' ').includes(' '+term+' '));
    const hit=matches.find(r=>r.x===term)||matches.find(r=>r.x.startsWith(term+' '))||matches[0];
@@ -1420,6 +1546,7 @@ function questionOptions(q,difficulty){
  return subject.id==='hoa'?hoaChoiceNotes.bind(q,options):options;
 }
 function makeQuestionOptions(q,difficulty){
+ if(q.hoaClassical)return hoaClassicalQuiz.options(q,difficulty,shuffle);
  if(q.hoaEarly)return hoaEarlyQuiz.options(q,difficulty,shuffle);
  const local=sameSubjectOptions(q,difficulty),right=local.find(o=>o.correct);
  const index={fire:3,green:4,comparative:5,hoa:11,toa:12}[subject.id];
@@ -1450,7 +1577,7 @@ function sameSubjectOptions(q,difficulty){if(isComparison())return comparison.op
  let chosen=difficulty==='easy'?pick(ranked.slice(0,span),3):difficulty==='hard'?pick(ranked.slice(-Math.max(3,Math.min(6,span))),3):[...pick(ranked.slice(-span),2),...pick(ranked.slice(0,span).filter(x=>!ranked.slice(-span).some(y=>y.o.label===x.o.label)),1)];
  if(chosen.length<3)chosen=chosen.concat(shuffle(q.others.filter(o=>!chosen.some(x=>x.label===o.label))).slice(0,3-chosen.length));
  return shuffle([q.correct,...chosen].map(o=>({label:o.label,why:o.why,correct:o.label===q.correct.label})))}
-function startQuiz(mistakes=false,topic=null,topicFormat=null){ensureBank();const selectedFormat=topic&&subject.id==='hoa'&&byId[topic]?.sourceRow<=168?'mixed':topic&&isCodeSubject()&&['direct','situational','mixed'].includes(topicFormat)?topicFormat:'direct';const p=topic?{...quizPrefs,format:selectedFormat}:quizPrefs;let pool,limit;if(mistakes){pool=bank.filter(q=>state.history[q.id]?.missed);limit=pool.length}else if(topic){pool=bank.filter(q=>q.topic===topic&&(selectedFormat==='mixed'||q.format===selectedFormat));limit=pool.length}else{const c=countStatus();if(!c.ok){filterSummary();return}pool=c.pool;limit=c.limit}
+function startQuiz(mistakes=false,topic=null,topicFormat=null){ensureBank();const selectedFormat=topic&&subject.id==='hoa'&&(byId[topic]?.sourceRow<=168||bank.some(q=>q.hoaClassical&&q.topic===topic))?'mixed':topic&&isCodeSubject()&&['direct','situational','mixed'].includes(topicFormat)?topicFormat:'direct';const p=topic?{...quizPrefs,format:selectedFormat}:quizPrefs;let pool,limit;if(mistakes){pool=bank.filter(q=>state.history[q.id]?.missed);limit=pool.length}else if(topic){pool=bank.filter(q=>q.topic===topic&&(selectedFormat==='mixed'||q.format===selectedFormat));limit=pool.length}else{const c=countStatus();if(!c.ok){filterSummary();return}pool=c.pool;limit=c.limit}
  if(!pool.length)return alert(mistakes?'No mistakes to review yet.':'No questions available for this selection.');
  if(state.session&&!state.session.done&&!confirm('Start a new quiz and replace the unfinished session? Your answered-question history is retained.'))return;
  let selected=mistakes?takeBalanced(pool,limit,p):takeFreshBalanced(pool,limit,p,!topic&&oneRowCoverage(pool,limit,p));
@@ -1459,7 +1586,7 @@ function startQuiz(mistakes=false,topic=null,topicFormat=null){ensureBank();cons
  if(qs.length!==limit||!qs.every(q=>q.options.length===4&&q.options.filter(o=>o.correct).length===1&&unique(q.options.map(o=>o.label)).length===4))return alert('Quiz data needs correction.');
  state.session={subject:subject.id,fireWorksheetRevision:subject.id==='fire'?'20261219':undefined,fireScenarioRevision:subject.id==='fire'?'20261220d':undefined,index:0,questions:qs,answers:{},eliminations:{},phase:'initial',done:false,settings:{...p,eras:[...p.eras],focuses:[...p.focuses],mode:mistakes?'mistakes':topic?'topic':'custom'}};rememberQuiz();go('quizrun')}
 async function resumeQuiz(){const s=state.session;if(!s)return go('quiz');if(s.subject!==subject.id){await loadSubject(s.subject);selectSubject(s.subject);persist()}go(s.done?'result':'quizrun')}
-function fireQuizContext(q){if(minoanItems.has(q.id))return '<div class="meta">HOA · Minoan Architecture</div>'; if(q.id.startsWith('hoa-early-'))return '<div class="meta">HOA · Row '+esc(byId[q.topic]?.sourceRow)+' · '+esc(byId[q.topic]?.title)+'</div>';if(isComparison())return comparison.context(byId[q.topic]);if(subject.id==='green'){const t=byId[q.topic];return t?'<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta">GREEN BUILDING CODE · WORKSHEET REFERENCE</div><b>Item '+esc(t.number)+' · '+esc(t.era)+'</b></div>':'';}if(subject.id!=='fire'){const t=topics.find(x=>x.id===q.topic);return t?'<div class="meta">HOA · '+esc(t.era)+'</div>':'';}const t=topics.find(x=>x.id===q.topic);if(!t)return '';const parts=['Worksheet item '+(t.sourceNumber||t.number),t.period,t.sourceDivision,t.era].filter((v,i,a)=>v&&a.indexOf(v)===i);return '<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta" style="margin-bottom:4px">FIRE CODE · WORKSHEET REFERENCE</div>'+parts.map(v=>'<div style="font-weight:600;line-height:1.4">'+esc(v)+'</div>').join('')+(t.sourceNote?'<div class="meta">'+esc(t.sourceNote)+'</div>':'')+'</div>';}
+function fireQuizContext(q){if(q.id.startsWith('hoa-classical-'))return '<div class="meta">HOA · '+(byId[q.topic]?.sourceRow<247?'Greek':'Roman')+' Architecture</div>';if(minoanItems.has(q.id))return '<div class="meta">HOA · Minoan Architecture</div>'; if(q.id.startsWith('hoa-early-'))return '<div class="meta">HOA · Row '+esc(byId[q.topic]?.sourceRow)+' · '+esc(byId[q.topic]?.title)+'</div>';if(isComparison())return comparison.context(byId[q.topic]);if(subject.id==='green'){const t=byId[q.topic];return t?'<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta">GREEN BUILDING CODE · WORKSHEET REFERENCE</div><b>Item '+esc(t.number)+' · '+esc(t.era)+'</b></div>':'';}if(subject.id!=='fire'){const t=topics.find(x=>x.id===q.topic);return t?'<div class="meta">HOA · '+esc(t.era)+'</div>':'';}const t=topics.find(x=>x.id===q.topic);if(!t)return '';const parts=['Worksheet item '+(t.sourceNumber||t.number),t.period,t.sourceDivision,t.era].filter((v,i,a)=>v&&a.indexOf(v)===i);return '<div class="card" style="margin:10px 0;padding:12px 16px;border-left:4px solid #14766d"><div class="meta" style="margin-bottom:4px">FIRE CODE · WORKSHEET REFERENCE</div>'+parts.map(v=>'<div style="font-weight:600;line-height:1.4">'+esc(v)+'</div>').join('')+(t.sourceNote?'<div class="meta">'+esc(t.sourceNote)+'</div>':'')+'</div>';}
 
 function quizPage(){
  const s=state.session;if(!s||s.done)return go('quiz');if(s.subject==='fire'&&s.fireWorksheetRevision!=='20261219'){state.session=null;persist();alert('The Fire Code worksheet was corrected. Start a new quiz; answered-question history is retained.');return go('quiz')}const q=activeQuestion(s,s.index);if(!q)return go('quiz');
@@ -1509,11 +1636,10 @@ case 'previous':case 'next':{const step=a==='next'?1:-1;let i=topics.indexOf(sub
 case 'startFlash':flashStart(false);break;case 'startWeakFlash':flashStart(true);break;case 'endFlash':flash=null;go('flash');break;case 'flip':flash.revealed=!flash.revealed;render();break;case 'flashAnswer':{const t=flash.ids[flash.index];state.flash[t]={known:v==='known',at:Date.now()};flash[v==='known'?'known':'review']++;flash.index++;flash.revealed=false;persist();render();break}
 case 'selectAllQuiz':quizPrefs[v]=v==='laws'?[...comparison.laws]:v==='eras'?unique(topics.map(t=>t.era)):FOCUSES.map(x=>x[0]);rememberQuiz();quizSetup();break;
 case 'clearQuiz':quizPrefs[v]=[];rememberQuiz();quizSetup();break;
+case 'hoaClassicalRange':
 case 'hoaEarlyRange':{
  if(subject.id!=='hoa')break;
- const eras=unique(bank.filter(q=>q.hoaEarly).map(q=>q.era));
- quizPrefs={...quizPrefs,eras,focuses:FOCUSES.map(x=>x[0]),format:'mixed',allItems:true};
- rememberQuiz();quizSetup();
+ setHoaRange(a==='hoaClassicalRange');quizSetup();
  $('quizStart')?.scrollIntoView({block:'center'});break;
 }
 case 'resetQuizFilters':quizPrefs=defaults(topics);rememberQuiz();quizSetup();break;
@@ -1639,9 +1765,9 @@ function hoaPageMarkup(batch){
 }
 function hoaMigrateEra(e){if(e==='All'||String(e).startsWith('hoa-group:')||topics.some(t=>t.era===e))return e;return topics.find(t=>t.legacyEra===e)?.era||'All'}
 
-async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openComparison=location.hash==='#comparative-quiz';const id=openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openComparison?'quiz':(prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
+async function init(){try{catalog={subjects:subjectMeta};loadState();let loc;try{loc=JSON.parse(localStorage.getItem(LOCATION_KEY)||'null')}catch(e){}const openClassical=location.hash==='#hoa-classical-quiz',openComparison=location.hash==='#comparative-quiz';const id=openClassical?'hoa':openComparison?'comparative':subjectMeta.some(x=>x.id===(loc?.subject||state.subject))?(loc?.subject||state.subject):'hoa';root.innerHTML='<p class="loading">Loading '+esc(id.toUpperCase())+' study content…</p><button class="secondary" onclick="location.reload()">Retry</button>';const initialView=openClassical||openComparison?'quiz':(prizeRoute()||btRoute()||ppRoute()||noteRoute()||['#refresher-hoa-5','#refresher-625'].includes(location.hash))?'refresher':loc?.view;
  for(const file of viewScripts(id,initialView))loadScript(file).catch(()=>{});
- await loadSubject(id);selectSubject(id);if(openComparison){history.replaceState(history.state,'',location.pathname+location.search);go('quiz')}else restoreLocation()}catch(e){root.innerHTML='<div class="card"><h2>Could not load study content</h2><p>'+esc(e.name==='AbortError'?'Download timed out. Check your connection and retry.':e.message)+'</p><button class="primary" data-action="reload">Try again</button></div>'}}
+ await loadSubject(id);selectSubject(id);if(openClassical||openComparison){if(openComparison)history.replaceState(history.state,'',location.pathname+location.search);go('quiz')}else restoreLocation()}catch(e){root.innerHTML='<div class="card"><h2>Could not load study content</h2><p>'+esc(e.name==='AbortError'?'Download timed out. Check your connection and retry.':e.message)+'</p><button class="primary" data-action="reload">Try again</button></div>'}}
 if(typeof module!=='undefined')module.exports={buildBank,unique,works,valid,fresh,defaults,normalizePrefs,takeBalanced};else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 </script><style>.hoa-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.hoa-results figure{margin:0}.hoa-results img{width:100%;height:150px;object-fit:contain;cursor:zoom-in}.hoa-results a{font-size:12px;overflow-wrap:anywhere}.hoa-online{padding:12px 0}</style><script>
 async function hoaLoadImages(el){if(el.dataset.loaded)return;el.dataset.loaded='1';const q=el.dataset.query, out=el.querySelector('.hoa-results');out.textContent='Loading reference images…';try{const u=new URL('https://commons.wikimedia.org/w/api.php');for(const [k,v] of Object.entries({action:'query',generator:'search',gsrsearch:q,gsrnamespace:'6',gsrlimit:'4',prop:'imageinfo',iiprop:'url|mime',iiurlwidth:'480',format:'json',origin:'*'}))u.searchParams.set(k,v);const r=await fetch(u);if(!r.ok)throw Error('network');const data=await r.json();const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.mime?.startsWith('image/'));out.textContent='';for(const p of pages){const info=p.imageinfo[0],f=document.createElement('figure'),im=document.createElement('img'),a=document.createElement('a');im.src=info.thumburl||info.url;im.loading='lazy';im.alt=p.title.replace('File:','');im.onclick=()=>toaZoom(im.src);im.onerror=()=>f.remove();a.href=info.descriptionurl;a.target='_blank';a.rel='noopener';a.textContent=im.alt;f.append(im,a);out.append(f)}if(!pages.length)out.textContent='No matching images returned. Use the search link below.';else el.querySelector('small').textContent='Online search results — check captions for relevance.'}catch(e){out.textContent='Online images unavailable. Use the search link below.';delete el.dataset.loaded}}
