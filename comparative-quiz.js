@@ -2,7 +2,7 @@
 const comparison = (() => {
  const laws = ['PD 1096','RA 9514','BP 344','BP 220','PD 957'];
  const flat = v => v.trim().replace(/\s*\n\s*/g,' · ').replace(/\s+/g,' ');
- const caption = t => t.requirement.replace(/\s+/g,' ').trim() || 'Stair dimensions for an occupant load of at most three';
+ const caption = t => (t.number===3?'Churches and Chapels':t.requirement).replace(/\s+/g,' ').trim() || 'Stair dimensions for an occupant load of at most three';
  function prepare(rows) {
    for (const t of rows) {
      t.id = 'cmp-'+t.number;
@@ -28,7 +28,7 @@ const comparison = (() => {
    return '<p class="meta">Comparative Table · Item '+t.number+' · '+esc(t.era)+'</p>';
  }
  function controls() {
-   return '<p class="sub">Compare the five law columns in your reviewer. Each filled cell has one direct question and one scenario. Blank cells are skipped. Item 68 is absent from the source.</p>'+
+   return '<p class="sub">Compare the five law columns in your reviewer. Each filled cell has a direct question and a scenario. Choose the listed requirement or factor. No calculations are needed. Blank cells are skipped. Item 68 is absent from the source.</p>'+
    '<p class="note">Answers follow the saved worksheet. Check the official code for project decisions.</p>';
  }
  function subjectPicker(){
@@ -36,10 +36,13 @@ const comparison = (() => {
  }
  function build(rows) {
    const result=[];
-   const factors=new Map();
-   for (const t of rows) if(t.number<=40) for(const [law,v] of Object.entries(t.values)){
-     const f=parseFloat(v);
-     if(!factors.has(f)) factors.set(f,law+' · Item '+t.number+' · '+caption(t));
+   // Keep the printed factor, law and occupancy together. Never infer a project area.
+   const factors=[];
+   for(const t of rows) if(t.number<=40){
+     for(const [law,raw] of Object.entries(t.values)){
+       const label=flat(raw).replace(/\s*\/\s*/g,' / ');
+       factors.push({t,law,label,value:parseFloat(label)});
+     }
    }
    for(const t of rows) for(const [law,raw] of Object.entries(t.values)){
      const n=t.number, ref=law+' · Item '+n+' · '+caption(t);
@@ -49,15 +52,21 @@ const comparison = (() => {
        result.push({...base,id:family+'-'+format,format,prompt,correct:{label:correct,why},others});
      }
      if(n<=40){
-       const f=parseFloat(raw), people=[20,50,80,100,120][n%5];
-       const area=x=>Number((x*people).toFixed(2))+' m²';
-       const factor=x=>x.toFixed(2)+' m²/person';
-       const alternatives=[...factors.keys()].filter(x=>x!==f).sort((a,b)=>Math.abs(a-f)-Math.abs(b-f));
-       add('direct','Which occupant load factor does '+law+' list for '+caption(t)+'?',factor(f),ref+' — '+raw,
-         alternatives.map(x=>({label:factor(x),why:factors.get(x)+' uses '+factor(x)+'.'})));
-       add('situational','You are planning '+t.scene+' for '+people+' people. Using the '+law+' factor in the table, what area corresponds to that occupant load?',
-         area(f),ref+' — '+people+' people × '+factor(f)+' = '+area(f)+'.',
-         alternatives.map(x=>({label:area(x),why:people+' × '+factor(x)+' gives this area. That factor appears in '+factors.get(x)+'.'})));
+       const current=factors.find(x=>x.t===t && x.law===law);
+       const seen=new Set([current.value]);
+       const rank=x=>x.t===t?0:x.law===law&&x.t.era===t.era?1:x.law===law?2:3;
+       const distance=x=>Math.abs(x.value-current.value);
+       const alternatives=[];
+       for(const x of [...factors].sort((a,b)=>rank(a)-rank(b)||distance(a)-distance(b))){
+         if(seen.has(x.value))continue;
+         seen.add(x.value);
+         alternatives.push({label:x.label,why:x.law+' · Item '+x.t.number+' · '+caption(x.t)+' — '+x.label,
+           sameRow:x.t===t});
+       }
+       const why=ref+' — '+current.label;
+       add('direct','Under '+law+', what is the occupant load factor for '+caption(t)+'?',current.label,why,alternatives);
+       add('situational','The occupancy schedule includes '+t.scene+'. Which occupant load factor does '+law+' list for this use?',
+         current.label,why,alternatives);
        continue;
      }
      let value=flat(raw),target=caption(t),scene=t.scene;
@@ -68,6 +77,9 @@ const comparison = (() => {
      if(n===116&&law==='BP 344'){target='Corridor projection limit in item 116';scene='A wall fitting projects into an accessible corridor. Which maximum projection does this row give?'}
      if(n===139){value='4.50m (F)';target='R4 front setback'}
      if(n===130&&law==='BP 344'){target='Illumination for stairs and corridors';scene='A lighting schedule covers accessible stairs and corridors. Which illumination level is listed?'}
+     if(n>=141&&n<=144&&law==='PD 1096'){
+       scene=scene.split('. ')[0]+'. Which base width and allowance does the table list?';
+     }
      const options=variants(value,t,law);
      // Prefer comparable values from adjacent law columns over invented distractors.
      const adjacent=[];
@@ -149,10 +161,23 @@ const comparison = (() => {
  function options(q,difficulty){
    const all=q.others;
    const pool=difficulty==='hard'?all.slice(0,4):difficulty==='easy'?all.slice(-Math.max(3,Math.ceil(all.length/2))):all;
-   const real=all.filter(o=>o.number!=null);
+   const real=all.filter(o=>o.sameRow||o.number!=null);
    const priority=difficulty==='hard'?real:difficulty==='medium'?real.slice(0,1):[];
    const picked=[...priority,...shuffle(pool.filter(o=>!priority.includes(o)))].slice(0,3);
    return shuffle([q.correct,...picked]).map(o=>({label:o.label,why:o.why,correct:o===q.correct}));
  }
- return {laws,highlight,prepare,build,card,context,table,controls,subjectPicker,options};
+  // An unfinished session stores full prompts and options, including the
+  // obsolete area questions. Preserve the correct slot and elimination indexes.
+  function refreshPending(q,rows){
+    if(!q.prompt.includes('what area corresponds to that occupant load?'))return false;
+    const entry=build(rows.filter(t=>t.number<=40)).find(e=>e.id===q.id);
+    if(!entry)return false;
+    const fresh=options(entry,q.difficulty);
+    const prev=q.options.findIndex(o=>o.correct), next=fresh.findIndex(o=>o.correct);
+    [fresh[prev],fresh[next]]=[fresh[next],fresh[prev]];
+    q.prompt=entry.prompt;
+    q.options=fresh;
+    return true;
+  }
+  return {refreshPending,laws,highlight,prepare,build,card,context,table,controls,subjectPicker,options};
 })();

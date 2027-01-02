@@ -571,7 +571,7 @@ function loadScript(src){
  }
  return scripts.get(src);
 }
-const comparisonScript='comparative-quiz.js?v=2';
+const comparisonScript='comparative-quiz.js?v=3';
 function quizScripts(id){
  const src=['choice-bank.js?v=c1'];
  if(id==='hoa')src.push('hoa-worksheet-quiz.js?v=fast1','hoa-early-quiz.js?v=1','hoa-classical-quiz.js?v=1');
@@ -1549,7 +1549,7 @@ function makeQuestionOptions(q,difficulty){
  if(q.hoaClassical)return hoaClassicalQuiz.options(q,difficulty,shuffle);
  if(q.hoaEarly)return hoaEarlyQuiz.options(q,difficulty,shuffle);
  const local=sameSubjectOptions(q,difficulty),right=local.find(o=>o.correct);
- const index={fire:3,green:4,comparative:5,hoa:11,toa:12}[subject.id];
+ const index={fire:3,green:4,hoa:11,toa:12}[subject.id];
  if(index==null||!right||typeof ALEChoices==='undefined')return local;
  const mixed=ALEChoices.mix(index,right.label,q.prompt,local);
  const item=byId[q.topic],type=ALEChoices.classify(right.label)[0];
@@ -1558,7 +1558,7 @@ function makeQuestionOptions(q,difficulty){
   let why=o.why||'';
   if(!q.caseOptions&&ALEChoices.gloss(index,o.label))why=ALEChoices.gloss(index,o.label);
   const isDate=['date','paired','year'].includes(type);
-  if(isDate&&o.correct&&index!==5)why=ALEChoices.lookup(index,o.label)||why;
+  if(isDate&&o.correct)why=ALEChoices.lookup(index,o.label)||why;
   const synthetic=/practice (distractor|value|option)|not the worksheet requirement|generated (value|alternative)|numerical distractor/i.test(why);
   if(!why||synthetic){
    const what=ALEChoices.brief(item?.sourcePrompt||item?.clue||q.prompt,145);
@@ -1590,6 +1590,7 @@ function fireQuizContext(q){if(q.id.startsWith('hoa-classical-'))return '<div cl
 
 function quizPage(){
  const s=state.session;if(!s||s.done)return go('quiz');if(s.subject==='fire'&&s.fireWorksheetRevision!=='20261219'){state.session=null;persist();alert('The Fire Code worksheet was corrected. Start a new quiz; answered-question history is retained.');return go('quiz')}const q=activeQuestion(s,s.index);if(!q)return go('quiz');
+ if(isComparison()&&!Number.isInteger(s.answers[s.index])&&comparison.refreshPending(q,topics))persist();
  const a=s.answers[s.index],answered=Number.isInteger(a),n=roundTotal(s),correct=roundScore(s),removed=eliminated(s,s.index),ok=isCorrect(s,s.index),badElimination=answered&&removed.includes(a)&&q.options[a].correct;
  const phase=s.phase==='review'?'Mistake review · all must be correct':s.phase==='retake'?'Full retake · 70% to pass':'70% to pass';
  root.innerHTML=(s.subject==='fire'&&s.fireScenarioRevision!=='20261220d'?'<div class="card" style="margin-bottom:12px"><b>Saved quiz · earlier question bank</b><p class="note">Your saved questions are preserved. Start a new quiz to use the latest Fire Code scenarios.</p><button class="secondary" data-action="go" data-value="quiz">Choose updated quiz</button></div>':'')+'<div class="quizhead"><div class="between"><span class="count">Question '+(s.index+1)+' of '+n+'</span><b>'+correct+' correct</b></div><div class="quiz-meta"><span>'+phase+'</span>'+(q.format?'<span>'+esc(q.format==='situational'?'Situational':'Non-situational')+'</span><span>'+esc(q.difficulty?.[0]?.toUpperCase()+q.difficulty?.slice(1))+'</span><span>'+esc(FOCUSES.find(x=>x[0]===q.type)?.[1]||q.type)+'</span>':'')+'</div><div class="bar" style="margin-top:10px"><i style="width:'+fmt(Object.keys(s.answers).length,n)+'%"></i></div><button class="back" data-action="go" data-value="quiz">Save &amp; exit</button></div>'+(((isCodeSubject()&&q.format==='situational')||q.id.startsWith('hoa-early-')||minoanItems.has(q.id))&&!answered?'':fireQuizContext(q))+'<p class="question">'+quizText(q.prompt)+'</p>'+
